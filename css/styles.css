@@ -1,0 +1,73 @@
+:root {
+  --desk: #000;
+  --chrome: #c0c0c0;
+  --light: #fff;
+  --mid: #808080;
+  --dark: #000;
+  --title: #000080;
+  --title-off: #808080;
+  --folder: #f5d76e;
+  --folder-edge: #b8962e;
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--desk); color: var(--dark); overflow: hidden; }
+
+/* Escritorio */
+#desktop {
+  position: fixed; inset: 0 0 40px 0;
+  display: grid; grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 96px); grid-auto-columns: 96px;
+  gap: 8px; padding: 24px 16px; align-content: start;
+}
+.icon {
+  all: unset; cursor: default; display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 6px 2px; color: #fff; text-align: center; font-size: 13px;
+  text-shadow: 1px 1px 0 #000;
+}
+.icon svg { width: 44px; height: 44px; }
+.icon span { padding: 1px 3px; }
+.icon.sel span, .icon:focus-visible span { background: var(--title); outline: 1px dotted #fff; }
+
+
+/* Ventanas */
+.win { position: fixed; width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 72px); display: flex; flex-direction: column; padding: 3px; }
+.bar { display: flex; align-items: center; gap: 4px; padding: 3px 3px 3px 6px; background: var(--title-off); color: #fff; font-weight: bold; user-select: none; touch-action: none; cursor: move; }
+.win.active .bar { background: var(--title); }
+.bar h2 { all: unset; flex: 1; font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.btn { all: unset; box-sizing: border-box; padding: 4px 12px; font-size: 13px; cursor: default; color: var(--dark); }
+.btn:active, .btn.on { box-shadow: inset -1px -1px var(--light), inset 1px 1px var(--dark), inset -2px -2px #dfdfdf, inset 2px 2px var(--mid); }
+.btn:focus-visible { outline: 1px dotted var(--dark); outline-offset: -5px; }
+.x { width: 20px; height: 18px; padding: 0; display: grid; place-items: center; font-weight: bold; }
+.body { margin-top: 3px; padding: 16px; background: #fff; overflow: auto; line-height: 1.55; }
+.body h3 { margin: 0 0 4px; font-size: 16px; }
+.body p { margin: 0 0 12px; max-width: 62ch; }
+.body a { color: var(--title); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.list li { padding-bottom: 14px; border-bottom: 1px solid #ddd; }
+.list li:last-child { border: 0; padding: 0; }
+.tags { font-size: 12px; color: #555; }
+
+/* Barra de tareas */
+#taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: 40px; display: flex; align-items: center; gap: 6px; padding: 4px; z-index: 9999; }
+#start { display: flex; align-items: center; gap: 6px; font-weight: bold; }
+#tasks { flex: 1; display: flex; gap: 4px; overflow: hidden; border-left: 1px solid var(--mid); padding-left: 6px; }
+#tasks .btn { max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#clock { padding: 6px 10px; font-size: 13px; }
+#menu { position: fixed; left: 4px; bottom: 40px; min-width: 200px; padding: 3px; z-index: 9999; display: flex; }
+#menu[hidden] { display: none; }
+#menu .side { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--title); color: #c0c0c0; font-weight: bold; padding: 8px 4px; font-size: 16px; }
+#menu ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+#menu li .btn { display: block; width: 100%; padding: 10px 14px; }
+#menu li .btn:hover, #menu li .btn:focus-visible { background: var(--title); color: #fff; outline: 0; }
+
+@media (max-width: 600px) {
+  .win { left: 8px !important; top: 8px !important; width: calc(100vw - 16px); max-height: calc(100vh - 56px); }
+  #tasks .btn { max-width: 90px; }
+}
+
+/* Bisel Win95 */
+.raised { background: var(--chrome); box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--light), inset -2px -2px var(--mid), inset 2px 2px #dfdfdf; }
+.sunken { box-shadow: inset -1px -1px var(--light), inset 1px 1px var(--mid), inset -2px -2px #dfdfdf, inset 2px 2px var(--dark); }
