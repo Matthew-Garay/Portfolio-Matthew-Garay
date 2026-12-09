@@ -16,6 +16,27 @@
 <noscript><p style="color:#fff;padding:16px">Este portfolio necesita JavaScript. Actívalo para abrir las ventanas.</p></noscript>
 
 <!-- ✏️ EDITA AQUÍ: cada <template> es una ventana. data-title = nombre del icono y de la ventana. -->
+<template id="mipc" data-title="Mi PC" data-icon="pc" data-app="explorer"></template>
+
+<template id="navegador" data-title="Navegador" data-icon="browser" data-app="browser">
+  <form class="nav-bar">
+    <button type="button" class="btn raised" data-act="back" aria-label="Atrás">←</button>
+    <button type="button" class="btn raised" data-act="fwd" aria-label="Adelante">→</button>
+    <button type="button" class="btn raised" data-act="home" aria-label="Inicio">⌂</button>
+    <input class="sunken" name="url" aria-label="Dirección" placeholder="Escribe una dirección" autocomplete="off">
+    <button class="btn raised">Ir</button>
+  </form>
+  <div class="page">
+    <div class="home">
+      <h3>Favoritos</h3>
+      <ul>
+        <li><a href="https://matthew-garay.github.io/qr-studio/">QR Studio (demo)</a></li>
+        <li><a href="https://github.com/Matthew-Garay">Mi GitHub</a></li>
+        <li><a href="https://linkedin.com/in/matthewgarayperez">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</template>
 <template id="sobre" data-title="Sobre mí.txt" data-icon="folder">
   <h3>Matthew Garay</h3>
   <p>Auxiliar de soporte de TI y estudiante de Ingeniería en Sistemas Computacionales en el TESCo. Vivo en Tecámac, Estado de México.</p>
@@ -31,7 +52,7 @@
     <li><h3>Remote Support App</h3><p>Aplicación de soporte remoto de escritorio con conexión directa entre equipos.</p><div class="tags">Rust, Flutter, WebRTC</div><a href="https://github.com/Matthew-Garay/remote-support-app" target="_blank" rel="noopener">Ver código</a></li>
     <li><h3>Resiliente Chat</h3><p>Chat efímero con cifrado de extremo a extremo: salas privadas por enlace, contraseña opcional y mensajes que se borran solos.</p><div class="tags">Node.js, WebSockets</div><a href="https://github.com/Matthew-Garay/resiliente-chat" target="_blank" rel="noopener">Ver código</a></li>
     <li><h3>PDF Studio</h3><p>Aplicación web local para ver, organizar, anotar, firmar y procesar PDF sin subirlos a ningún servidor.</p><div class="tags">JavaScript</div><a href="https://github.com/Matthew-Garay/pdf-studio" target="_blank" rel="noopener">Ver código</a></li>
-    <li><h3>QR Studio</h3><p>Generador de códigos QR personalizables con logo, patrones, colores y degradados.</p><div class="tags">JavaScript</div><a href="https://matthew-garay.github.io/qr-studio/" target="_blank" rel="noopener">Probar demo</a> · <a href="https://github.com/Matthew-Garay/qr-studio" target="_blank" rel="noopener">Ver código</a></li>
+    <li><h3>QR Studio</h3><p>Generador de códigos QR personalizables con logo, patrones, colores y degradados.</p><div class="tags">JavaScript</div><a href="https://matthew-garay.github.io/qr-studio/" data-browser>Probar demo</a> · <a href="https://github.com/Matthew-Garay/qr-studio" target="_blank" rel="noopener">Ver código</a></li>
   </ul>
   <p style="margin-top:14px">Más proyectos en <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">mi GitHub</a>.</p>
 </template>
@@ -48,6 +69,10 @@
   <p><a href="mailto:1911.garay.perez@gmail.com">1911.garay.perez@gmail.com</a><br>
      <a href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">LinkedIn</a><br>
      <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">GitHub</a></p>
+</template>
+
+<template id="papelera" data-title="Papelera" data-icon="trash">
+  <p>La papelera está vacía.</p>
 </template>
 
 <main id="desktop" aria-label="Escritorio"></main>
