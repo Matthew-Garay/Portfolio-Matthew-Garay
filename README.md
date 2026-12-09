@@ -14,12 +14,17 @@ Todo el texto está en `index.html`, dentro de los bloques `<template>`. Cada un
 
 | Bloque | Icono |
 |---|---|
+| `#mipc` | Mi PC (explorador: muestra las carpetas del escritorio) |
+| `#navegador` | Navegador (los favoritos están dentro del bloque) |
 | `#sobre` | Sobre mí.txt |
 | `#proyectos` | Proyectos |
 | `#cv` | CV.pdf (pon tu `cv.pdf` en la raíz del proyecto) |
 | `#contacto` | Contacto.exe |
+| `#papelera` | Papelera |
 
-Para añadir un icono, copia un `<template>` y cámbiale el `id` y el `data-title`. `data-icon` acepta `folder`, `doc` o `exe`.
+Para añadir un icono, copia un `<template>` y cámbiale el `id` y el `data-title`. `data-icon` acepta `folder`, `doc`, `exe`, `pc`, `browser` o `trash`.
+
+Un enlace con `data-browser` se abre en el Navegador del escritorio. Solo las páginas de GitHub Pages (`*.github.io`) se ven dentro; el resto (GitHub, LinkedIn…) no permite mostrarse en otra página, así que el Navegador ofrece abrirlas en una pestaña nueva.
 
 ## Estructura
 

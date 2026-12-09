@@ -71,3 +71,20 @@ body { background: var(--desk); color: var(--dark); overflow: hidden; }
 /* Bisel Win95 */
 .raised { background: var(--chrome); box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--light), inset -2px -2px var(--mid), inset 2px 2px #dfdfdf; }
 .sunken { box-shadow: inset -1px -1px var(--light), inset 1px 1px var(--mid), inset -2px -2px #dfdfdf, inset 2px 2px var(--dark); }
+
+/* Mi PC */
+.ex-bar { padding: 4px 8px; margin-bottom: 12px; font-size: 13px; }
+.ex-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex-grid .icon { width: 88px; color: var(--dark); text-shadow: none; }
+.ex-grid .icon.sel span { color: #fff; }
+.ex-status { margin-top: 12px; padding-top: 6px; border-top: 1px solid #ddd; font-size: 12px; color: #555; }
+
+/* Navegador */
+.app-browser { width: min(860px, calc(100vw - 32px)); }
+.app-browser .body { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.nav-bar { display: flex; gap: 4px; padding: 4px; background: var(--chrome); }
+.nav-bar .btn { padding: 2px 8px; }
+.nav-bar input { flex: 1; min-width: 0; border: 0; padding: 4px 6px; font: inherit; background: #fff; }
+.page { height: min(60vh, 520px); overflow: auto; }
+.page iframe { display: block; width: 100%; height: 100%; border: 0; }
+.home, .blocked { padding: 16px; }
