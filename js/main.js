@@ -31,7 +31,7 @@ function makeIcon(t) {
 }
 
 for (const t of templates) {
-  desktop.append(makeIcon(t));
+  if (!('hidden' in t.dataset)) desktop.append(makeIcon(t));
 
   const li = document.createElement('li');
   li.innerHTML = '<button class="btn" role="menuitem"></button>';
@@ -86,10 +86,36 @@ function openWin(t) {
 const APPS = {
   // Explorador de archivos: muestra las carpetas del escritorio.
   explorer(body) {
-    body.innerHTML = '<div class="ex-bar sunken">C:\\Usuarios\\Matthew\\Escritorio</div><div class="ex-grid"></div><div class="ex-status"></div>';
+    body.innerHTML = '<div class="ex-bar sunken">C:\\Usuarios\\Matthew\\Escritorio</div><div class="ex-grid"></div><div class="ex-status"></div><button class="btn raised ex-props">Propiedades del sistema</button>';
+    body.querySelector('.ex-props').onclick = () => openWin(document.getElementById('sistema'));
     const items = [...templates].filter(t => t.dataset.icon === 'folder');
     body.querySelector('.ex-grid').append(...items.map(makeIcon));
     body.querySelector('.ex-status').textContent = items.length + ' elementos';
+  },
+
+  // Propiedades del sistema: datos reales del equipo de quien visita.
+  system(body) {
+    const ua = navigator.userAgent;
+    const browser = [['Edge', /Edg\//], ['Opera', /OPR\//], ['Chrome', /Chrome\//], ['Firefox', /Firefox\//], ['Safari', /Safari\//]]
+      .find(([, re]) => re.test(ua))?.[0] || 'Desconocido';
+    const os = [['Android', /Android/], ['iOS', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Mac OS/], ['Linux', /Linux/]]
+      .find(([, re]) => re.test(ua))?.[0] || 'Desconocido';
+    const rows = [
+      ['Sistema operativo', os],
+      ['Navegador', browser],
+      ['Pantalla', `${screen.width} × ${screen.height}`],
+      ['Idioma', navigator.language],
+      ['Núcleos', navigator.hardwareConcurrency || 'No disponible'],
+      // deviceMemory solo existe en navegadores Chromium y está redondeado.
+      ['Memoria', navigator.deviceMemory ? `${navigator.deviceMemory} GB aprox.` : 'No disponible'],
+      ['Sesión iniciada', new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })],
+    ];
+    const dl = body.querySelector('.sys-info');
+    for (const [k, v] of rows) {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v;
+      dl.append(dt, dd);
+    }
   },
 
   browser(body) {

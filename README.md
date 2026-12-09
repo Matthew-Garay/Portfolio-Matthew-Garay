@@ -15,6 +15,7 @@ Todo el texto está en `index.html`, dentro de los bloques `<template>`. Cada un
 | Bloque | Icono |
 |---|---|
 | `#mipc` | Mi PC (explorador: muestra las carpetas del escritorio) |
+| `#sistema` | Propiedades del sistema (no sale en el escritorio: se abre desde Mi PC o el menú de inicio) |
 | `#navegador` | Navegador (los favoritos están dentro del bloque) |
 | `#sobre` | Sobre mí.txt |
 | `#proyectos` | Proyectos |
@@ -23,6 +24,8 @@ Todo el texto está en `index.html`, dentro de los bloques `<template>`. Cada un
 | `#papelera` | Papelera |
 
 Para añadir un icono, copia un `<template>` y cámbiale el `id` y el `data-title`. `data-icon` acepta `folder`, `doc`, `exe`, `pc`, `browser` o `trash`.
+
+Con `data-hidden` un bloque no sale en el escritorio, solo en el menú de inicio.
 
 Un enlace con `data-browser` se abre en el Navegador del escritorio. Solo las páginas de GitHub Pages (`*.github.io`) se ven dentro; el resto (GitHub, LinkedIn…) no permite mostrarse en otra página, así que el Navegador ofrece abrirlas en una pestaña nueva.
 
