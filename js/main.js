@@ -1,10 +1,17 @@
+// Iconos pixel-art 16×16 dibujados con rectángulos; se ven a 48×48 sin suavizado.
+const px = body => `<svg viewBox="0 0 16 16" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">${body}</svg>`;
 const ICONS = {
-  folder: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h15l4 4h21v24H4z" fill="var(--folder-edge)"/><path d="M4 18h40l-3 22H7z" fill="var(--folder)" stroke="var(--folder-edge)"/></svg>',
-  doc: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h20l8 8v32H10z" fill="#fff" stroke="#888"/><path d="M30 4v8h8" fill="#ddd" stroke="#888"/><path d="M15 20h18M15 26h18M15 32h12" stroke="#666" stroke-width="2"/></svg>',
-  exe: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" fill="#c0c0c0" stroke="#000"/><rect x="4" y="8" width="40" height="7" fill="#000080"/><rect x="10" y="20" width="28" height="14" fill="#fff" stroke="#808080"/></svg>',
-  pc: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="26" fill="#c0c0c0" stroke="#000"/><rect x="10" y="10" width="28" height="18" fill="#008080"/><rect x="18" y="32" width="12" height="5" fill="#808080"/><rect x="10" y="37" width="28" height="5" fill="#c0c0c0" stroke="#000"/></svg>',
-  browser: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#3a7bd5" stroke="#000080"/><path d="M6 24h36M24 6c-8 10-8 26 0 36M24 6c8 10 8 26 0 36" fill="none" stroke="#fff" stroke-width="2"/></svg>',
-  trash: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h24l-3 28H15z" fill="#ddd" stroke="#555"/><rect x="9" y="9" width="30" height="5" fill="#bbb" stroke="#555"/><path d="M20 19v19M24 19v19M28 19v19" stroke="#888" stroke-width="2"/></svg>',
+  doc: px('<rect x="3" y="1" width="10" height="14" fill="#000"/><rect x="4" y="2" width="8" height="12" fill="#fff"/><rect x="10" y="1" width="3" height="3" fill="#c0c0c0"/><rect x="5" y="5" width="6" height="1" fill="#808080"/><rect x="5" y="7" width="6" height="1" fill="#808080"/><rect x="5" y="9" width="6" height="1" fill="#808080"/><rect x="5" y="11" width="4" height="1" fill="#808080"/>'),
+  folder: px('<rect x="1" y="3" width="6" height="2" fill="#b8962e"/><rect x="1" y="4" width="14" height="10" fill="#b8962e"/><rect x="2" y="6" width="13" height="8" fill="#f5d76e"/><rect x="2" y="6" width="13" height="1" fill="#fff3b0"/>'),
+  pdf: px('<rect x="3" y="1" width="10" height="14" fill="#000"/><rect x="4" y="2" width="8" height="12" fill="#fff"/><rect x="10" y="1" width="3" height="3" fill="#c0c0c0"/><rect x="2" y="8" width="12" height="5" fill="#c00"/><rect x="3" y="9" width="2" height="3" fill="#fff"/><rect x="6" y="9" width="2" height="3" fill="#fff"/><rect x="9" y="9" width="3" height="1" fill="#fff"/><rect x="9" y="10" width="1" height="2" fill="#fff"/>'),
+  mail: px('<rect x="1" y="3" width="14" height="10" fill="#000"/><rect x="2" y="4" width="12" height="8" fill="#fff"/><rect x="2" y="4" width="2" height="1" fill="#000"/><rect x="4" y="5" width="2" height="1" fill="#000"/><rect x="6" y="6" width="4" height="1" fill="#000"/><rect x="10" y="5" width="2" height="1" fill="#000"/><rect x="12" y="4" width="2" height="1" fill="#000"/><rect x="11" y="9" width="3" height="3" fill="#c00"/>'),
+  pc: px('<rect x="2" y="1" width="12" height="10" fill="#000"/><rect x="3" y="2" width="10" height="8" fill="#c0c0c0"/><rect x="4" y="3" width="8" height="6" fill="#008080"/><rect x="6" y="11" width="4" height="2" fill="#808080"/><rect x="2" y="13" width="12" height="2" fill="#c0c0c0"/><rect x="2" y="14" width="12" height="1" fill="#808080"/>'),
+  browser: px('<rect x="5" y="1" width="6" height="14" fill="#2a5db0"/><rect x="3" y="2" width="10" height="12" fill="#2a5db0"/><rect x="1" y="5" width="14" height="6" fill="#2a5db0"/><rect x="2" y="3" width="12" height="10" fill="#2a5db0"/><rect x="4" y="4" width="3" height="3" fill="#3b3"/><rect x="9" y="8" width="4" height="3" fill="#3b3"/><rect x="5" y="10" width="2" height="2" fill="#3b3"/><rect x="1" y="7" width="14" height="1" fill="#9cf"/><rect x="7" y="1" width="1" height="14" fill="#9cf"/>'),
+  trash: px('<rect x="3" y="2" width="10" height="2" fill="#808080"/><rect x="6" y="1" width="4" height="1" fill="#808080"/><rect x="4" y="4" width="8" height="11" fill="#000"/><rect x="5" y="4" width="6" height="10" fill="#c0c0c0"/><rect x="6" y="6" width="1" height="7" fill="#808080"/><rect x="9" y="6" width="1" height="7" fill="#808080"/>'),
+  terminal: px('<rect x="1" y="2" width="14" height="12" fill="#c0c0c0"/><rect x="1" y="2" width="14" height="2" fill="#000080"/><rect x="2" y="5" width="12" height="8" fill="#000"/><rect x="3" y="7" width="1" height="1" fill="#3f3"/><rect x="4" y="8" width="1" height="1" fill="#3f3"/><rect x="3" y="9" width="1" height="1" fill="#3f3"/><rect x="6" y="10" width="3" height="1" fill="#3f3"/>'),
+  mine: px('<rect x="7" y="1" width="2" height="14" fill="#000"/><rect x="1" y="7" width="14" height="2" fill="#000"/><rect x="5" y="3" width="6" height="10" fill="#000"/><rect x="3" y="5" width="10" height="6" fill="#000"/><rect x="3" y="3" width="2" height="2" fill="#000"/><rect x="11" y="3" width="2" height="2" fill="#000"/><rect x="3" y="11" width="2" height="2" fill="#000"/><rect x="11" y="11" width="2" height="2" fill="#000"/><rect x="5" y="5" width="2" height="2" fill="#fff"/>'),
+  paint: px('<rect x="1" y="3" width="11" height="11" fill="#000"/><rect x="2" y="4" width="9" height="9" fill="#fff"/><rect x="3" y="5" width="3" height="3" fill="#e33"/><rect x="7" y="5" width="3" height="3" fill="#36e"/><rect x="3" y="9" width="3" height="3" fill="#3b3"/><rect x="7" y="9" width="3" height="3" fill="#ec3"/><rect x="13" y="1" width="2" height="8" fill="#8b5a2b"/><rect x="13" y="9" width="2" height="2" fill="#c0c0c0"/><rect x="13" y="11" width="2" height="3" fill="#000"/>'),
+  dll: px('<rect x="3" y="1" width="10" height="14" fill="#000"/><rect x="4" y="2" width="8" height="12" fill="#fff"/><rect x="10" y="1" width="3" height="3" fill="#c0c0c0"/><rect x="6" y="6" width="4" height="4" fill="#808080"/><rect x="7" y="5" width="2" height="6" fill="#808080"/><rect x="5" y="7" width="6" height="2" fill="#808080"/><rect x="7" y="7" width="2" height="2" fill="#fff"/>'),
 };
 const templates = document.querySelectorAll('template');
 const desktop = document.getElementById('desktop');
@@ -22,6 +29,7 @@ function makeIcon(t) {
   b.querySelector('span').textContent = t.dataset.title;
   // Ratón: un clic selecciona, doble clic abre. Teclado (detail 0) o táctil: abre directo.
   b.addEventListener('click', e => {
+    if (b.justDragged) return void (b.justDragged = false);
     document.querySelectorAll('.icon.sel').forEach(i => i.classList.remove('sel'));
     b.classList.add('sel');
     if (e.detail === 0 || touch) openWin(t);
@@ -30,13 +38,86 @@ function makeIcon(t) {
   return b;
 }
 
+// Escritorio: cada icono ocupa una celda de la cuadrícula. Se arrastra a otra celda
+// (si está ocupada, intercambian sitio) y las posiciones se guardan en localStorage.
+const CELL = 104; // 96px de celda + 8px de hueco, igual que #desktop en el CSS
+const POS_KEY = 'mos-iconos';
+let pos = {};
+try { pos = JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch {}
+const desktopRows = () => Math.max(1, Math.floor((desktop.clientHeight - 24) / CELL));
+const cellOf = b => [+b.style.gridColumnStart - 1, +b.style.gridRowStart - 1];
+const place = (b, [c, r]) => { b.style.gridColumn = c + 1; b.style.gridRow = r + 1; };
+
+function layoutIcons() {
+  const rows = desktopRows(), used = new Set(), pending = [];
+  for (const b of desktop.children) {
+    const p = pos[b.dataset.id];
+    // Una posición guardada solo vale si cabe en la pantalla actual y está libre.
+    if (Array.isArray(p) && p[0] >= 0 && p[1] >= 0 && p[1] < rows && !used.has(p.join())) { place(b, p); used.add(p.join()); }
+    else pending.push(b);
+  }
+  for (let i = 0; pending.length; i++) {
+    const cell = [Math.floor(i / rows), i % rows];
+    if (!used.has(cell.join())) place(pending.shift(), cell);
+  }
+}
+
+function dragIcon(b) {
+  b.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const x0 = e.clientX, y0 = e.clientY;
+    let moved = false;
+    b.setPointerCapture(e.pointerId);
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+      moved = true;
+      b.classList.add('dragging');
+      b.style.transform = `translate(${ev.clientX - x0}px, ${ev.clientY - y0}px)`;
+    };
+    b.addEventListener('pointermove', move);
+    b.addEventListener('pointerup', ev => {
+      b.removeEventListener('pointermove', move);
+      b.classList.remove('dragging');
+      b.style.transform = '';
+      if (!moved) return;
+      b.justDragged = true; // evita que el clic que sigue al soltar abra la ventana
+      const r = desktop.getBoundingClientRect();
+      const cell = [
+        Math.max(0, Math.floor((ev.clientX - r.left - 16) / CELL)),
+        Math.min(desktopRows() - 1, Math.max(0, Math.floor((ev.clientY - r.top - 24) / CELL))),
+      ];
+      const other = [...desktop.children].find(o => o !== b && cellOf(o).join() === cell.join());
+      if (other) place(other, cellOf(b));
+      place(b, cell);
+      for (const o of desktop.children) pos[o.dataset.id] = cellOf(o);
+      localStorage.setItem(POS_KEY, JSON.stringify(pos));
+    }, { once: true });
+  });
+}
+
 for (const t of templates) {
-  if (!('hidden' in t.dataset)) desktop.append(makeIcon(t));
+  if (!('hidden' in t.dataset)) {
+    const b = makeIcon(t);
+    b.dataset.id = t.id;
+    dragIcon(b);
+    desktop.append(b);
+  }
 
   const li = document.createElement('li');
   li.innerHTML = '<button class="btn" role="menuitem"></button>';
   li.firstChild.textContent = t.dataset.title;
   li.firstChild.onclick = () => { toggleMenu(false); openWin(t); };
+  document.getElementById('menu-items').append(li);
+}
+layoutIcons();
+addEventListener('resize', layoutIcons);
+
+// "Reiniciar" vuelve a mostrar la secuencia de arranque.
+{
+  const li = document.createElement('li');
+  li.className = 'sep';
+  li.innerHTML = '<button class="btn" role="menuitem">Reiniciar…</button>';
+  li.firstChild.onclick = () => { localStorage.removeItem('mos-intro-vista'); location.reload(); };
   document.getElementById('menu-items').append(li);
 }
 
@@ -84,11 +165,11 @@ function openWin(t) {
 }
 
 const APPS = {
-  // Explorador de archivos: muestra las carpetas del escritorio.
+  // Explorador de archivos: muestra los elementos del escritorio.
   explorer(body) {
     body.innerHTML = '<div class="ex-bar sunken">C:\\Usuarios\\Matthew\\Escritorio</div><div class="ex-grid"></div><div class="ex-status"></div><button class="btn raised ex-props">Propiedades del sistema</button>';
     body.querySelector('.ex-props').onclick = () => openWin(document.getElementById('sistema'));
-    const items = [...templates].filter(t => t.dataset.icon === 'folder');
+    const items = [...templates].filter(t => !('hidden' in t.dataset) && t.id !== 'mipc');
     body.querySelector('.ex-grid').append(...items.map(makeIcon));
     body.querySelector('.ex-status').textContent = items.length + ' elementos';
   },
@@ -110,6 +191,8 @@ const APPS = {
       ['Memoria', navigator.deviceMemory ? `${navigator.deviceMemory} GB aprox.` : 'No disponible'],
       ['Sesión iniciada', new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })],
     ];
+    const radio = body.querySelector(`[name=fondo][value="${document.body.dataset.fondo}"]`);
+    if (radio) radio.checked = true;
     const dl = body.querySelector('.sys-info');
     for (const [k, v] of rows) {
       const dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -202,7 +285,7 @@ function toggleMenu(show = menu.hidden) {
 startBtn.onclick = e => { e.stopPropagation(); toggleMenu(); };
 document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false); });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || document.getElementById('boot')) return;
   if (!menu.hidden) { toggleMenu(false); startBtn.focus(); return; }
   const top = [...open].find(([, o]) => o.win.classList.contains('active'));
   if (top) closeWin(top[0]);

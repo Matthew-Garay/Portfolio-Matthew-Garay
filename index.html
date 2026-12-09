@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matthew Garay — Portfolio</title>
 <meta name="description" content="Matthew Garay: desarrollo de software, soporte técnico, bases de datos e infraestructura. Proyectos y contacto.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#008080">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Matthew Garay — Portfolio">
 <meta property="og:description" content="Desarrollo de software, soporte técnico, bases de datos e infraestructura.">
@@ -15,18 +15,43 @@
 <body>
 <noscript><p style="color:#fff;padding:16px">Este portfolio necesita JavaScript. Actívalo para abrir las ventanas.</p></noscript>
 
-<!-- ✏️ EDITA AQUÍ: cada <template> es una ventana. data-title = nombre del icono y de la ventana. -->
-<template id="mipc" data-title="Mi PC" data-icon="pc" data-app="explorer"></template>
-
-<!-- data-hidden: no sale en el escritorio, solo en el menú de inicio y en Mi PC. -->
-<template id="sistema" data-title="Propiedades del sistema" data-icon="pc" data-app="system" data-hidden>
-  <h3>Sistema</h3>
-  <p>MatthewOS 1.0<br>Hecho con HTML, CSS y JavaScript, sin dependencias.</p>
-  <h3>Registrado a</h3>
-  <p>Matthew Garay<br>Ingeniería en Sistemas Computacionales · Soporte de TI</p>
-  <h3>Tu equipo</h3>
-  <dl class="sys-info"></dl>
+<!-- ✏️ EDITA AQUÍ: cada <template> es una ventana. data-title = nombre del icono y de la ventana.
+     El orden de los bloques es el orden inicial de los iconos en el escritorio. -->
+<template id="sobre" data-title="Sobre mí.txt" data-icon="doc">
+  <h3>Matthew Garay</h3>
+  <p>Auxiliar de soporte de TI y estudiante de Ingeniería en Sistemas Computacionales en el TESCo. Vivo en Tecámac, Estado de México.</p>
+  <p>Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
+  <h3>Tecnologías</h3>
+  <p>Java, Node.js, Python, C, C#, PHP, PowerShell, React, TypeScript, HTML y CSS, MySQL, SQL Server, Linux, Windows y Git.</p>
 </template>
+
+<template id="proyectos" data-title="Proyectos" data-icon="folder">
+  <ul class="list">
+    <li><h3>Precision HelpDesk</h3><p>Mesa de ayuda e inventario de TI: tickets con evidencias, solicitudes de insumos, manuales en PDF y métricas en tiempo real. En prueba piloto.</p><div class="tags">React, Node.js, MySQL</div><a href="https://github.com/Matthew-Garay/Precision-Truck-Parts---Help-Desk" target="_blank" rel="noopener">Ver código</a></li>
+    <li><h3>WeftScan</h3><p>Escáner de red y auditoría de seguridad para Windows: descubre cada dispositivo, sus puertos abiertos y qué está en riesgo.</p><div class="tags">Python, redes, seguridad</div><a href="https://github.com/Matthew-Garay/WeftScan" target="_blank" rel="noopener">Ver código</a></li>
+    <li><h3>Remote Support App</h3><p>Aplicación de soporte remoto de escritorio con conexión directa entre equipos.</p><div class="tags">Rust, Flutter, WebRTC</div><a href="https://github.com/Matthew-Garay/remote-support-app" target="_blank" rel="noopener">Ver código</a></li>
+    <li><h3>Resiliente Chat</h3><p>Chat efímero con cifrado de extremo a extremo: salas privadas por enlace, contraseña opcional y mensajes que se borran solos.</p><div class="tags">Node.js, WebSockets</div><a href="https://github.com/Matthew-Garay/resiliente-chat" target="_blank" rel="noopener">Ver código</a></li>
+    <li><h3>PDF Studio</h3><p>Aplicación web local para ver, organizar, anotar, firmar y procesar PDF sin subirlos a ningún servidor.</p><div class="tags">JavaScript</div><a href="https://github.com/Matthew-Garay/pdf-studio" target="_blank" rel="noopener">Ver código</a></li>
+    <li><h3>QR Studio</h3><p>Generador de códigos QR personalizables con logo, patrones, colores y degradados.</p><div class="tags">JavaScript</div><a href="https://matthew-garay.github.io/qr-studio/" data-browser>Probar demo</a> · <a href="https://github.com/Matthew-Garay/qr-studio" target="_blank" rel="noopener">Ver código</a></li>
+  </ul>
+  <p style="margin-top:14px">Más proyectos en <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">mi GitHub</a>.</p>
+</template>
+
+<template id="cv" data-title="CV.pdf" data-icon="pdf">
+  <p>Mi experiencia y formación completas están en LinkedIn.</p>
+  <!-- Cuando tengas cv.pdf, ponlo en assets/ y cambia el botón por:
+       <a class="btn raised" href="assets/cv.pdf" download>Descargar CV</a> -->
+  <a class="btn raised" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">Abrir LinkedIn</a>
+</template>
+
+<template id="contacto" data-title="Contacto.exe" data-icon="mail">
+  <p>¿Tienes un proyecto o una vacante? Escríbeme.</p>
+  <p><a href="mailto:1911.garay.perez@gmail.com">1911.garay.perez@gmail.com</a><br>
+     <a href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">LinkedIn</a><br>
+     <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">GitHub</a></p>
+</template>
+
+<template id="mipc" data-title="Mi PC" data-icon="pc" data-app="explorer"></template>
 
 <template id="navegador" data-title="Navegador" data-icon="browser" data-app="browser">
   <form class="nav-bar">
@@ -47,60 +72,94 @@
     </div>
   </div>
 </template>
-<template id="sobre" data-title="Sobre mí.txt" data-icon="folder">
-  <h3>Matthew Garay</h3>
-  <p>Auxiliar de soporte de TI y estudiante de Ingeniería en Sistemas Computacionales en el TESCo. Vivo en Tecámac, Estado de México.</p>
-  <p>Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
-  <h3>Tecnologías</h3>
-  <p>Java, Node.js, Python, C, C#, PHP, PowerShell, React, TypeScript, HTML y CSS, MySQL, SQL Server, Linux, Windows y Git.</p>
-</template>
 
-<template id="proyectos" data-title="Proyectos" data-icon="folder">
-  <ul class="list">
-    <li><h3>Precision HelpDesk</h3><p>Mesa de ayuda e inventario de TI: tickets con evidencias, solicitudes de insumos, manuales en PDF y métricas en tiempo real. En prueba piloto.</p><div class="tags">React, Node.js, MySQL</div><a href="https://github.com/Matthew-Garay/Precision-Truck-Parts---Help-Desk" target="_blank" rel="noopener">Ver código</a></li>
-    <li><h3>WeftScan</h3><p>Escáner de red y auditoría de seguridad para Windows: descubre cada dispositivo, sus puertos abiertos y qué está en riesgo.</p><div class="tags">Python, redes, seguridad</div><a href="https://github.com/Matthew-Garay/WeftScan" target="_blank" rel="noopener">Ver código</a></li>
-    <li><h3>Remote Support App</h3><p>Aplicación de soporte remoto de escritorio con conexión directa entre equipos.</p><div class="tags">Rust, Flutter, WebRTC</div><a href="https://github.com/Matthew-Garay/remote-support-app" target="_blank" rel="noopener">Ver código</a></li>
-    <li><h3>Resiliente Chat</h3><p>Chat efímero con cifrado de extremo a extremo: salas privadas por enlace, contraseña opcional y mensajes que se borran solos.</p><div class="tags">Node.js, WebSockets</div><a href="https://github.com/Matthew-Garay/resiliente-chat" target="_blank" rel="noopener">Ver código</a></li>
-    <li><h3>PDF Studio</h3><p>Aplicación web local para ver, organizar, anotar, firmar y procesar PDF sin subirlos a ningún servidor.</p><div class="tags">JavaScript</div><a href="https://github.com/Matthew-Garay/pdf-studio" target="_blank" rel="noopener">Ver código</a></li>
-    <li><h3>QR Studio</h3><p>Generador de códigos QR personalizables con logo, patrones, colores y degradados.</p><div class="tags">JavaScript</div><a href="https://matthew-garay.github.io/qr-studio/" data-browser>Probar demo</a> · <a href="https://github.com/Matthew-Garay/qr-studio" target="_blank" rel="noopener">Ver código</a></li>
-  </ul>
-  <p style="margin-top:14px">Más proyectos en <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">mi GitHub</a>.</p>
-</template>
-
-<template id="cv" data-title="CV.pdf" data-icon="folder">
-  <p>Mi experiencia y formación completas están en LinkedIn.</p>
-  <!-- Cuando tengas cv.pdf, ponlo junto a este index.html y cambia el botón por:
-       <a class="btn raised" href="cv.pdf" download>Descargar CV</a> -->
-  <a class="btn raised" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">Abrir LinkedIn</a>
-</template>
-
-<template id="contacto" data-title="Contacto.exe" data-icon="folder">
-  <p>¿Tienes un proyecto o una vacante? Escríbeme.</p>
-  <p><a href="mailto:1911.garay.perez@gmail.com">1911.garay.perez@gmail.com</a><br>
-     <a href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">LinkedIn</a><br>
-     <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">GitHub</a></p>
-</template>
-
-<template id="papelera" data-title="Papelera" data-icon="trash">
+<template id="papelera" data-title="Papelera de reciclaje" data-icon="trash">
   <p>La papelera está vacía.</p>
+</template>
+
+<template id="terminal" data-title="Terminal" data-icon="terminal" data-app="terminal"></template>
+
+<template id="buscaminas" data-title="Buscaminas" data-icon="mine" data-app="buscaminas"></template>
+
+<template id="paint" data-title="Paint" data-icon="paint" data-app="paint"></template>
+
+<template id="habilidades" data-title="Habilidades.dll" data-icon="dll">
+  <h3>Lenguajes</h3>
+  <p>Java, Python, C, C#, PHP, TypeScript y PowerShell.</p>
+  <h3>Web</h3>
+  <p>React, Node.js, HTML y CSS.</p>
+  <h3>Bases de datos</h3>
+  <p>MySQL y SQL Server.</p>
+  <h3>Sistemas e infraestructura</h3>
+  <p>Windows, Linux, Git, soporte técnico e infraestructura.</p>
+</template>
+
+<!-- data-hidden: no sale en el escritorio, solo en el menú de inicio y en Mi PC. -->
+<template id="sistema" data-title="Propiedades del sistema" data-icon="pc" data-app="system" data-hidden>
+  <h3>Sistema</h3>
+  <p>Matthew OS 1.0<br>Hecho con HTML, CSS y JavaScript, sin dependencias.</p>
+  <h3>Registrado a</h3>
+  <p>Matthew Garay<br>Ingeniería en Sistemas Computacionales · Soporte de TI</p>
+  <fieldset class="fondos">
+    <legend>Fondo de escritorio</legend>
+    <label><input type="radio" name="fondo" value="teal"> Teal clásico</label>
+    <label><input type="radio" name="fondo" value="cielo"> Cielo con nubes</label>
+    <label><input type="radio" name="fondo" value="cuadricula"> Cuadrícula</label>
+    <label><input type="radio" name="fondo" value="puntos"> Puntos</label>
+  </fieldset>
+  <h3>Tu equipo</h3>
+  <dl class="sys-info"></dl>
 </template>
 
 <main id="desktop" aria-label="Escritorio"></main>
 
 <div id="menu" class="raised" hidden role="menu">
-  <div class="side" aria-hidden="true">Matthew Garay</div>
+  <div class="side" aria-hidden="true">Matthew OS</div>
   <ul id="menu-items"></ul>
 </div>
 
 <footer id="taskbar" class="raised">
   <button id="start" class="btn raised" aria-haspopup="menu" aria-expanded="false">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#e33"/><rect x="9" y="1" width="6" height="6" fill="#3b3"/><rect x="1" y="9" width="6" height="6" fill="#36e"/><rect x="9" y="9" width="6" height="6" fill="#ec3"/></svg>
-    Matthew Garay
+    Inicio
   </button>
   <div id="tasks"></div>
-  <div id="clock" class="sunken" aria-live="off"></div>
+  <div class="tray sunken">
+    <button id="mute" class="btn" aria-pressed="false" aria-label="Silenciar sonido">🔊</button>
+    <span id="clock"></span>
+  </div>
 </footer>
 
+<!-- Secuencia de arranque: BIOS → carga → bienvenida. js/boot.js la quita al terminar. -->
+<div id="boot" role="dialog" aria-modal="true" aria-label="Inicio de Matthew OS">
+  <pre class="bios" aria-live="polite"></pre>
+  <div class="loading" hidden>
+    <div class="logo">
+      <svg width="64" height="64" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#e33"/><rect x="9" y="1" width="6" height="6" fill="#3b3"/><rect x="1" y="9" width="6" height="6" fill="#36e"/><rect x="9" y="9" width="6" height="6" fill="#ec3"/></svg>
+      <span>Matthew <b>OS</b></span>
+    </div>
+    <div class="progress sunken" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  </div>
+  <div class="login" hidden>
+    <div class="login-box raised">
+      <div class="bar"><h2>Bienvenido a Matthew OS</h2></div>
+      <div class="login-body">
+        <div class="avatar" aria-hidden="true">MG</div>
+        <p><b>Matthew Garay</b><br>Estudiante de Ingeniería en Sistemas · Soporte de TI</p>
+        <button class="btn raised entrar">Entrar</button>
+      </div>
+    </div>
+  </div>
+  <button class="btn raised skip">Saltar intro</button>
+</div>
+
+<!-- Scripts clásicos (no módulos ES) para que funcione también abriendo el archivo sin servidor. -->
 <script src="js/main.js"></script>
+<script src="js/fondo.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/buscaminas.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/boot.js"></script>
 </body>
 </html>
