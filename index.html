@@ -18,6 +18,16 @@
 <!-- ✏️ EDITA AQUÍ: cada <template> es una ventana. data-title = nombre del icono y de la ventana. -->
 <template id="mipc" data-title="Mi PC" data-icon="pc" data-app="explorer"></template>
 
+<!-- data-hidden: no sale en el escritorio, solo en el menú de inicio y en Mi PC. -->
+<template id="sistema" data-title="Propiedades del sistema" data-icon="pc" data-app="system" data-hidden>
+  <h3>Sistema</h3>
+  <p>MatthewOS 1.0<br>Hecho con HTML, CSS y JavaScript, sin dependencias.</p>
+  <h3>Registrado a</h3>
+  <p>Matthew Garay<br>Ingeniería en Sistemas Computacionales · Soporte de TI</p>
+  <h3>Tu equipo</h3>
+  <dl class="sys-info"></dl>
+</template>
+
 <template id="navegador" data-title="Navegador" data-icon="browser" data-app="browser">
   <form class="nav-bar">
     <button type="button" class="btn raised" data-act="back" aria-label="Atrás">←</button>
