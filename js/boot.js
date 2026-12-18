@@ -1,55 +1,91 @@
-// Secuencia de arranque: BIOS → barra de carga → bienvenida.
-// Se recuerda en localStorage para no repetirla en cada visita ("Reiniciar…" la vuelve a mostrar).
-(() => {
-  const KEY = 'mos-intro-vista';
+// Arranque: líneas de estado al estilo de un arranque de Linux (systemd) y luego la bienvenida.
+// No tiene botón para saltarlo. Se muestra una vez por sesión del navegador;
+// "reiniciar" en el menú de inicio lo vuelve a mostrar.
+(async () => {
+  const KEY = 'mos-arranque';
   const boot = document.getElementById('boot');
-  if (localStorage.getItem(KEY)) return boot.remove();
+  if (!boot) return;
+  if (sessionStorage.getItem(KEY)) return boot.remove();
+  sessionStorage.setItem(KEY, '1');
 
-  // Mientras dura el arranque, el escritorio de detrás no recibe foco ni clics.
-  const fondo = [...document.body.children].filter(el => el !== boot && el.tagName !== 'SCRIPT');
-  fondo.forEach(el => el.inert = true);
+  // Mientras arranca, el escritorio, el panel y la barra no reciben foco ni clics.
+  const detras = ['desktop', 'panel', 'bar'].map(id => document.getElementById(id));
+  const soltar = () => { detras.forEach(el => { el.inert = false; }); boot.remove(); };
+  detras.forEach(el => { el.inert = true; });
 
-  const bios = boot.querySelector('.bios');
-  const loading = boot.querySelector('.loading');
-  const progress = boot.querySelector('.progress');
-  const login = boot.querySelector('.login');
-  const timers = [];
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const log = boot.querySelector('.log');
+  const carga = boot.querySelector('.carga');
+  const logWrap = boot.querySelector('.log-wrap');
+  const hello = boot.querySelector('.hello');
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esperar = ms => new Promise(r => setTimeout(r, reducir ? 0 : ms));
 
-  const LINEAS = [
-    'Matthew BIOS v1.0  (C) 2026 Matthew Garay',
-    '',
-    'Iniciando Matthew OS...',
-    'Comprobando memoria... 640K OK',
-    'Detectando unidades... C:\\ OK',
-    'Cargando habilidades... OK',
-    'Cargando proyectos... OK',
-    'Montando escritorio... OK',
+  // Los números salen del contenido real de la página, no de valores escritos a mano.
+  const entradas = (function contar(nodo) {
+    return Object.values(nodo.hijos).reduce((s, e) => s + (e.hijos ? contar(e) : 1), 0);
+  })({ hijos: FS });
+  const proyectos = document.getElementById('proyectos').content.querySelectorAll('tbody tr').length;
+  const grupos = (document.getElementById('habilidades').content.textContent.match(/[├└]──/g) || []).length;
+
+  // Una línea nueva con la etiqueta en espera; devuelve la etiqueta para cambiarla al terminar.
+  function linea(texto) {
+    const div = document.createElement('div');
+    div.className = 'ln';
+    const tag = document.createElement('span');
+    tag.className = 'tag wait';
+    tag.textContent = '[ .... ]';
+    div.append(tag, ' ' + texto);
+    log.append(div);
+    return { tag, div };
+  }
+  function cerrar({ tag, div }, ok, nota) {
+    tag.className = 'tag ' + (ok ? 'ok' : 'fail');
+    tag.textContent = ok ? '[  OK  ]' : '[FALLO ]';
+    if (nota) div.append(' · ' + nota);
+  }
+  const BLOQUES = 24;
+  function pintarCarga(hechos, total) {
+    const pct = Math.round(hechos * 100 / total);
+    const b = Math.round(pct * BLOQUES / 100);
+    carga.textContent = `carga [${'█'.repeat(b)}${'░'.repeat(BLOQUES - b)}] ${String(pct).padStart(3)}%`;
+  }
+
+  // Cada tarea devuelve { ok, nota }. La de GitHub tiene tiempo máximo: si GitHub tarda, el arranque sigue.
+  const local = async () => { await esperar(230); return { ok: true }; };
+  const pasos = [
+    [`Pantalla ${innerWidth}×${innerHeight}`, local],
+    [`Montando sistema de archivos (${entradas} entradas)`, local],
+    [`Cargando habilidades (${grupos} grupos)`, local],
+    [`Cargando proyectos (${proyectos})`, local],
+    ['Conectando con GitHub', async () => {
+      const r = await Promise.race([cargarGitHub(), esperar(4000).then(() => null)]);
+      if (!r) return { ok: false, nota: 'sin respuesta en 4 s, se continúa' };
+      if (r.error) return { ok: false, nota: 'sin datos en vivo' };
+      const commits = r.hoy.reduce((s, p) => s + p.n, 0);
+      return { ok: true, nota: `${r.repos.length} repos · ${commits} commit(s) hoy` };
+    }],
+    ['Iniciando escritorio', local],
   ];
-  LINEAS.forEach((l, i) => later(() => { bios.textContent += l + '\n'; }, 250 * i));
 
-  const T_CARGA = 250 * LINEAS.length + 400, BLOQUES = 20;
-  later(() => { bios.hidden = true; loading.hidden = false; }, T_CARGA);
-  for (let i = 1; i <= BLOQUES; i++) {
-    later(() => {
-      progress.append(document.createElement('span'));
-      progress.setAttribute('aria-valuenow', i * 100 / BLOQUES);
-    }, T_CARGA + 100 * i);
+  try {
+    let hechos = 0;
+    pintarCarga(0, pasos.length);
+    log.append(Object.assign(document.createElement('div'), { className: 'ln', textContent: 'Matthew OS 2.0 · arranque del sistema' }));
+    for (const [texto, tarea] of pasos) {
+      const l = linea(texto);
+      const { ok, nota } = await tarea();
+      cerrar(l, ok, nota);
+      pintarCarga(++hechos, pasos.length);
+      await esperar(80);
+    }
+    await esperar(250);
+    logWrap.hidden = true;
+    hello.hidden = false;
+    await esperar(1500);
+    boot.classList.add('out');
+    await esperar(450);
+  } finally {
+    // Pase lo que pase, el escritorio vuelve a estar disponible.
+    soltar();
   }
-  later(() => {
-    loading.hidden = true;
-    login.hidden = false;
-    login.querySelector('.entrar').focus();
-  }, T_CARGA + 100 * BLOQUES + 400);
-
-  function terminar(conSonido) {
-    timers.forEach(clearTimeout);
-    localStorage.setItem(KEY, '1');
-    if (conSonido) sonidoInicio();
-    fondo.forEach(el => el.inert = false);
-    boot.remove();
-    document.querySelector('.win.active .x')?.focus();
-  }
-  login.querySelector('.entrar').onclick = () => terminar(true);
-  boot.querySelector('.skip').onclick = () => terminar(false);
 })();

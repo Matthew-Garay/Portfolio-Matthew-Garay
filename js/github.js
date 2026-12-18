@@ -1,0 +1,161 @@
+// GitHub en el escritorio: commits de hoy, logros y repos recientes.
+// Usa solo la API pública. Los commits de repos privados no aparecen aquí, y los eventos
+// públicos cubren unos 90 días y hasta 300 eventos; los logros se calculan sobre eso.
+const GH_USER = 'Matthew-Garay';
+const GH_API = 'https://api.github.com';
+const GH_CACHE_MIN = 10; // minutos que se reutiliza una respuesta (sessionStorage)
+
+async function ghCache(ruta) {
+  const clave = 'ghc:' + ruta;
+  let g = null;
+  try { g = JSON.parse(sessionStorage.getItem(clave)); } catch {}
+  if (g && Date.now() - g.t < GH_CACHE_MIN * 60000) return g.d;
+  const r = await fetch(GH_API + ruta, { headers: { Accept: 'application/vnd.github+json' } });
+  if (r.status === 403) throw new Error('se alcanzó el límite de consultas a GitHub; prueba en unos minutos');
+  if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+  const d = await r.json();
+  sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), d }));
+  return d;
+}
+
+// Día local en formato AAAA-MM-DD (los eventos vienen en UTC).
+const diaLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// Un push = uno o más commits. payload.size es el número real de commits del push.
+function pushInfo(ev) {
+  const p = ev.payload || {};
+  return {
+    repo: ev.repo.name.split('/')[1] || ev.repo.name,
+    fecha: new Date(ev.created_at),
+    n: p.size ?? p.commits?.length ?? 0,
+    rama: (p.ref || '').replace('refs/heads/', ''),
+    mensajes: (p.commits || []).map(c => c.message.split('\n')[0]),
+  };
+}
+
+// Longitud de la racha más larga de días seguidos (dias: lista de AAAA-MM-DD).
+function rachaMax(dias) {
+  const nums = [...new Set(dias)]
+    .map(s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; })
+    .sort((a, b) => a - b);
+  let mejor = 0, actual = 0, prev = null;
+  for (const n of nums) {
+    actual = prev !== null && n === prev + 1 ? actual + 1 : 1;
+    mejor = Math.max(mejor, actual);
+    prev = n;
+  }
+  return mejor;
+}
+
+// Estado compartido por todo el escritorio. cargarGitHub() lo llena una sola vez.
+const ESTADO_GH = { listo: false, error: null, perfil: null, repos: [], pushes: [], hoy: [], logros: [], promesa: null };
+
+function calcularLogros() {
+  const dias = ESTADO_GH.pushes.map(p => diaLocal(p.fecha));
+  const reposActivos = new Set(ESTADO_GH.pushes.map(p => p.repo)).size;
+  const estrellas = ESTADO_GH.repos.reduce((s, r) => s + r.stargazers_count, 0);
+  const lenguajes = new Set(ESTADO_GH.repos.map(r => r.language).filter(Boolean)).size;
+  return [
+    { titulo: 'Primer push visible', desc: 'Al menos un push a un repo público en los eventos visibles.', valor: ESTADO_GH.pushes.length, meta: 1 },
+    { titulo: 'Constancia', desc: '10 días distintos con commits en los eventos visibles.', valor: new Set(dias).size, meta: 10 },
+    { titulo: 'Racha de 5 días', desc: '5 días seguidos con commits, dentro de los eventos visibles.', valor: rachaMax(dias), meta: 5 },
+    { titulo: 'Multi-repo', desc: 'Commits en 5 repos distintos.', valor: reposActivos, meta: 5 },
+    { titulo: 'Publicador', desc: '10 repos públicos en tu cuenta.', valor: ESTADO_GH.perfil?.public_repos ?? 0, meta: 10 },
+    { titulo: 'Estrella', desc: 'Al menos una estrella recibida en tus repos.', valor: estrellas, meta: 1 },
+    { titulo: 'Políglota', desc: '4 lenguajes distintos en tus repos públicos.', valor: lenguajes, meta: 4 },
+    { titulo: 'Comunidad', desc: 'Al menos un seguidor.', valor: ESTADO_GH.perfil?.followers ?? 0, meta: 1 },
+  ];
+}
+
+function cargarGitHub() {
+  if (ESTADO_GH.promesa) return ESTADO_GH.promesa;
+  ESTADO_GH.promesa = (async () => {
+    try {
+      const [perfil, repos] = await Promise.all([
+        ghCache(`/users/${GH_USER}`),
+        ghCache(`/users/${GH_USER}/repos?per_page=100&sort=pushed`),
+      ]);
+      // Los eventos se piden en 3 páginas de 100. Si una falla, se usan las demás.
+      const paginas = await Promise.allSettled([1, 2, 3].map(p => ghCache(`/users/${GH_USER}/events/public?per_page=100&page=${p}`)));
+      const eventos = paginas.filter(p => p.status === 'fulfilled').flatMap(p => p.value);
+      ESTADO_GH.perfil = perfil;
+      ESTADO_GH.repos = repos;
+      ESTADO_GH.pushes = eventos.filter(e => e.type === 'PushEvent').map(pushInfo).sort((a, b) => b.fecha - a.fecha);
+      const hoy = diaLocal(new Date());
+      ESTADO_GH.hoy = ESTADO_GH.pushes.filter(p => diaLocal(p.fecha) === hoy);
+      ESTADO_GH.logros = calcularLogros();
+      ESTADO_GH.listo = true;
+    } catch (err) {
+      ESTADO_GH.error = err.message;
+    }
+    actualizarPanelGitHub();
+    return ESTADO_GH;
+  })();
+  return ESTADO_GH.promesa;
+}
+
+// Píldora del panel superior: commits de hoy.
+function actualizarPanelGitHub() {
+  const pill = document.getElementById('pill-commits');
+  if (!pill) return;
+  if (ESTADO_GH.error) { pill.textContent = 'github: sin datos'; pill.title = ESTADO_GH.error; return; }
+  if (!ESTADO_GH.listo) { pill.textContent = 'github: …'; return; }
+  const total = ESTADO_GH.hoy.reduce((s, p) => s + p.n, 0);
+  pill.textContent = `commits hoy: ${total}`;
+  pill.title = 'Ver actividad y logros de GitHub (Ctrl+Alt+G)';
+}
+
+// Ventana github.log: actividad de hoy, logros y repos recientes.
+APPS.actividad = body => {
+  body.innerHTML = '<div class="gh"></div>';
+  const cont = body.querySelector('.gh');
+
+  const seccion = (titulo, ...hijos) => h('section', { class: 'gh-sec' }, h('h3', { text: titulo }), ...hijos);
+
+  function pintar() {
+    if (ESTADO_GH.error) {
+      cont.replaceChildren(h('div', { class: 'aviso' },
+        h('p', { text: 'No se pudo consultar GitHub: ' + ESTADO_GH.error + '.' }),
+        h('p', {}, h('a', { href: `https://github.com/${GH_USER}`, target: '_blank', rel: 'noopener', text: 'Ver el perfil en GitHub' }))));
+      return;
+    }
+    const total = ESTADO_GH.hoy.reduce((s, p) => s + p.n, 0);
+    const hoy = total
+      ? h('ul', { class: 'gh-lista' }, ...ESTADO_GH.hoy.map(p => h('li', {},
+          h('span', { class: 'hora', text: p.fecha.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) }),
+          h('b', { text: p.repo }),
+          h('span', { class: 'muted', text: ` · ${p.rama || 'main'} · ${p.n} commit${p.n === 1 ? '' : 's'}` }),
+          p.mensajes[0] ? h('span', { class: 'msg', text: p.mensajes[0] }) : null)))
+      : h('p', { class: 'muted', text: 'Sin commits públicos hoy. Los commits en repos privados no aparecen aquí.' });
+
+    const logros = h('div', { class: 'logros' }, ...ESTADO_GH.logros.map(l => {
+      const ok = l.valor >= l.meta;
+      const pct = Math.min(100, Math.round(l.valor / l.meta * 100));
+      return h('div', { class: 'logro' + (ok ? ' ok' : '') },
+        h('div', { class: 'logro-top' }, h('b', { text: l.titulo }), h('span', { class: 'estado', text: ok ? 'desbloqueado' : `${l.valor} / ${l.meta}` })),
+        h('p', { class: 'muted', text: l.desc }),
+        h('div', { class: 'barra' }, h('i', { style: `width:${pct}%` })));
+    }));
+
+    const recientes = h('ul', { class: 'gh-lista' }, ...ESTADO_GH.repos.slice(0, 5).map(r => h('li', {},
+      h('a', { href: r.html_url, target: '_blank', rel: 'noopener', text: r.name }),
+      h('span', { class: 'muted', text: [r.language, r.description].filter(Boolean).join(' · ') }))));
+
+    cont.replaceChildren(
+      seccion(`Actividad de hoy · ${total} commit${total === 1 ? '' : 's'}`, hoy),
+      seccion('Logros', h('p', { class: 'muted', text: 'Se calculan con tus datos públicos visibles (unos 90 días de eventos).' }), logros),
+      seccion('Repos recientes', recientes),
+      h('p', { class: 'muted pie' }, h('button', { class: 'btn', text: 'actualizar datos', onclick: () => {
+        Object.keys(sessionStorage).filter(k => k.startsWith('ghc:')).forEach(k => sessionStorage.removeItem(k));
+        Object.assign(ESTADO_GH, { promesa: null, listo: false, error: null });
+        cont.replaceChildren(h('p', { class: 'muted', text: 'consultando GitHub…' }));
+        cargarGitHub().then(pintar);
+      } })));
+  }
+
+  if (ESTADO_GH.listo || ESTADO_GH.error) pintar();
+  else { cont.replaceChildren(h('p', { class: 'muted', text: 'consultando GitHub…' })); cargarGitHub().then(pintar); }
+};
+
+// Arranca la carga en segundo plano: el panel superior se actualiza solo.
+cargarGitHub();

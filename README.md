@@ -1,57 +1,49 @@
-# Portfolio — Matthew Garay
+# Portfolio de Matthew Garay (v2)
 
-Portfolio personal con forma de sistema operativo retro, **Matthew OS 1.0**: arranque tipo BIOS, pantalla de bienvenida, escritorio con iconos que se reordenan, ventanas que se arrastran, barra de tareas, menú de inicio y apps (Terminal, Buscaminas, Paint, Navegador, Mi PC).
+Portfolio con estética de sistema operativo retro, hecho con HTML, CSS y JavaScript puros, sin frameworks ni dependencias de compilación. Se publica con GitHub Pages.
 
-Hecho con HTML, CSS y JavaScript, sin frameworks ni dependencias. No hace falta compilar nada.
+## Qué incluye
 
-## Verlo en local
+- **Escritorio con ventanas**: arrastrar, minimizar, maximizar, cerrar y cambiar entre ventanas.
+- **Navegador**: muestra tu perfil, tus repositorios y el README de cada repo desde la API pública de GitHub. Los sitios que bloquean iframes (como github.com directamente) se abren en una pestaña nueva.
+- **Archivos**: explorador de la carpeta virtual `~` (Documentos, Proyectos, Programas).
+- **Terminal**: comandos como `ls`, `cd`, `cat`, `abrir`, `proyectos`, `commits`, `logros`, `hire`, `cv`, `sysinfo` y `atajos`.
+- **github.log**: actividad de hoy (commits públicos) y logros calculados con tu actividad pública.
+- **Programas**: calculadora, notas, serpiente, buscaminas, lienzo, monitor del sistema y configuración (`sistema.cfg`).
+- **Atajos de teclado** en todo el escritorio (`Ctrl+Alt+letra`); la lista completa está en la app `atajos.txt`.
 
-Abre `index.html` en el navegador.
+## Ejecutar en local
 
-## Editar el contenido
+Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático, por ejemplo:
 
-Todo el texto está en `index.html`, dentro de los bloques `<template>`. Cada uno es un icono del escritorio con su ventana, y el orden de los bloques es el orden inicial de los iconos.
+```bash
+python -m http.server 8000
+```
 
-| Bloque | Icono |
-|---|---|
-| `#sobre` | Sobre mí.txt |
-| `#proyectos` | Proyectos |
-| `#cv` | CV.pdf (pon tu `cv.pdf` en `assets/` y cambia el botón, hay un comentario en el bloque) |
-| `#contacto` | Contacto.exe |
-| `#mipc` | Mi PC (explorador con todo lo del escritorio) |
-| `#navegador` | Navegador (los favoritos están dentro del bloque) |
-| `#papelera` | Papelera de reciclaje |
-| `#terminal` | Terminal (escribe `ayuda`) |
-| `#buscaminas` | Buscaminas |
-| `#paint` | Paint |
-| `#habilidades` | Habilidades.dll |
-| `#sistema` | Propiedades del sistema y fondo de escritorio (se abre desde Mi PC o el menú de inicio) |
+## Personalizar
 
-Para añadir un icono, copia un `<template>` y cámbiale el `id` y el `data-title`. `data-icon` acepta `doc`, `folder`, `pdf`, `mail`, `pc`, `browser`, `trash`, `terminal`, `mine`, `paint` o `dll`. Con `data-hidden` el bloque no sale en el escritorio, solo en el menú de inicio.
-
-Un enlace con `data-browser` se abre en el Navegador del escritorio. Solo las páginas de GitHub Pages (`*.github.io`) se ven dentro; el resto (GitHub, LinkedIn…) no permite mostrarse en otra página, así que el Navegador ofrece abrirlas en una pestaña nueva.
-
-## Qué se guarda en el navegador del visitante
-
-En `localStorage`: si ya vio la intro, el fondo elegido, la posición de los iconos y si silenció el sonido. **Inicio → Reiniciar…** vuelve a mostrar la intro.
+- **Disponibilidad y contacto** (comando `hire`): edita el objeto `DISPONIBILIDAD` en `js/apps.js`. El correo se toma del enlace `mailto:` de la plantilla `#contacto` en `index.html`.
+- **Proyectos**: la tabla de la plantilla `#proyectos` y la lista `REPOS_PROYECTO` en `js/archivos.js`.
+- **CV**: coloca el PDF en `assets/cv.pdf`. El botón de descarga y el archivo `cv.pdf` lo descargan como `Matthew-Garay-CV.pdf`. Si el archivo no existe, la página muestra un aviso.
+- **Tema**: `noche` (predeterminado) o `papel`, desde `sistema.cfg`.
 
 ## Estructura
 
 ```
-index.html         contenido, ventanas y pantallas de arranque
-css/styles.css     estilos
-js/main.js         escritorio, ventanas, menú, reloj, Mi PC, Navegador y Propiedades
-js/boot.js         secuencia de arranque (BIOS → carga → bienvenida)
-js/fondo.js        fondos de escritorio
-js/sonido.js       sonido de inicio y botón de silencio
-js/terminal.js     Terminal
-js/buscaminas.js   Buscaminas
-js/paint.js        Paint
-favicon.svg        icono de la pestaña
+index.html          escritorio, barra, menú y plantillas de cada ventana
+css/styles.css      estilos (variables de color en :root)
+js/main.js          gestor de ventanas, menú, barra y atajos
+js/fondo.js         fondo de atardecer con dithering, dibujado en canvas
+js/archivos.js      sistema de archivos virtual y explorador
+js/navegador.js     navegador de GitHub
+js/github.js        datos de GitHub (con caché de 10 min) y logros
+js/apps.js          terminal, buscaminas, lienzo y sistema.cfg
+js/programas.js     calculadora, notas, serpiente y monitor
+js/boot.js          secuencia de arranque (una vez por sesión)
+favicon.svg         icono de la pestaña
 ```
 
-Los scripts son clásicos (no módulos ES) para que la página funcione también abriendo el archivo sin servidor.
+## Notas
 
-## Publicar
-
-En GitHub: **Settings → Pages → Deploy from a branch → `main` / root**.
+- La API pública de GitHub permite 60 consultas por hora sin autenticación. Los datos se guardan en `sessionStorage` para no agotar ese límite.
+- Los commits en repositorios privados no aparecen en la actividad de hoy.
