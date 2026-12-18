@@ -1,22 +1,19 @@
-// Arranque: líneas de estado al estilo de un arranque de Linux (systemd) y luego la bienvenida.
+// Arranque: marca, puntos de carga y el estado de cada paso; luego la bienvenida y el escritorio.
 // No tiene botón para saltarlo. Se muestra una vez por sesión del navegador;
-// "reiniciar" en el menú de inicio lo vuelve a mostrar.
+// "Ver el arranque otra vez" en Ajustes lo vuelve a mostrar.
 (async () => {
   const KEY = 'mos-arranque';
   const boot = document.getElementById('boot');
   if (!boot) return;
-  if (sessionStorage.getItem(KEY)) return boot.remove();
+  if (sessionStorage.getItem(KEY)) { boot.remove(); openWin(T('sobre')); return; }
   sessionStorage.setItem(KEY, '1');
 
-  // Mientras arranca, el escritorio, el panel y la barra no reciben foco ni clics.
-  const detras = ['desktop', 'panel', 'bar'].map(id => document.getElementById(id));
-  const soltar = () => { detras.forEach(el => { el.inert = false; }); boot.remove(); };
+  // Mientras arranca, el escritorio, la barra y el dock no reciben foco ni clics.
+  const detras = ['escritorio', 'top', 'dock'].map(id => document.getElementById(id));
   detras.forEach(el => { el.inert = true; });
 
-  const log = boot.querySelector('.log');
-  const carga = boot.querySelector('.carga');
-  const logWrap = boot.querySelector('.log-wrap');
-  const hello = boot.querySelector('.hello');
+  const lista = boot.querySelector('.boot-pasos'), hello = boot.querySelector('.hello');
+  const puntos = boot.querySelector('.boot-puntos');
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esperar = ms => new Promise(r => setTimeout(r, reducir ? 0 : ms));
 
@@ -27,34 +24,10 @@
   const proyectos = document.getElementById('proyectos').content.querySelectorAll('tbody tr').length;
   const grupos = (document.getElementById('habilidades').content.textContent.match(/[├└]──/g) || []).length;
 
-  // Una línea nueva con la etiqueta en espera; devuelve la etiqueta para cambiarla al terminar.
-  function linea(texto) {
-    const div = document.createElement('div');
-    div.className = 'ln';
-    const tag = document.createElement('span');
-    tag.className = 'tag wait';
-    tag.textContent = '[ .... ]';
-    div.append(tag, ' ' + texto);
-    log.append(div);
-    return { tag, div };
-  }
-  function cerrar({ tag, div }, ok, nota) {
-    tag.className = 'tag ' + (ok ? 'ok' : 'fail');
-    tag.textContent = ok ? '[  OK  ]' : '[FALLO ]';
-    if (nota) div.append(' · ' + nota);
-  }
-  const BLOQUES = 24;
-  function pintarCarga(hechos, total) {
-    const pct = Math.round(hechos * 100 / total);
-    const b = Math.round(pct * BLOQUES / 100);
-    carga.textContent = `carga [${'█'.repeat(b)}${'░'.repeat(BLOQUES - b)}] ${String(pct).padStart(3)}%`;
-  }
-
-  // Cada tarea devuelve { ok, nota }. La de GitHub tiene tiempo máximo: si GitHub tarda, el arranque sigue.
-  const local = async () => { await esperar(230); return { ok: true }; };
+  const local = async () => { await esperar(260); return { ok: true }; };
   const pasos = [
-    [`Pantalla ${innerWidth}×${innerHeight}`, local],
-    [`Montando sistema de archivos (${entradas} entradas)`, local],
+    ['Preparando la pantalla', local],
+    [`Montando archivos (${entradas} elementos)`, local],
     [`Cargando habilidades (${grupos} grupos)`, local],
     [`Cargando proyectos (${proyectos})`, local],
     ['Conectando con GitHub', async () => {
@@ -64,28 +37,30 @@
       const commits = r.hoy.reduce((s, p) => s + p.n, 0);
       return { ok: true, nota: `${r.repos.length} repos · ${commits} commit(s) hoy` };
     }],
-    ['Iniciando escritorio', local],
+    ['Abriendo el escritorio', local],
   ];
 
   try {
-    let hechos = 0;
-    pintarCarga(0, pasos.length);
-    log.append(Object.assign(document.createElement('div'), { className: 'ln', textContent: 'Matthew OS 2.0 · arranque del sistema' }));
     for (const [texto, tarea] of pasos) {
-      const l = linea(texto);
+      const li = document.createElement('li');
+      li.textContent = texto + ' …';
+      lista.append(li);
       const { ok, nota } = await tarea();
-      cerrar(l, ok, nota);
-      pintarCarga(++hechos, pasos.length);
-      await esperar(80);
+      li.className = ok ? 'ok' : 'fallo';
+      li.textContent = (ok ? '✓ ' : '! ') + texto + (nota ? ' · ' + nota : '');
+      await esperar(90);
     }
-    await esperar(250);
-    logWrap.hidden = true;
+    await esperar(300);
+    puntos.hidden = true;
+    lista.hidden = true;
     hello.hidden = false;
     await esperar(1500);
     boot.classList.add('out');
-    await esperar(450);
+    await esperar(500);
   } finally {
-    // Pase lo que pase, el escritorio vuelve a estar disponible.
-    soltar();
+    // Pase lo que pase, el escritorio vuelve a estar disponible y se abre la primera ventana.
+    detras.forEach(el => { el.inert = false; });
+    boot.remove();
+    openWin(T('sobre'));
   }
 })();

@@ -1,5 +1,5 @@
 // Archivos: sistema de archivos virtual del escritorio y el explorador que lo muestra.
-// Cada entrada es una carpeta (tiene "hijos"), un archivo que abre una ventana (tpl),
+// Cada entrada es una carpeta (tiene "hijos"), un archivo que abre una app (tpl),
 // un repositorio que abre el navegador (repo) o una acción: "vcard" (tarjeta) o "cv" (PDF).
 
 const REPOS_PROYECTO = [
@@ -9,7 +9,7 @@ const REPOS_PROYECTO = [
 
 const FS = {
   Documentos: { hijos: {
-    'sobre-mi.md':      { icon: 'doc', tpl: 'sobre' },
+    'sobre-mi.md':      { icon: 'sobre', tpl: 'sobre' },
     'habilidades.tree': { icon: 'chip', tpl: 'habilidades' },
     'bitacora.md':      { icon: 'doc', tpl: 'bitacora' },
     'cv.pdf':           { icon: 'pdf', accion: 'cv' },
@@ -19,15 +19,15 @@ const FS = {
   Programas: { hijos: {
     'navegador':    { icon: 'globe', tpl: 'navegador' },
     'terminal':     { icon: 'terminal', tpl: 'terminal' },
-    'notas.txt':    { icon: 'doc', tpl: 'notas' },
+    'notas.txt':    { icon: 'nota', tpl: 'notas' },
     'calculadora':  { icon: 'calc', tpl: 'calculadora' },
     'serpiente':    { icon: 'snake', tpl: 'serpiente' },
-    'monitor.log':  { icon: 'pulse', tpl: 'monitor' },
+    'monitor.log':  { icon: 'monitor', tpl: 'monitor' },
     'github.log':   { icon: 'pulse', tpl: 'actividad' },
     'buscaminas':   { icon: 'mine', tpl: 'buscaminas' },
     'lienzo':       { icon: 'paint', tpl: 'lienzo' },
-    'sistema.cfg':  { icon: 'monitor', tpl: 'sistema' },
-    'atajos.txt':   { icon: 'terminal', tpl: 'atajos' },
+    'sistema.cfg':  { icon: 'settings', tpl: 'sistema' },
+    'atajos.txt':   { icon: 'keyboard', tpl: 'atajos' },
   } },
   Papelera: { hijos: {} },
 };
@@ -75,7 +75,6 @@ async function descargarCv() {
   }
 }
 
-// Qué tipo de entrada es, en palabras simples, para el panel de información.
 const APPS_DE_PROGRAMA = ['navegador', 'terminal', 'notas', 'calculadora', 'serpiente', 'monitor', 'actividad', 'buscaminas', 'lienzo', 'sistema', 'atajos'];
 const tipoDe = e => e.hijos ? 'Carpeta'
   : e.repo ? 'Repositorio de GitHub'
@@ -85,16 +84,18 @@ const tipoDe = e => e.hijos ? 'Carpeta'
   : 'Documento';
 
 APPS.explorador = body => {
-  body.innerHTML = `<div class="exp-bar">
-      <button class="btn" data-act="atras" aria-label="Atrás">‹</button>
-      <button class="btn" data-act="arriba" aria-label="Subir a la carpeta de arriba">↑</button>
-      <div class="ruta" aria-live="polite"></div>
-    </div>
-    <div class="exp-cuerpo">
-      <div class="exp-grid" role="listbox" aria-label="Contenido de la carpeta"></div>
-      <aside class="exp-info" aria-live="polite"></aside>
-    </div>
-    <div class="exp-estado"></div>`;
+  body.innerHTML = `<div class="exp">
+      <div class="exp-barra">
+        <button class="btn" data-act="atras" aria-label="Atrás">‹</button>
+        <button class="btn" data-act="arriba" aria-label="Subir a la carpeta de arriba">↑</button>
+        <div class="ruta" aria-live="polite"></div>
+      </div>
+      <div class="exp-cuerpo">
+        <div class="exp-grid" role="listbox" aria-label="Contenido de la carpeta"></div>
+        <aside class="exp-info" aria-live="polite"></aside>
+      </div>
+      <div class="exp-estado"></div>
+    </div>`;
   const grid = body.querySelector('.exp-grid'), info = body.querySelector('.exp-info');
   const rutaEl = body.querySelector('.ruta'), estado = body.querySelector('.exp-estado');
   let ruta = [], historial = [];
@@ -115,7 +116,7 @@ APPS.explorador = body => {
       const b = document.createElement('button');
       b.className = 'exp-item';
       b.setAttribute('role', 'option');
-      b.innerHTML = ICON[e.hijos ? 'folder' : e.icon] + '<span></span>';
+      b.innerHTML = ICONO(e.hijos ? 'folder' : e.icon) + '<span></span>';
       b.querySelector('span').textContent = nombre;
       b.addEventListener('click', () => {
         grid.querySelectorAll('.exp-item.sel').forEach(i => i.classList.remove('sel'));
