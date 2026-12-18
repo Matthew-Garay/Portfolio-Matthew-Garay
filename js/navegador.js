@@ -3,7 +3,7 @@
 // en otra página, así que se ofrece abrirlos en una pestaña nueva.
 // La API de GitHub permite 60 consultas por hora desde cada navegador sin iniciar sesión;
 // por eso las respuestas se guardan en sessionStorage.
-const GH = 'Matthew-Garay';
+const GH_USUARIO = 'Matthew-Garay';
 
 // Crea un elemento sin usar innerHTML con datos externos.
 // Propiedades: "text" pone texto; "onclick" etc. agregan listeners; el resto son atributos.
@@ -43,7 +43,7 @@ function ruta(raw) {
   const host = u.hostname.toLowerCase();
   if (host === 'github.com' || host === 'www.github.com') {
     const p = u.pathname.split('/').filter(Boolean);
-    if (p.length === 0) return { tipo: 'perfil', usuario: GH };
+    if (p.length === 0) return { tipo: 'perfil', usuario: GH_USUARIO };
     if (p.length === 1) return { tipo: 'perfil', usuario: p[0] };
     if (p.length === 2 && p[1] === 'repos') return { tipo: 'repos', usuario: p[0] };
     return { tipo: 'repo', usuario: p[0], repo: p[1] };
@@ -122,10 +122,10 @@ async function paginaRepo(usuario, nombre) {
 
 function paginaInicio() {
   const accesos = [
-    ['Mi perfil de GitHub', `https://github.com/${GH}`],
-    ['Mis repositorios', `https://github.com/${GH}/repos`],
-    ['Precision HelpDesk', `https://github.com/${GH}/Precision-Truck-Parts---Help-Desk`],
-    ['WeftScan', `https://github.com/${GH}/WeftScan`],
+    ['Mi perfil de GitHub', `https://github.com/${GH_USUARIO}`],
+    ['Mis repositorios', `https://github.com/${GH_USUARIO}/repos`],
+    ['Precision HelpDesk', `https://github.com/${GH_USUARIO}/Precision-Truck-Parts---Help-Desk`],
+    ['WeftScan', `https://github.com/${GH_USUARIO}/WeftScan`],
   ];
   return h('section', {},
     h('h2', { text: 'Hola, soy Matthew.' }),

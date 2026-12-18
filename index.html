@@ -5,28 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matthew Garay — Portfolio</title>
 <meta name="description" content="Matthew Garay: desarrollo de software, soporte técnico, bases de datos e infraestructura. Proyectos, actividad de GitHub y contacto.">
-<meta name="theme-color" content="#0C1517">
+<meta name="theme-color" content="#2b1a2e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Matthew Garay — Portfolio">
 <meta property="og:description" content="Desarrollo de software, soporte técnico, bases de datos e infraestructura.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/escritorio.css">
+<link rel="stylesheet" href="css/apps.css">
 </head>
-<body>
+<body data-theme="oscuro" data-accent="naranja">
 <noscript><p class="noscript">Este portfolio necesita JavaScript para abrir las ventanas.</p></noscript>
 
-<canvas id="wallpaper" aria-hidden="true"></canvas>
+<div class="fondo" aria-hidden="true"><svg class="ondas" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 220C180 160 360 280 560 230S900 120 1100 190 1340 260 1440 220V320H0z"/><path d="M0 270C220 230 420 320 640 285S1000 210 1220 265 1380 300 1440 290V320H0z"/></svg></div>
 
-<!-- EDITA AQUÍ: cada <template> es un archivo del escritorio. data-title = nombre del icono y de la ventana.
-     data-icon: doc, folder, pulse, chip, pdf, mail, terminal, mine, paint, monitor, globe, calc, snake.
+<!-- EDITA AQUÍ: cada <template> es una app del escritorio. data-title = nombre en el dock, la vista y la ventana.
+     data-icon: sobre, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard.
      data-app: navegador, explorador, terminal, notas, calculadora, serpiente, monitor, buscaminas, lienzo,
-               sistema, actividad, atajos (cada una tiene su código en js/).
+               ajustes, actividad, atajos (cada una tiene su código en js/).
      data-w: ancho de la ventana en px. -->
 
-<template id="sobre" data-title="sobre-mi.md" data-icon="doc">
+<template id="sobre" data-title="sobre-mi.md" data-icon="sobre">
   <h2 class="titulo">Matthew Garay</h2>
   <dl class="ficha">
     <dt>rol</dt><dd>Auxiliar de soporte de TI</dd>
@@ -83,7 +85,7 @@
   <p class="nota">Más en <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">github.com/Matthew-Garay</a></p>
 </template>
 
-<template id="actividad" data-title="github.log" data-icon="pulse" data-app="actividad" data-w="620"></template>
+<template id="actividad" data-title="github.log" data-icon="pulse" data-app="actividad" data-w="640"></template>
 
 <template id="habilidades" data-title="habilidades.tree" data-icon="chip">
   <pre class="arbol">habilidades/
@@ -95,7 +97,7 @@
 
 <template id="cv" data-title="cv.pdf" data-icon="pdf">
   <p>La versión completa de mi experiencia y formación está en LinkedIn.</p>
-  <p><button class="btn" data-cv>descargar cv.pdf</button> <a class="btn" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">abrir linkedin</a></p>
+  <p class="acciones"><button class="btn primario" data-cv>Descargar cv.pdf</button> <a class="btn" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">Abrir LinkedIn</a></p>
   <!-- El PDF va en assets/cv.pdf. El botón comprueba que exista antes de descargarlo. -->
 </template>
 
@@ -125,67 +127,63 @@
   </ul>
 </template>
 
-<template id="navegador" data-title="navegador" data-icon="globe" data-app="navegador" data-w="760"></template>
-<template id="explorador" data-title="archivos" data-icon="folder" data-app="explorador" data-w="700"></template>
-<template id="notas" data-title="notas.txt" data-icon="doc" data-app="notas" data-w="460"></template>
-<template id="calculadora" data-title="calculadora" data-icon="calc" data-app="calculadora" data-w="300"></template>
-<template id="serpiente" data-title="serpiente" data-icon="snake" data-app="serpiente" data-w="340"></template>
-<template id="monitor" data-title="monitor.log" data-icon="pulse" data-app="monitor" data-w="480"></template>
-<template id="terminal" data-title="terminal" data-icon="terminal" data-app="terminal" data-w="640"></template>
-<template id="buscaminas" data-title="buscaminas" data-icon="mine" data-app="buscaminas"></template>
-<template id="lienzo" data-title="lienzo" data-icon="paint" data-app="paint"></template>
-<template id="sistema" data-title="sistema.cfg" data-icon="monitor" data-app="sistema" data-w="460"></template>
-<template id="atajos" data-title="atajos.txt" data-icon="terminal" data-app="atajos" data-w="600"></template>
+<template id="navegador" data-title="navegador" data-icon="globe" data-app="navegador" data-w="780"></template>
+<template id="explorador" data-title="archivos" data-icon="folder" data-app="explorador" data-w="720"></template>
+<template id="notas" data-title="notas.txt" data-icon="nota" data-app="notas" data-w="460"></template>
+<template id="calculadora" data-title="calculadora" data-icon="calc" data-app="calculadora" data-w="320"></template>
+<template id="serpiente" data-title="serpiente" data-icon="snake" data-app="serpiente" data-w="360"></template>
+<template id="monitor" data-title="monitor.log" data-icon="monitor" data-app="monitor" data-w="500"></template>
+<template id="terminal" data-title="terminal" data-icon="terminal" data-app="terminal" data-w="660"></template>
+<template id="buscaminas" data-title="buscaminas" data-icon="mine" data-app="buscaminas" data-w="340"></template>
+<template id="lienzo" data-title="lienzo" data-icon="paint" data-app="lienzo" data-w="620"></template>
+<template id="sistema" data-title="sistema.cfg" data-icon="settings" data-app="ajustes" data-w="480"></template>
+<template id="atajos" data-title="atajos.txt" data-icon="keyboard" data-app="atajos" data-w="620"></template>
 
-<main id="desktop" aria-label="Escritorio"></main>
-
-<header id="panel">
-  <button id="actividades" class="pbtn" aria-haspopup="true" aria-expanded="false" title="Menú de actividades (Ctrl+Esc)">Actividades</button>
-  <div id="panel-app" aria-live="polite">escritorio</div>
-  <div class="panel-der">
-    <button id="pill-commits" class="pill" title="Actividad de GitHub (Ctrl+Alt+G)">github: …</button>
-    <span id="uptime"></span>
-    <span id="conexion">en línea</span>
-    <button id="atajos-btn" class="pbtn" title="Atajos de teclado (Ctrl+Alt+K)">atajos</button>
+<header id="top">
+  <button id="actividades" class="top-btn" aria-haspopup="true" aria-expanded="false" title="Actividades (Ctrl+Esc)">Actividades</button>
+  <span id="app-activa" class="top-app" aria-live="polite">Escritorio</span>
+  <button id="reloj-btn" class="top-reloj" title="Ajustes del sistema" aria-label="Fecha y hora">
+    <span id="reloj"></span>
+  </button>
+  <div class="top-der">
+    <button id="pill-commits" class="pill" title="Actividad de GitHub (Ctrl+Alt+G)">GitHub …</button>
+    <span id="sesion" class="top-txt"></span>
+    <span id="red" class="top-txt"><i class="punto" aria-hidden="true"></i><span>en línea</span></span>
+    <button id="atajos-btn" class="top-btn" title="Atajos de teclado (Ctrl+Alt+K)">Atajos</button>
   </div>
 </header>
 
-<nav id="menu" hidden aria-label="Menú de inicio">
-  <div class="menu-head"><span class="start-mark" aria-hidden="true"></span><span>Matthew OS 2.0</span></div>
-  <div id="menu-grupos"></div>
-  <div class="menu-pie">
-    <span>Ctrl+Esc abre este menú</span>
-    <button id="reiniciar">reiniciar</button>
-  </div>
-</nav>
+<aside id="dock" aria-label="Aplicaciones"></aside>
 
-<footer id="bar">
-  <button id="start" aria-haspopup="true" aria-expanded="false"><span class="start-mark" aria-hidden="true"></span>Inicio</button>
-  <div class="pins"></div>
-  <div id="tasks"></div>
-  <div class="tray" aria-label="Reloj del sistema">
-    <span id="reloj"></span>
-    <span id="fecha"></span>
+<main id="escritorio" aria-label="Escritorio"></main>
+
+<section id="vista" hidden aria-label="Vista de actividades">
+  <div class="vista-buscar">
+    <input id="buscar" type="search" placeholder="Escribe para buscar una app…" aria-label="Buscar aplicaciones" autocomplete="off" spellcheck="false">
   </div>
-</footer>
+  <div id="rejilla" class="rejilla" role="listbox" aria-label="Aplicaciones"></div>
+  <p class="vista-pie">Escribe para buscar · Flechas para moverte · Enter abre · Esc cierra</p>
+</section>
 
 <div id="avisos" aria-live="polite"></div>
 
 <!-- Arranque corto y automático. No tiene botón para saltarlo; se muestra una vez por sesión (js/boot.js). -->
 <div id="boot" role="dialog" aria-modal="true" aria-label="Arranque de Matthew OS">
-  <div class="log-wrap">
-    <div class="log"></div>
-    <pre class="carga" aria-hidden="true"></pre>
-  </div>
-  <div class="hello" hidden>
-    <p class="saludo">Matthew OS 2.0 · sesión iniciada</p>
-    <h1>Matthew Garay</h1>
-    <p>Estudiante de Ingeniería en Sistemas · Soporte de TI</p>
+  <div class="boot-centro">
+    <div class="boot-marca" aria-hidden="true">M</div>
+    <p class="boot-nombre">Matthew OS</p>
+    <div class="boot-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <ul class="boot-pasos" aria-live="polite"></ul>
+    <div class="hello" hidden>
+      <p class="saludo">Bienvenido</p>
+      <h1>Matthew Garay</h1>
+      <p>Estudiante de Ingeniería en Sistemas · Soporte de TI</p>
+    </div>
   </div>
 </div>
 
-<script src="js/main.js"></script>
-<script src="js/fondo.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/escritorio.js"></script>
 <script src="js/archivos.js"></script>
 <script src="js/navegador.js"></script>
 <script src="js/programas.js"></script>

@@ -37,7 +37,7 @@ APPS.calculadora = body => {
   body.querySelector('.calc-teclas').onclick = e => { const b = e.target.closest('button'); if (b) pulsar(b.dataset.k); };
   // Teclado: solo cuando esta ventana es la activa.
   document.addEventListener('keydown', e => {
-    if (!body.isConnected || !body.closest('.win.active')) return;
+    if (!body.isConnected || !body.closest('.win.activa')) return;
     const mapa = { '*': '×', '/': '÷', '-': '−', Enter: '=', '=': '=', Backspace: '⌫', Escape: 'C', ',': '.' };
     const k = mapa[e.key] || e.key;
     if (/^[\d.+−×÷%]$/.test(k) || ['=', '⌫', 'C'].includes(k)) { e.preventDefault(); pulsar(k); }
@@ -92,16 +92,16 @@ APPS.serpiente = body => {
   function dibujar() {
     const est = getComputedStyle(cv);
     const color = v => est.getPropertyValue(v).trim();
-    g.fillStyle = color('--panel'); g.fillRect(0, 0, cv.width, cv.height);
-    g.fillStyle = color('--cobalt');
+    g.fillStyle = color('--app-fondo'); g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = color('--acento');
     serp.slice(1).forEach(s => g.fillRect(s.x * T + 2, s.y * T + 2, T - 4, T - 4));
-    g.fillStyle = color('--ink');
+    g.fillStyle = color('--fg');
     g.fillRect(serp[0].x * T + 1, serp[0].y * T + 1, T - 2, T - 2);
-    g.fillStyle = color('--signal');
+    g.fillStyle = color('--acento-2');
     g.fillRect(comida.x * T + 4, comida.y * T + 4, T - 8, T - 8);
     if (fin || pausa) {
-      g.fillStyle = color('--ink');
-      g.font = '600 16px ' + color('--font');
+      g.fillStyle = color('--fg');
+      g.font = '600 16px ' + color('--fuente');
       g.textAlign = 'center';
       g.fillText(fin ? 'fin de partida' : 'pausa', cv.width / 2, cv.height / 2);
     }
@@ -146,7 +146,7 @@ APPS.serpiente = body => {
     if (b) { const [dx, dy] = b.dataset.d.split(',').map(Number); girar(dx, dy); }
   };
   document.addEventListener('keydown', e => {
-    if (!body.isConnected || !body.closest('.win.active')) return;
+    if (!body.isConnected || !body.closest('.win.activa')) return;
     const teclas = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
     if (e.key === ' ') { e.preventDefault(); if (!fin) { pausa = !pausa; dibujar(); } return; }
     if (e.key === 'Enter') { e.preventDefault(); return reiniciar(); }
@@ -215,15 +215,15 @@ APPS.monitor = body => {
   }
   function dibujarGrafica() {
     const est = getComputedStyle(cv);
-    g.fillStyle = est.getPropertyValue('--panel').trim();
+    g.fillStyle = est.getPropertyValue('--app-fondo').trim();
     g.fillRect(0, 0, cv.width, cv.height);
-    g.fillStyle = est.getPropertyValue('--cobalt').trim();
+    g.fillStyle = est.getPropertyValue('--acento').trim();
     const max = Math.max(60, ...historial);
     historial.forEach((v, i) => {
       const alto = Math.round(v / max * (cv.height - 4));
       g.fillRect(i * 4, cv.height - alto, 3, alto);
     });
-    g.fillStyle = est.getPropertyValue('--signal').trim();
+    g.fillStyle = est.getPropertyValue('--acento-2').trim();
     g.fillRect(0, cv.height - 60 / max * (cv.height - 4), cv.width, 1); // línea de 60 fps
   }
   const tiempo = setInterval(actualizar, 1000);

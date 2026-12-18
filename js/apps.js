@@ -1,5 +1,5 @@
-// Apps del escritorio: terminal, buscaminas, lienzo y sistema.cfg.
-// Todas se registran en APPS (definido en main.js) y reciben el cuerpo de su ventana.
+// Apps del escritorio: terminal, buscaminas, lienzo y ajustes.
+// Se registran en APPS (definido en escritorio.js) y reciben el cuerpo de su ventana.
 
 // EDITA ESTO: es lo que muestra el comando `hire` (y el atajo Ctrl+Alt+H).
 // Son valores de ejemplo: revísalos antes de publicar. El correo se toma de la plantilla #contacto.
@@ -11,12 +11,12 @@ const DISPONIBILIDAD = {
   linkedin: 'linkedin.com/in/matthewgarayperez',
 };
 
-// Datos del equipo de quien visita, para sistema.cfg y el comando sysinfo.
+// Datos del equipo de quien visita, para Ajustes y el comando sysinfo.
 function sysRows() {
   const ua = navigator.userAgent;
   const pick = lista => lista.find(([, re]) => re.test(ua))?.[0] || 'Desconocido';
   return [
-    ['Sistema', 'Matthew OS 2.0'],
+    ['Sistema', 'Matthew OS 3.0'],
     ['Tu navegador', pick([['Edge', /Edg\//], ['Opera', /OPR\//], ['Chrome', /Chrome\//], ['Firefox', /Firefox\//], ['Safari', /Safari\//]])],
     ['Tu sistema', pick([['Android', /Android/], ['iOS', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Mac OS/], ['Linux', /Linux/]])],
     ['Pantalla', `${screen.width} × ${screen.height}`],
@@ -29,10 +29,10 @@ function sysRows() {
   ];
 }
 
-// Caja de texto con ancho fijo para `hire`.
+// Caja de texto con ancho fijo para `hire`. El borde se ajusta al texto más largo.
 function cajaHire(filas) {
   const textos = filas.map(([k, v]) => k.padEnd(11) + v);
-  const ancho = Math.max(30, ...textos.map(t => t.length)); // el borde se ajusta al texto más largo
+  const ancho = Math.max(30, ...textos.map(t => t.length));
   const lineas = [
     '┌─ hire ' + '─'.repeat(ancho + 2 - 7) + '┐',
     ...textos.map(t => '│ ' + t.padEnd(ancho) + ' │'),
@@ -202,7 +202,7 @@ APPS.terminal = body => {
   body.onclick = () => { if (!getSelection().toString()) input.focus(); };
 
   etiqueta.textContent = prompt();
-  print('Matthew OS 2.0 · terminal\nEscribe ayuda para ver los comandos.\n');
+  print('Matthew OS 3.0 · terminal\nEscribe ayuda para ver los comandos.\n');
   return {
     run: linea => { input.focus(); ejecutar(linea); },
   };
@@ -320,15 +320,15 @@ APPS.buscaminas = body => {
 };
 
 // ---------- Lienzo: lápiz, borrador, grosor, colores, guardar PNG ----------
-APPS.paint = body => {
-  const COLORES = ['#151515', '#5E6B75', '#22726C', '#3B4DE0', '#F0A357', '#FFB020', '#2E7D4F', '#F8FAFB'];
+APPS.lienzo = body => {
+  const COLORES = ['#241F31', '#5E5C64', '#1C71D8', '#613583', '#E66100', '#F6D32D', '#26A269', '#F6F5F4'];
   body.innerHTML = `<div class="paint">
     <div class="paint-tools">
-      <button class="btn on" data-tool="lapiz">lápiz</button>
-      <button class="btn" data-tool="borrador">borrador</button>
-      <label>grosor <select><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
-      <button class="btn" data-act="limpiar">limpiar</button>
-      <button class="btn" data-act="guardar">guardar png</button>
+      <button class="btn primario" data-tool="lapiz">Lápiz</button>
+      <button class="btn" data-tool="borrador">Borrador</button>
+      <label class="grosor">Grosor <select><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+      <button class="btn" data-act="limpiar">Limpiar</button>
+      <button class="btn" data-act="guardar">Guardar PNG</button>
     </div>
     <canvas width="560" height="340" aria-label="Lienzo de dibujo"></canvas>
     <div class="palette" role="group" aria-label="Colores"></div>
@@ -358,7 +358,7 @@ APPS.paint = body => {
     if (!b) return;
     if (b.dataset.tool) {
       tool = b.dataset.tool;
-      body.querySelectorAll('[data-tool]').forEach(t => t.classList.toggle('on', t === b));
+      body.querySelectorAll('[data-tool]').forEach(t => t.classList.toggle('primario', t === b));
     }
     if (b.dataset.act === 'limpiar') limpiar();
     if (b.dataset.act === 'guardar') {
@@ -391,19 +391,34 @@ APPS.paint = body => {
   });
 };
 
-// ---------- sistema.cfg: datos del equipo, tema y efectos ----------
-APPS.sistema = body => {
-  body.innerHTML = `<dl class="sys"></dl>
-    <fieldset class="tema"><legend>Tema</legend>
-      <label><input type="radio" name="tema" value="noche"> Noche (predeterminado)</label>
-      <label><input type="radio" name="tema" value="papel"> Papel (claro)</label>
-    </fieldset>
-    <fieldset class="tema"><legend>Efectos</legend>
-      <label><input type="checkbox" name="crt"> Líneas de barrido estilo CRT</label>
-    </fieldset>`;
-  const radio = body.querySelector(`[name=tema][value="${document.body.dataset.theme}"]`);
-  if (radio) radio.checked = true;
-  body.querySelector('[name=crt]').checked = document.body.classList.contains('crt');
+// ---------- Ajustes: apariencia, datos del equipo y arranque ----------
+APPS.ajustes = body => {
+  const ACENTOS = [['naranja', 'Naranja'], ['azul', 'Azul'], ['verde', 'Verde'], ['morado', 'Morado']];
+  body.innerHTML = `<div class="ajustes">
+    <section>
+      <h3>Apariencia</h3>
+      <fieldset class="opciones"><legend>Tema</legend>
+        <label><input type="radio" name="tema" value="oscuro"> Oscuro</label>
+        <label><input type="radio" name="tema" value="claro"> Claro</label>
+      </fieldset>
+      <fieldset class="opciones"><legend>Color de acento</legend>
+        ${ACENTOS.map(([v, t]) => `<label class="acento acento-${v}"><input type="radio" name="acento" value="${v}"><span aria-hidden="true"></span> ${t}</label>`).join('')}
+      </fieldset>
+    </section>
+    <section>
+      <h3>Sistema</h3>
+      <dl class="sys"></dl>
+    </section>
+    <section>
+      <h3>Sesión</h3>
+      <p class="muted">La pantalla de arranque se muestra una vez por sesión del navegador.</p>
+      <p><button class="btn" id="ver-arranque">Ver el arranque otra vez</button></p>
+    </section>
+  </div>`;
+  const tema = document.body.dataset.theme, acento = document.body.dataset.accent;
+  body.querySelector(`[name=tema][value="${tema}"]`).checked = true;
+  body.querySelector(`[name=acento][value="${acento}"]`).checked = true;
+  body.querySelector('#ver-arranque').onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
   const dl = body.querySelector('.sys');
   for (const [k, v] of sysRows()) {
     const dt = document.createElement('dt'), dd = document.createElement('dd');
