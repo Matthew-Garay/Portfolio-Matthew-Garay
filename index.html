@@ -29,11 +29,15 @@
      data-w: ancho de la ventana en px. -->
 
 <template id="sobre" data-title="sobre-mi.md" data-icon="sobre">
-  <h2 class="titulo">Matthew Garay</h2>
+  <header class="hero">
+    <p class="hero-etiqueta">Auxiliar de soporte de TI · Desarrollador</p>
+    <h2 class="titulo">Matthew Garay</h2>
+    <p class="hero-lema">Desarrollo de software, soporte técnico e infraestructura: lo que construyo sale de resolver problemas reales.</p>
+  </header>
   <dl class="ficha">
-    <dt>rol</dt><dd>Auxiliar de soporte de TI</dd>
     <dt>estudia</dt><dd>Ingeniería en Sistemas Computacionales · TESCo</dd>
     <dt>ubicación</dt><dd>Tecámac, Estado de México</dd>
+    <dt>disponibilidad</dt><dd>escribe <b>hire</b> en la terminal</dd>
   </dl>
   <p>Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
   <p>Tecnologías: Java, Node.js, Python, C, C#, PHP, PowerShell, React, TypeScript, HTML y CSS, MySQL, SQL Server, Linux, Windows y Git.</p>
@@ -140,7 +144,7 @@
 <template id="atajos" data-title="atajos.txt" data-icon="keyboard" data-app="atajos" data-w="620"></template>
 
 <header id="top">
-  <button id="actividades" class="top-btn" aria-haspopup="true" aria-expanded="false" title="Actividades (Ctrl+Esc)">Actividades</button>
+  <button id="actividades" class="top-btn" aria-haspopup="true" aria-expanded="false" title="Actividades (Ctrl+Esc)"><span class="top-marca" data-marca aria-hidden="true"></span>Actividades</button>
   <span id="app-activa" class="top-app" aria-live="polite">Escritorio</span>
   <button id="reloj-btn" class="top-reloj" title="Ajustes del sistema" aria-label="Fecha y hora">
     <span id="reloj"></span>
@@ -170,7 +174,7 @@
 <!-- Arranque corto y automático. No tiene botón para saltarlo; se muestra una vez por sesión (js/boot.js). -->
 <div id="boot" role="dialog" aria-modal="true" aria-label="Arranque de Matthew OS">
   <div class="boot-centro">
-    <div class="boot-marca" aria-hidden="true">M</div>
+    <div class="boot-marca" data-marca aria-hidden="true"></div>
     <p class="boot-nombre">Matthew OS</p>
     <div class="boot-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <ul class="boot-pasos" aria-live="polite"></ul>

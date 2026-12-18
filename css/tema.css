@@ -9,13 +9,13 @@
 
 /* Tema oscuro (predeterminado): grafito cálido y transparencias. */
 body[data-theme="oscuro"] {
-  --panel: rgba(24, 22, 26, .82);
+  --panel: rgba(24, 22, 26, .84);
   --ventana: #2b292e;
   --cab: #37343a;
   --app: #1f1d22;
   --app-fondo: #1f1d22;
   --texto: #f3f1f4;
-  --texto2: #a9a5ad;
+  --texto2: #aaa6ae;
   --linea: rgba(255, 255, 255, .09);
   --resalte: rgba(255, 255, 255, .08);
   --acento-2: #f6d32d;
@@ -27,7 +27,7 @@ body[data-theme="oscuro"] {
 
 /* Tema claro: superficies blancas y grises suaves. */
 body[data-theme="claro"] {
-  --panel: rgba(246, 245, 244, .86);
+  --panel: rgba(246, 245, 244, .88);
   --ventana: #fbfbfb;
   --cab: #ebebed;
   --app: #ffffff;
@@ -43,8 +43,8 @@ body[data-theme="claro"] {
   color-scheme: light;
 }
 
-/* Acentos (el predeterminado es el naranja de Ubuntu). */
-body[data-accent="naranja"] { --acento: #e95420; }
-body[data-accent="azul"]    { --acento: #3584e4; }
-body[data-accent="verde"]   { --acento: #26a269; }
-body[data-accent="morado"]  { --acento: #9141ac; }
+/* Acentos: cada uno también tiñe el fondo de escritorio (tres tonos + brillo). */
+body[data-accent="naranja"] { --acento: #e95420; --fondo-1: #201329; --fondo-2: #5e2350; --fondo-3: #c8462a; --brillo: #f47a3c; }
+body[data-accent="azul"]    { --acento: #3584e4; --fondo-1: #0d1a2e; --fondo-2: #1c4a7e; --fondo-3: #2f7fd6; --brillo: #62a0ea; }
+body[data-accent="verde"]   { --acento: #26a269; --fondo-1: #0c211b; --fondo-2: #17513f; --fondo-3: #2a9a6a; --brillo: #57c28e; }
+body[data-accent="morado"]  { --acento: #9141ac; --fondo-1: #1d1032; --fondo-2: #4f2475; --fondo-3: #9141ac; --brillo: #c061cb; }

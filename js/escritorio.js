@@ -323,3 +323,6 @@ pintarConexion();
 tick();
 setInterval(tick, 1000);
 pintarDock();
+
+// Marca de Matthew OS en los puntos marcados con data-marca (barra, arranque).
+document.querySelectorAll('[data-marca]').forEach(el => { el.innerHTML = MARCA; });
