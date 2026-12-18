@@ -394,7 +394,7 @@ APPS.lienzo = body => {
 // ---------- Ajustes: apariencia, datos del equipo y arranque ----------
 APPS.ajustes = body => {
   const ACENTOS = [['naranja', 'Naranja'], ['azul', 'Azul'], ['verde', 'Verde'], ['morado', 'Morado']];
-  body.innerHTML = `<div class="ajustes">
+  body.innerHTML = `<div class="ajustes"><header class="ajustes-cab">${MARCA}<div><b>Matthew OS 3.0</b><span>Escritorio personal de Matthew Garay</span></div></header>
     <section>
       <h3>Apariencia</h3>
       <fieldset class="opciones"><legend>Tema</legend>

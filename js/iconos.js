@@ -40,3 +40,6 @@ const SVG = {
   max: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
   x: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
 };
+
+// Marca de Matthew OS: tile del color de acento con una M de trazo redondeado. Se usa en la barra, el arranque y Ajustes.
+const MARCA = '<svg class="marca" viewBox="0 0 48 48" aria-hidden="true"><rect class="marca-tile" x="1" y="1" width="46" height="46" rx="12"/><path d="M13.5 35V15.8c0-.9 1-1.4 1.7-.8L24 23.6l8.8-8.6c.7-.6 1.7-.1 1.7.8V35" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

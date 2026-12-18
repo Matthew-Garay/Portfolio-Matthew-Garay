@@ -238,3 +238,19 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
   .perfil { flex-direction: column; }
   .calc-teclas button { height: 46px; }
 }
+
+/* Sobre mí: cabecera tipo tarjeta con el acento como fondo */
+.hero {
+  padding: 20px 22px 18px; margin-bottom: 16px; border-radius: var(--radio);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--acento) 38%, transparent) 0%, color-mix(in srgb, var(--acento) 8%, transparent) 70%);
+  border: 1px solid var(--linea);
+}
+.hero .titulo { margin: 2px 0 6px; font-size: 34px; font-weight: 300; }
+.hero-etiqueta { margin: 0; font-size: 13px; font-weight: 500; color: var(--acento); }
+.hero-lema { margin: 0 !important; color: var(--texto2); font-size: 14.5px; max-width: 52ch; }
+
+/* Ajustes: cabecera con la marca */
+.ajustes-cab { display: flex; align-items: center; gap: 14px; padding-bottom: 4px; }
+.ajustes-cab .marca { width: 52px; height: 52px; flex: none; }
+.ajustes-cab b { display: block; font-size: 17px; font-weight: 500; }
+.ajustes-cab span { font-size: 13px; color: var(--texto2); }
