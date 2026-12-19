@@ -124,7 +124,7 @@ function paginaInicio() {
   const accesos = [
     ['Mi perfil de GitHub', `https://github.com/${GH_USUARIO}`],
     ['Mis repositorios', `https://github.com/${GH_USUARIO}/repos`],
-    ['Precision HelpDesk', `https://github.com/${GH_USUARIO}/Precision-Truck-Parts---Help-Desk`],
+    ['Simulador de terminal', `https://github.com/${GH_USUARIO}/simulador-terminal`],
     ['WeftScan', `https://github.com/${GH_USUARIO}/WeftScan`],
   ];
   return h('section', {},

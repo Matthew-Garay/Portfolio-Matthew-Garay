@@ -3,8 +3,7 @@
 // un repositorio que abre el navegador (repo) o una acción: "vcard" (tarjeta) o "cv" (PDF).
 
 const REPOS_PROYECTO = [
-  'Precision-Truck-Parts---Help-Desk', 'WeftScan', 'remote-support-app',
-  'resiliente-chat', 'pdf-studio', 'qr-studio',
+  'simulador-terminal', 'WeftScan', 'SIDE-B', 'Microsoft-Office-Installer', 'MG-Toolkit', 'museo-3d', 'qr-studio', 'Adobe-Genuine-Service-AGS-Alert',
 ];
 
 const FS = {
