@@ -196,6 +196,9 @@ function cerrarVista() {
 }
 const toggleVista = () => (vistaActiva() ? cerrarVista() : abrirVista());
 
+// Botones dentro de las ventanas (p. ej. "Ver proyectos") que abren otra ventana.
+document.addEventListener('click', e => { const b = e.target.closest('[data-abrir]'); if (b && T(b.dataset.abrir)) openWin(T(b.dataset.abrir)); });
+
 let visibles = [];
 function filtrar() {
   const q = normal(buscar.value.trim());

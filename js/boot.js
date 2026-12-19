@@ -62,6 +62,5 @@
     detras.forEach(el => { el.inert = false; });
     boot.remove();
     openWin(T('sobre'));
-    notificar('Bienvenido. Usa Ctrl+Esc o la tecla Super para ver las apps.');
   }
 })();

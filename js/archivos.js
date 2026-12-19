@@ -10,7 +10,6 @@ const FS = {
   Documentos: { hijos: {
     'sobre-mi.md':      { icon: 'sobre', tpl: 'sobre' },
     'habilidades.tree': { icon: 'chip', tpl: 'habilidades' },
-    'bitacora.md':      { icon: 'doc', tpl: 'bitacora' },
     'cv.pdf':           { icon: 'pdf', accion: 'cv' },
     'contacto.vcf':     { icon: 'mail', accion: 'vcard' },
   } },

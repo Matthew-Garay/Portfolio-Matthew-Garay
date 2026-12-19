@@ -98,9 +98,11 @@ function cargarGitHub() {
 function actualizarPanelGitHub() {
   const pill = document.getElementById('pill-commits');
   if (!pill) return;
+  pill.hidden = false;
   if (ESTADO_GH.error) { pill.textContent = 'github: sin datos'; pill.title = ESTADO_GH.error; return; }
   if (!ESTADO_GH.listo) { pill.textContent = 'github: …'; return; }
   const total = ESTADO_GH.hoy.reduce((s, p) => s + p.n, 0);
+  pill.hidden = total === 0; // un cero en la barra parece inactividad: se oculta
   pill.textContent = `commits hoy: ${total}`;
   pill.title = 'Ver actividad y logros de GitHub (Ctrl+Alt+G)';
 }
