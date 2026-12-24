@@ -22,6 +22,7 @@ body[data-theme="oscuro"] {
   --ok: #8ae234;
   --fallo: #ffa348;
   --fondo-base: #1b1420;
+  --enlace: color-mix(in srgb, var(--acento) 55%, #fff); /* 5:1 o más con los 4 acentos */
   color-scheme: dark;
 }
 
@@ -40,6 +41,7 @@ body[data-theme="claro"] {
   --ok: #1e7a3c;
   --fallo: #b15a00;
   --fondo-base: #3c2a4a;
+  --enlace: color-mix(in srgb, var(--acento) 70%, #000); /* 5:1 o más con los 4 acentos */
   color-scheme: light;
 }
 
