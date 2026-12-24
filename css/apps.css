@@ -8,7 +8,7 @@
 .win-cuerpo ul { padding-left: 20px; margin: 0 0 12px; }
 .win-cuerpo li { margin-bottom: 4px; }
 .nota { font-size: 13px; color: var(--texto2); }
-.acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px !important; }
 code, kbd { font-family: var(--mono); font-size: 12.5px; }
 
 /* Controles: botones pastilla y campos */
@@ -35,7 +35,6 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .tabla td strong { display: block; font-weight: 500; }
 .tabla td small { display: block; color: var(--texto2); margin-top: 3px; line-height: 1.45; }
 .estado-piloto { color: var(--fallo); font-weight: 500; }
-.estado-ok { color: var(--ok); font-weight: 500; }
 .ficha { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0 0 16px; padding: 12px 14px; background: var(--app); border-radius: var(--radio); }
 .ficha dt { color: var(--texto2); }
 .ficha dd { margin: 0; }
@@ -246,8 +245,8 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
   border: 1px solid var(--linea);
 }
 .hero .titulo { margin: 2px 0 6px; font-size: 34px; font-weight: 300; }
-.hero-etiqueta { margin: 0; font-size: 13px; font-weight: 500; color: var(--acento); }
-.hero-lema { margin: 0 !important; color: var(--texto2); font-size: 14.5px; max-width: 52ch; }
+.hero-etiqueta { margin: 0; font-size: 13px; font-weight: 500; color: var(--texto); } /* el acento no llega a 4.5:1 sobre el degradado */
+.hero-lema { margin: 0 !important; color: var(--texto); font-size: 14.5px; max-width: 52ch; }
 
 /* Ajustes: cabecera con la marca */
 .ajustes-cab { display: flex; align-items: center; gap: 14px; padding-bottom: 4px; }
@@ -255,7 +254,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .ajustes-cab b { display: block; font-size: 17px; font-weight: 500; }
 .ajustes-cab span { font-size: 13px; color: var(--texto2); }
 
-.acciones-hero{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.acciones-hero{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 
 /* Proyectos destacados: captura + problema, solución y resultado */
 .destacado { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; margin: 0 0 14px; padding: 14px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); }
@@ -263,10 +262,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .destacado h3 { margin: 0 0 8px !important; font-size: 16px; }
 .destacado h3 strong { font-weight: 500; }
 .destacado h3 small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--texto2); }
-.caso { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 12px; font-size: 13px; line-height: 1.45; }
-.caso dt { color: var(--acento); font-weight: 500; }
+.caso { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 16px; font-size: 13px; line-height: 1.45; }
+.caso dt { color: var(--texto2); font-weight: 500; }
 .caso dd { margin: 0; }
-.destacado .acciones { margin: 0 !important; }
 @media (max-width: 720px) { .destacado { grid-template-columns: 1fr; } }
 
 /* Sobre mí: puesto y tecnologías agrupadas */
@@ -274,3 +272,4 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .puesto p { margin: 0 0 6px !important; }
 .puesto ul { margin: 0 !important; }
 .tecnologias dt { white-space: nowrap; }
+.tabla td:last-child { white-space: nowrap; }

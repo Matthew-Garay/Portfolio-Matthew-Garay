@@ -130,7 +130,7 @@ APPS.terminal = body => {
       return 'Abriendo ' + arg + '...';
     },
     proyectos: () => [...T('proyectos').content.querySelectorAll('.destacado, tbody tr')]
-      .map(el => `  ${el.querySelector('strong').textContent.padEnd(32)}${el.dataset.estado || el.cells[2].textContent}`)
+      .map(el => `  ${el.querySelector('strong').textContent.padEnd(32)}${(el.cells ? el.cells[1] : el.querySelector('h3 small')).textContent}`)
       .join('\n'),
     commits: async () => {
       const gh = await cargarGitHub();

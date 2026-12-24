@@ -15,7 +15,7 @@ body[data-theme="oscuro"] {
   --app: #1f1d22;
   --app-fondo: #1f1d22;
   --texto: #f3f1f4;
-  --texto2: #aaa6ae;
+  --texto2: #bdb9c1; /* 6.3:1 o más sobre ventana y cabecera */
   --linea: rgba(255, 255, 255, .09);
   --resalte: rgba(255, 255, 255, .08);
   --acento-2: #f6d32d;
@@ -33,7 +33,7 @@ body[data-theme="claro"] {
   --app: #ffffff;
   --app-fondo: #ffffff;
   --texto: #2e3436;
-  --texto2: #6b6f72;
+  --texto2: #585c5f; /* 5.6:1 o más sobre ventana y cabecera */
   --linea: rgba(0, 0, 0, .1);
   --resalte: rgba(0, 0, 0, .06);
   --acento-2: #c99700;

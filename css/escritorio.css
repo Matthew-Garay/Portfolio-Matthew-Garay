@@ -222,7 +222,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   #top { font-size: 12px; }
   #app-activa { display: none; }
-  #sesion, #red span, #atajos-btn { display: none; }
+  #red span, #atajos-btn { display: none; }
   #dock {
     left: 0; right: 0; top: auto; bottom: 0; transform: none;
     flex-direction: row; justify-content: center; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));

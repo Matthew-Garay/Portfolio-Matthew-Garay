@@ -23,7 +23,7 @@
 <div class="fondo" aria-hidden="true"><svg class="ondas" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 220C180 160 360 280 560 230S900 120 1100 190 1340 260 1440 220V320H0z"/><path d="M0 270C220 230 420 320 640 285S1000 210 1220 265 1380 300 1440 290V320H0z"/></svg></div>
 
 <!-- EDITA AQUÍ: cada <template> es una app del escritorio. data-title = nombre en el dock, la vista y la ventana.
-     data-icon: sobre, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard.
+     data-icon: sobre, code, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard.
      data-app: navegador, explorador, terminal, notas, calculadora, serpiente, monitor, buscaminas, lienzo,
                ajustes, actividad, atajos (cada una tiene su código en js/).
      data-w: ancho de la ventana en px. -->
@@ -61,9 +61,9 @@
   </dl>
 </template>
 
-<template id="proyectos" data-title="proyectos/" data-icon="folder" data-w="780">
+<template id="proyectos" data-title="proyectos/" data-icon="code" data-w="780">
   <h3>Destacados</h3>
-  <article class="destacado" data-estado="público" aria-labelledby="d-weftscan">
+  <article class="destacado" aria-labelledby="d-weftscan">
     <img src="assets/img/weftscan.webp" width="800" height="487" alt="WeftScan: lista de dispositivos de una red de oficina con tipo, marca, modelo y puertos abiertos" loading="lazy">
     <div>
       <h3 id="d-weftscan"><strong>WeftScan</strong> <small>Python · redes · seguridad</small></h3>
@@ -75,7 +75,7 @@
       <p class="acciones"><a class="btn primario" href="https://github.com/Matthew-Garay/WeftScan" target="_blank" rel="noopener">Ver código</a></p>
     </div>
   </article>
-  <article class="destacado" data-estado="demo en línea" aria-labelledby="d-simulador">
+  <article class="destacado" aria-labelledby="d-simulador">
     <img src="assets/img/simulador.webp" width="800" height="500" alt="Simulador de terminal: consola de CMD junto a la referencia de comandos y el panel de sintaxis" loading="lazy">
     <div>
       <h3 id="d-simulador"><strong>Simulador de terminal</strong> <small>JavaScript</small></h3>
@@ -87,7 +87,7 @@
       <p class="acciones"><a class="btn primario" href="https://matthew-garay.github.io/simulador-terminal/" target="_blank" rel="noopener">Probar demo</a> <a class="btn" href="https://github.com/Matthew-Garay/simulador-terminal" target="_blank" rel="noopener">Ver código</a></p>
     </div>
   </article>
-  <article class="destacado" data-estado="demo en línea" aria-labelledby="d-office">
+  <article class="destacado" aria-labelledby="d-office">
     <img src="assets/img/office.webp" width="800" height="500" alt="Página del instalador de Office: comando de PowerShell para copiar y versiones LTSC disponibles" loading="lazy">
     <div>
       <h3 id="d-office"><strong>Instalador de Microsoft Office</strong> <small>PowerShell</small></h3>
@@ -101,36 +101,31 @@
   </article>
   <h3>Otros proyectos</h3>
   <table class="tabla">
-    <thead><tr><th>nombre</th><th>stack</th><th>estado</th><th>enlaces</th></tr></thead>
+    <thead><tr><th>nombre</th><th>stack</th><th>enlaces</th></tr></thead>
     <tbody>
       <tr>
         <td><strong>SIDE-B</strong><small>Lo que suena en Windows, convertido en CD, cassette o tocadiscos 3D en el escritorio: letra en karaoke, widget y tarjetas para compartir.</small></td>
         <td>JavaScript</td>
-        <td class="estado-ok">demo en línea</td>
         <td><a href="https://matthew-garay.github.io/SIDE-B/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/SIDE-B" target="_blank" rel="noopener">código</a></td>
       </tr>
       <tr>
         <td><strong>MG-Toolkit</strong><small>Herramientas de limpieza, optimización y reparación de Windows 10 y 11 en un solo archivo .bat.</small></td>
         <td>Batch</td>
-        <td class="estado-ok">público</td>
         <td><a href="https://github.com/Matthew-Garay/MG-Toolkit" target="_blank" rel="noopener">código</a></td>
       </tr>
       <tr>
         <td><strong>Museo 3D</strong><small>Museo de arte en 3D dentro del navegador, hecho con Three.js.</small></td>
         <td>HTML, Three.js</td>
-        <td class="estado-ok">demo en línea</td>
         <td><a href="https://matthew-garay.github.io/museo-3d/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/museo-3d" target="_blank" rel="noopener">código</a></td>
       </tr>
       <tr>
         <td><strong>QR Studio</strong><small>Generador de códigos QR con logo, patrones, colores y degradados.</small></td>
         <td>JavaScript</td>
-        <td class="estado-ok">demo en línea</td>
         <td><a href="https://matthew-garay.github.io/qr-studio/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/qr-studio" target="_blank" rel="noopener">código</a></td>
       </tr>
       <tr>
         <td><strong>Quitar avisos de Adobe AGS</strong><small>Script de PowerShell que detiene y desactiva Adobe Genuine Service para quitar sus avisos de Acrobat. Es reversible.</small></td>
         <td>PowerShell</td>
-        <td class="estado-ok">público</td>
         <td><a href="https://github.com/Matthew-Garay/Adobe-Genuine-Service-AGS-Alert" target="_blank" rel="noopener">código</a></td>
       </tr>
     </tbody>
@@ -184,7 +179,6 @@
   </button>
   <div class="top-der">
     <button id="pill-commits" class="pill" title="Actividad de GitHub (Ctrl+Alt+G)">GitHub …</button>
-    <span id="sesion" class="top-txt"></span>
     <span id="red" class="top-txt"><i class="punto" aria-hidden="true"></i><span>en línea</span></span>
     <button id="atajos-btn" class="top-btn" title="Atajos de teclado (Ctrl+Alt+K)">Atajos</button>
   </div>

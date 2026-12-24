@@ -308,12 +308,11 @@ $('#atajos-btn').onclick = () => openWin(T('atajos'));
 $('#reloj-btn').onclick = () => openWin(T('sistema'));
 $('#pill-commits').onclick = () => openWin(T('actividad'));
 
-// ---------- Barra superior: reloj, sesión y conexión ----------
-const reloj = $('#reloj'), sesion = $('#sesion'), red = $('#red');
+// ---------- Barra superior: reloj y conexión ----------
+const reloj = $('#reloj'), red = $('#red');
 function tick() {
   const f = new Date().toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' });
   reloj.textContent = f.replace('.', '') + '  ' + hora();
-  sesion.textContent = dur(performance.now() / 1000 | 0);
 }
 function pintarConexion() {
   const en = navigator.onLine;
