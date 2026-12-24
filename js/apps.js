@@ -129,8 +129,8 @@ APPS.terminal = body => {
       openWin(T('navegador')).api.go(arg);
       return 'Abriendo ' + arg + '...';
     },
-    proyectos: () => [...T('proyectos').content.querySelectorAll('tbody tr')]
-      .map(tr => `  ${tr.cells[0].querySelector('strong').textContent.padEnd(22)}${tr.cells[2].textContent}`)
+    proyectos: () => [...T('proyectos').content.querySelectorAll('.destacado, tbody tr')]
+      .map(el => `  ${el.querySelector('strong').textContent.padEnd(32)}${el.dataset.estado || el.cells[2].textContent}`)
       .join('\n'),
     commits: async () => {
       const gh = await cargarGitHub();

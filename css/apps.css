@@ -256,3 +256,21 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .ajustes-cab span { font-size: 13px; color: var(--texto2); }
 
 .acciones-hero{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+
+/* Proyectos destacados: captura + problema, solución y resultado */
+.destacado { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; margin: 0 0 14px; padding: 14px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); }
+.destacado img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); align-self: start; }
+.destacado h3 { margin: 0 0 8px !important; font-size: 16px; }
+.destacado h3 strong { font-weight: 500; }
+.destacado h3 small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--texto2); }
+.caso { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 12px; font-size: 13px; line-height: 1.45; }
+.caso dt { color: var(--acento); font-weight: 500; }
+.caso dd { margin: 0; }
+.destacado .acciones { margin: 0 !important; }
+@media (max-width: 720px) { .destacado { grid-template-columns: 1fr; } }
+
+/* Sobre mí: puesto y tecnologías agrupadas */
+.puesto { padding: 12px 14px; margin-bottom: 4px; background: var(--app); border-radius: var(--radio); }
+.puesto p { margin: 0 0 6px !important; }
+.puesto ul { margin: 0 !important; }
+.tecnologias dt { white-space: nowrap; }

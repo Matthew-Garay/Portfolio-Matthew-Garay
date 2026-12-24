@@ -44,37 +44,70 @@
     <dt>disponibilidad</dt><dd>escribe <b>hire</b> en la terminal</dd>
   </dl>
   <p>Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
-  <p>Tecnologías: Java, Node.js, Python, C, C#, PHP, PowerShell, React, TypeScript, HTML y CSS, MySQL, SQL Server, Linux, Windows y Git.</p>
+  <h3>Experiencia</h3>
+  <div class="puesto">
+    <p><strong>Auxiliar de soporte de TI</strong></p>
+    <!-- EDITA AQUÍ: añade la fecha de inicio cuando quieras mostrarla, p. ej. <span class="muted">desde marzo 2025</span> -->
+    <ul>
+      <li>Atiendo incidencias de usuarios: equipos, red, impresoras y cuentas.</li>
+      <li>Gestiono bases de datos e infraestructura, y convierto las tareas repetidas del soporte en herramientas propias como el instalador de Office.</li>
+    </ul>
+  </div>
+  <h3>Tecnologías</h3>
+  <dl class="ficha tecnologias">
+    <dt>desarrollo</dt><dd>Java · Python · C · C# · PHP · TypeScript · React · Node.js · HTML y CSS</dd>
+    <dt>bases de datos</dt><dd>MySQL · SQL Server</dd>
+    <dt>infraestructura</dt><dd>Windows · Linux · PowerShell · redes · Git</dd>
+  </dl>
 </template>
 
-<template id="proyectos" data-title="proyectos/" data-icon="folder">
+<template id="proyectos" data-title="proyectos/" data-icon="folder" data-w="780">
+  <h3>Destacados</h3>
+  <article class="destacado" data-estado="público" aria-labelledby="d-weftscan">
+    <img src="assets/img/weftscan.webp" width="800" height="487" alt="WeftScan: lista de dispositivos de una red de oficina con tipo, marca, modelo y puertos abiertos" loading="lazy">
+    <div>
+      <h3 id="d-weftscan"><strong>WeftScan</strong> <small>Python · redes · seguridad</small></h3>
+      <dl class="caso">
+        <dt>problema</dt><dd>En una oficina pequeña nadie sabe qué equipos hay conectados a la red ni cuáles exponen servicios inseguros, y las herramientas profesionales piden servidor o configuración compleja.</dd>
+        <dt>solución</dt><dd>App de escritorio para Windows que descubre cada dispositivo (ARP, ICMP, SSDP, mDNS), identifica tipo, marca y modelo, revisa puertos abiertos y audita riesgos como SMBv1, FTP anónimo o certificados vencidos. Todo local, sin enviar datos fuera.</dd>
+        <dt>resultado</dt><dd>Clasifica dispositivos en 18 tipos, guarda historial y compara escaneos, programa escaneos con reporte HTML y está traducida a 5 idiomas.</dd>
+      </dl>
+      <p class="acciones"><a class="btn primario" href="https://github.com/Matthew-Garay/WeftScan" target="_blank" rel="noopener">Ver código</a></p>
+    </div>
+  </article>
+  <article class="destacado" data-estado="demo en línea" aria-labelledby="d-simulador">
+    <img src="assets/img/simulador.webp" width="800" height="500" alt="Simulador de terminal: consola de CMD junto a la referencia de comandos y el panel de sintaxis" loading="lazy">
+    <div>
+      <h3 id="d-simulador"><strong>Simulador de terminal</strong> <small>JavaScript</small></h3>
+      <dl class="caso">
+        <dt>problema</dt><dd>Practicar comandos de soporte y administración en tu propio equipo da miedo: un rm o un del mal escrito borra archivos reales.</dd>
+        <dt>solución</dt><dd>Simulador web de CMD, PowerShell, Linux y un servidor de laboratorio sobre un disco virtual aislado, con lecciones, ejercicios que se validan solos y escenarios de incidentes reales (disco lleno, fuerza bruta, nginx caído).</dd>
+        <dt>resultado</dt><dd>27 lecciones, 41 retos y referencia de más de 150 comandos, cubiertos por 10 suites de pruebas automáticas. Se usa gratis desde el navegador.</dd>
+      </dl>
+      <p class="acciones"><a class="btn primario" href="https://matthew-garay.github.io/simulador-terminal/" target="_blank" rel="noopener">Probar demo</a> <a class="btn" href="https://github.com/Matthew-Garay/simulador-terminal" target="_blank" rel="noopener">Ver código</a></p>
+    </div>
+  </article>
+  <article class="destacado" data-estado="demo en línea" aria-labelledby="d-office">
+    <img src="assets/img/office.webp" width="800" height="500" alt="Página del instalador de Office: comando de PowerShell para copiar y versiones LTSC disponibles" loading="lazy">
+    <div>
+      <h3 id="d-office"><strong>Instalador de Microsoft Office</strong> <small>PowerShell</small></h3>
+      <dl class="caso">
+        <dt>problema</dt><dd>Instalar Office en cada equipo a mano (descargar, configurar la herramienta de implementación, elegir apps) es lento y repetitivo en el día a día del soporte.</dd>
+        <dt>solución</dt><dd>Script de PowerShell que descarga e instala Office LTSC desde los servidores de Microsoft con un solo comando, con interfaz gráfica o de consola y sin dependencias externas.</dd>
+        <dt>resultado</dt><dd>Una instalación completa con un comando, para 4 versiones (2024, 2021, 2019 y 2016), con guía de solución de problemas y página propia.</dd>
+      </dl>
+      <p class="acciones"><a class="btn primario" href="https://matthew-garay.github.io/Microsoft-Office-Installer/" target="_blank" rel="noopener">Ver página</a> <a class="btn" href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" target="_blank" rel="noopener">Ver código</a></p>
+    </div>
+  </article>
+  <h3>Otros proyectos</h3>
   <table class="tabla">
-    <caption>8 proyectos públicos en GitHub</caption>
     <thead><tr><th>nombre</th><th>stack</th><th>estado</th><th>enlaces</th></tr></thead>
     <tbody>
-      <tr>
-        <td><strong>Simulador de terminal</strong><small>Simulador web de CMD, PowerShell y Linux, con un servidor de laboratorio, para practicar sin tocar tu equipo.</small></td>
-        <td>JavaScript</td>
-        <td class="estado-ok">demo en línea</td>
-        <td><a href="https://matthew-garay.github.io/simulador-terminal/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/simulador-terminal" target="_blank" rel="noopener">código</a></td>
-      </tr>
-      <tr>
-        <td><strong>WeftScan</strong><small>Escáner de red y auditoría de seguridad para Windows: descubre dispositivos, puertos abiertos y riesgos.</small></td>
-        <td>Python, redes, seguridad</td>
-        <td class="estado-ok">público</td>
-        <td><a href="https://github.com/Matthew-Garay/WeftScan" target="_blank" rel="noopener">código</a></td>
-      </tr>
       <tr>
         <td><strong>SIDE-B</strong><small>Lo que suena en Windows, convertido en CD, cassette o tocadiscos 3D en el escritorio: letra en karaoke, widget y tarjetas para compartir.</small></td>
         <td>JavaScript</td>
         <td class="estado-ok">demo en línea</td>
         <td><a href="https://matthew-garay.github.io/SIDE-B/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/SIDE-B" target="_blank" rel="noopener">código</a></td>
-      </tr>
-      <tr>
-        <td><strong>Instalador de Microsoft Office</strong><small>Instala Office LTSC 2024, 2021, 2019 y 2016 en Windows con un solo comando de PowerShell, con interfaz gráfica y de consola.</small></td>
-        <td>PowerShell</td>
-        <td class="estado-ok">demo en línea</td>
-        <td><a href="https://matthew-garay.github.io/Microsoft-Office-Installer/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" target="_blank" rel="noopener">código</a></td>
       </tr>
       <tr>
         <td><strong>MG-Toolkit</strong><small>Herramientas de limpieza, optimización y reparación de Windows 10 y 11 en un solo archivo .bat.</small></td>
@@ -109,10 +142,9 @@
 
 <template id="habilidades" data-title="habilidades.tree" data-icon="chip">
   <pre class="arbol">habilidades/
-├── lenguajes/   Java · Python · C · C# · PHP · TypeScript · PowerShell
-├── web/         React · Node.js · HTML · CSS
-├── datos/       MySQL · SQL Server
-└── sistemas/    Windows · Linux · Git · soporte técnico · infraestructura</pre>
+├── desarrollo/       Java · Python · C · C# · PHP · TypeScript · React · Node.js · HTML · CSS
+├── bases-de-datos/   MySQL · SQL Server
+└── infraestructura/  Windows · Linux · PowerShell · redes · Git · soporte técnico</pre>
 </template>
 
 <template id="cv" data-title="cv.pdf" data-icon="pdf">
@@ -182,7 +214,7 @@
     <div class="hello" hidden>
       <p class="saludo">Bienvenido</p>
       <h1>Matthew Garay</h1>
-      <p>Estudiante de Ingeniería en Sistemas · Soporte de TI</p>
+      <p>Auxiliar de soporte de TI · Desarrollador</p>
     </div>
   </div>
 </div>

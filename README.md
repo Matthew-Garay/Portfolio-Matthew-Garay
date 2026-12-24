@@ -25,7 +25,7 @@ python -m http.server 8000
 
 - **Disponibilidad y contacto** (comando `hire`): edita `DISPONIBILIDAD` en `js/apps.js`. El correo se toma del enlace `mailto:` de la plantilla `#contacto` en `index.html`.
 - **Apps y contenido**: cada `<template>` de `index.html` es una app. `data-title` es su nombre, `data-icon` su icono (lista en `js/iconos.js`) y `data-app` su código.
-- **Proyectos**: la tabla de la plantilla `#proyectos` y `REPOS_PROYECTO` en `js/archivos.js`.
+- **Proyectos**: las tarjetas `.destacado` (capturas en `assets/img/`) y la tabla de la plantilla `#proyectos` y `REPOS_PROYECTO` en `js/archivos.js`.
 - **CV**: coloca el PDF en `assets/cv.pdf`. El botón y el archivo `cv.pdf` lo descargan como `Matthew-Garay-CV.pdf`. Si no existe, la página muestra un aviso.
 - **Colores**: variables de tema en `css/tema.css`.
 

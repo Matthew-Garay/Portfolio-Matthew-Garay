@@ -21,7 +21,7 @@
   const entradas = (function contar(nodo) {
     return Object.values(nodo.hijos).reduce((s, e) => s + (e.hijos ? contar(e) : 1), 0);
   })({ hijos: FS });
-  const proyectos = document.getElementById('proyectos').content.querySelectorAll('tbody tr').length;
+  const proyectos = document.getElementById('proyectos').content.querySelectorAll('.destacado, tbody tr').length;
   const grupos = (document.getElementById('habilidades').content.textContent.match(/[├└]──/g) || []).length;
 
   const local = async () => { await esperar(260); return { ok: true }; };
