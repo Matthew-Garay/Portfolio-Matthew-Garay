@@ -169,8 +169,8 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Avisos ---------- */
 #avisos {
-  position: fixed; top: 42px; left: 50%; transform: translateX(-50%); z-index: 950;
-  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; max-width: 92vw;
+  position: fixed; top: 42px; left: 8px; right: 8px; z-index: 950;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
 }
 .toast {
   padding: 10px 18px; border-radius: 999px; font-size: 13px; color: #fff;
@@ -222,7 +222,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   #top { font-size: 12px; }
   #app-activa { display: none; }
-  #red span, #atajos-btn { display: none; }
+  #atajos-btn, #pill-commits { display: none; }
   #dock {
     left: 0; right: 0; top: auto; bottom: 0; transform: none;
     flex-direction: row; justify-content: center; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
@@ -253,3 +253,65 @@ button { font: inherit; color: inherit; }
 .boot-marca .marca { filter: drop-shadow(0 16px 34px rgba(0, 0, 0, .4)); }
 
 .pill[hidden]{display:none}
+
+/* ---------- Menú de estado ---------- */
+.top-btn.estado { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; }
+.estado svg { width: 15px; height: 15px; }
+.estado.sin-red .i-red { opacity: .4; }
+.estado.silencio .ondas-vol { display: none; }
+#estado-btn[aria-expanded="true"], #reloj-btn[aria-expanded="true"] { background: var(--resalte); }
+
+/* ---------- Paneles emergentes: menús y calendario ---------- */
+.menu, .panel-cal {
+  position: fixed; z-index: 960; padding: 6px; min-width: 220px;
+  background: var(--ventana); color: var(--texto); border: 1px solid var(--linea); border-radius: var(--radio);
+  box-shadow: var(--sombra); animation: aparece .15s var(--ease);
+}
+.menu button {
+  display: block; width: 100%; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent;
+  text-align: left; cursor: pointer; white-space: nowrap;
+}
+.menu button:hover, .menu button:focus-visible { background: var(--resalte); outline: none; }
+.menu hr { border: 0; border-top: 1px solid var(--linea); margin: 6px 4px; }
+.panel-cal:focus { outline: none; }
+.panel-cal { width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 56px); overflow: auto; padding: 14px 16px; }
+.cal-hoy b { display: block; font-size: 13px; color: var(--texto2); font-weight: 500; text-transform: capitalize; }
+.cal-hoy span { font-size: 18px; }
+.cal { width: 100%; margin: 10px 0 4px; border-collapse: collapse; text-align: center; font-size: 13px; }
+.cal caption { text-align: left; font-weight: 500; padding-bottom: 6px; }
+.cal th { color: var(--texto2); font-weight: 500; padding: 4px 0; }
+.cal td { padding: 5px 0; border-radius: 999px; }
+.cal td.hoy { background: var(--acento); color: #fff; font-weight: 700; }
+.panel-cal h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 500; }
+.tray { list-style: none; margin: 0; padding: 0; }
+.tray li { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--linea); font-size: 13px; }
+.tray-tipo { font-size: 12px; color: var(--texto2); }
+.tray b { font-weight: 500; }
+.enlace { border: 0; background: none; padding: 0; color: var(--enlace); cursor: pointer; text-align: left; font: inherit; }
+.enlace:hover { text-decoration: underline; }
+
+/* ---------- Avisos con botón ---------- */
+.toast.con-accion { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; pointer-events: auto; max-width: 100%; border-radius: 22px; }
+.toast.con-accion .btn { padding: 5px 14px; }
+.toast-x { border: 0; background: transparent; color: #fff; font-size: 18px; line-height: 1; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+.toast-x:hover { background: rgba(255, 255, 255, .14); }
+
+/* ---------- Accesos directos del escritorio ---------- */
+#escritorio { position: fixed; top: 48px; right: 14px; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+.icono-escritorio {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; width: 96px; padding: 10px 6px;
+  border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; font-size: 12.5px; font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+.icono-escritorio:hover, .icono-escritorio:focus-visible { background: rgba(255, 255, 255, .14); }
+.icono-escritorio .ico { width: 48px; height: 48px; }
+
+/* ---------- Apagado ---------- */
+#apagado { position: fixed; inset: 0; z-index: 3000; display: grid; place-content: center; justify-items: center; gap: 16px; background: #000; color: #d8d4da; animation: fundido .4s ease; }
+#apagado p { margin: 0; }
+
+/* Resultados de proyectos en la vista de Actividades */
+.tile small { margin-top: -6px; font-size: 11px; font-weight: 400; color: rgba(255, 255, 255, .7); }
+
+/* En móvil las ventanas ocupan la pantalla: los accesos directos estorbarían (el dock y el menú siguen). */
+@media (max-width: 760px) { #escritorio { display: none; } }

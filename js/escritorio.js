@@ -15,23 +15,72 @@ const hora = () => new Date().toLocaleTimeString('es', { hour: '2-digit', minute
 const dur = s => [s / 3600 | 0, (s % 3600) / 60 | 0, s % 60].map(n => String(n).padStart(2, '0')).join(':');
 const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// Sonido de aviso: un tono corto con Web Audio. "Sonido" en el menú de estado lo apaga (mos-silencio).
+let audio;
+function sonar() {
+  if (localStorage.getItem('mos-silencio')) return;
+  try {
+    audio ??= new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.setValueAtTime(880, t);
+    o.frequency.exponentialRampToValueAtTime(1320, t + .08);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.06, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + .26);
+  } catch { /* sin Web Audio o sin permiso del navegador: el aviso se ve igual */ }
+}
+
 // Notificaciones: aparecen bajo la barra superior y desaparecen solas.
-function notificar(texto) {
+// accion (opcional): { texto, abrir } añade un botón que abre esa ventana; esas duran más.
+function notificar(texto, accion) {
   const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = texto;
+  t.className = 'toast' + (accion ? ' con-accion' : '');
+  t.append(Object.assign(document.createElement('span'), { textContent: texto }));
+  if (accion) {
+    const b = Object.assign(document.createElement('button'), { className: 'btn primario', textContent: accion.texto });
+    b.onclick = () => { t.remove(); openWin(T(accion.abrir)); };
+    const x = Object.assign(document.createElement('button'), { className: 'toast-x', textContent: '×', title: 'Cerrar aviso' });
+    x.setAttribute('aria-label', 'Cerrar aviso');
+    x.onclick = () => t.remove();
+    t.append(b, x);
+  }
   $('#avisos').append(t);
-  setTimeout(() => t.remove(), 3800);
+  sonar();
+  setTimeout(() => t.remove(), accion ? 12000 : 3800);
+}
+
+// Aviso de disponibilidad: una vez por sesión, al terminar el arranque.
+function avisoPracticas() {
+  if (sessionStorage.getItem('mos-aviso')) return;
+  sessionStorage.setItem('mos-aviso', '1');
+  notificar('Matthew está disponible para prácticas', { texto: 'Contactar', abrir: 'contacto' });
 }
 
 // ---------- Tema y color de acento (Ajustes) ----------
 const TEMAS = ['oscuro', 'claro'];
 const ACENTOS = ['naranja', 'azul', 'verde', 'morado'];
+// Fondos: "acento" sigue al color de acento; los demás son fijos (css/tema.css, body[data-fondo]).
+const FONDOS = [['acento', 'Del color de acento'], ['noche', 'Noche'], ['bosque', 'Bosque'], ['arena', 'Arena']];
+// Marca la opción elegida en las ventanas de Ajustes abiertas (el tema también cambia desde el menú de estado).
+const marcar = (name, valor) => document.querySelectorAll(`[name=${name}][value="${valor}"]`).forEach(r => { r.checked = true; });
 function setTema(nombre) {
   if (!TEMAS.includes(nombre)) nombre = 'oscuro';
   document.body.dataset.theme = nombre;
   localStorage.setItem('mos-tema', nombre);
+  marcar('tema', nombre);
 }
+function setFondo(nombre) {
+  if (!FONDOS.some(([v]) => v === nombre)) nombre = 'acento';
+  document.body.dataset.fondo = nombre;
+  localStorage.setItem('mos-fondo', nombre);
+  marcar('fondo', nombre);
+}
+const siguienteFondo = () => {
+  const i = FONDOS.findIndex(([v]) => v === document.body.dataset.fondo);
+  setFondo(FONDOS[(i + 1) % FONDOS.length][0]);
+};
 function setAcento(nombre) {
   if (!ACENTOS.includes(nombre)) nombre = 'naranja';
   document.body.dataset.accent = nombre;
@@ -39,7 +88,9 @@ function setAcento(nombre) {
 }
 setTema(localStorage.getItem('mos-tema'));
 setAcento(localStorage.getItem('mos-acento'));
+setFondo(localStorage.getItem('mos-fondo'));
 document.addEventListener('change', e => {
+  if (e.target.name === 'fondo') setFondo(e.target.value);
   if (e.target.name === 'tema') setTema(e.target.value);
   if (e.target.name === 'acento') setAcento(e.target.value);
 });
@@ -199,22 +250,28 @@ const toggleVista = () => (vistaActiva() ? cerrarVista() : abrirVista());
 // Botones dentro de las ventanas (p. ej. "Ver proyectos") que abren otra ventana.
 document.addEventListener('click', e => { const b = e.target.closest('[data-abrir]'); if (b && T(b.dataset.abrir)) openWin(T(b.dataset.abrir)); });
 
+// Resultados de la vista: apps siempre; proyectos solo al buscar (por nombre, stack o descripción).
 let visibles = [];
 function filtrar() {
   const q = normal(buscar.value.trim());
-  visibles = templates.filter(t => !q || normal(t.dataset.title).includes(q));
+  const apps = templates.filter(t => !q || normal(t.dataset.title).includes(q))
+    .map(t => ({ titulo: t.dataset.title, icon: t.dataset.icon, abrir: () => openWin(t) }));
+  const proyectos = !q ? [] : PROYECTOS.filter(p => normal(`${p.nombre} ${p.stack} ${p.desc}`).includes(q))
+    .map(p => ({ titulo: p.nombre, icon: p.icon, nota: 'proyecto', abrir: () => abrirProyecto(p.id) }));
+  visibles = [...apps, ...proyectos];
   selVista = 0;
-  rejilla.replaceChildren(...visibles.map((t, i) => {
+  rejilla.replaceChildren(...visibles.map((r, i) => {
     const b = document.createElement('button');
     b.className = 'tile';
     b.setAttribute('role', 'option');
     b.dataset.i = i;
-    b.innerHTML = ICONO(t.dataset.icon) + '<span></span>';
-    b.querySelector('span').textContent = t.dataset.title;
-    b.onclick = () => { cerrarVista(); openWin(t); };
+    b.innerHTML = ICONO(r.icon) + '<span></span>' + (r.nota ? '<small></small>' : '');
+    b.querySelector('span').textContent = r.titulo;
+    if (r.nota) b.querySelector('small').textContent = r.nota;
+    b.onclick = () => { cerrarVista(); r.abrir(); };
     return b;
   }));
-  if (!visibles.length) rejilla.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Ninguna app coincide con la búsqueda.' }));
+  if (!visibles.length) rejilla.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Ninguna app ni proyecto coincide con la búsqueda.' }));
   marcarSel();
 }
 function marcarSel() {
@@ -227,7 +284,7 @@ buscar.addEventListener('keydown', e => {
   const cols = getComputedStyle(rejilla).gridTemplateColumns.split(' ').length || 1;
   const mueve = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
   if (mueve) { e.preventDefault(); selVista = Math.min(visibles.length - 1, Math.max(0, selVista + mueve)); marcarSel(); return; }
-  if (e.key === 'Enter') { e.preventDefault(); const t = visibles[selVista]; cerrarVista(); openWin(t); }
+  if (e.key === 'Enter') { e.preventDefault(); const r = visibles[selVista]; cerrarVista(); r.abrir(); }
 });
 vista.addEventListener('click', e => { if (e.target === vista) cerrarVista(); });
 
@@ -305,23 +362,14 @@ APPS.atajos = body => {
 
 $('#actividades').onclick = e => { e.stopPropagation(); toggleVista(); };
 $('#atajos-btn').onclick = () => openWin(T('atajos'));
-$('#reloj-btn').onclick = () => openWin(T('sistema'));
 $('#pill-commits').onclick = () => openWin(T('actividad'));
 
-// ---------- Barra superior: reloj y conexión ----------
-const reloj = $('#reloj'), red = $('#red');
+// ---------- Barra superior: reloj (el calendario y el menú de estado están en js/barra.js) ----------
+const reloj = $('#reloj');
 function tick() {
   const f = new Date().toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' });
   reloj.textContent = f.replace('.', '') + '  ' + hora();
 }
-function pintarConexion() {
-  const en = navigator.onLine;
-  red.querySelector('span').textContent = en ? 'en línea' : 'sin conexión';
-  red.classList.toggle('off', !en);
-}
-addEventListener('online', pintarConexion);
-addEventListener('offline', pintarConexion);
-pintarConexion();
 tick();
 setInterval(tick, 1000);
 pintarDock();

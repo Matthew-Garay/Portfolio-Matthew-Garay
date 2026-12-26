@@ -50,3 +50,8 @@ body[data-accent="naranja"] { --acento: #e95420; --fondo-1: #201329; --fondo-2: 
 body[data-accent="azul"]    { --acento: #3584e4; --fondo-1: #0d1a2e; --fondo-2: #1c4a7e; --fondo-3: #2f7fd6; --brillo: #62a0ea; }
 body[data-accent="verde"]   { --acento: #26a269; --fondo-1: #0c211b; --fondo-2: #17513f; --fondo-3: #2a9a6a; --brillo: #57c28e; }
 body[data-accent="morado"]  { --acento: #9141ac; --fondo-1: #1d1032; --fondo-2: #4f2475; --fondo-3: #9141ac; --brillo: #c061cb; }
+
+/* Fondos fijos (Ajustes › Fondo). "acento" no tiene regla: usa los tonos del acento de arriba. */
+body[data-accent][data-fondo="noche"]  { --fondo-1: #0b1026; --fondo-2: #1d2b64; --fondo-3: #3a4a9f; --brillo: #7c8cf0; }
+body[data-accent][data-fondo="bosque"] { --fondo-1: #0c1a12; --fondo-2: #1e4d3a; --fondo-3: #4f7f52; --brillo: #a3c76d; }
+body[data-accent][data-fondo="arena"]  { --fondo-1: #24170f; --fondo-2: #6b4a2b; --fondo-3: #b9803f; --brillo: #f0c27a; }

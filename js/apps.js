@@ -41,6 +41,94 @@ function cajaHire(filas) {
   return lineas.join('\n');
 }
 
+// neofetch: logo en texto y perfil, leído de "sobre mí" y de los proyectos (no hay datos escritos dos veces).
+function neofetch() {
+  const sobre = T('sobre').content;
+  const txt = sel => sobre.querySelector(sel)?.textContent.trim().replace(/\s+/g, ' ') || '';
+  const navegador = sysRows().find(([k]) => k === 'Tu navegador')[1];
+  const logo = [
+    ' ##        ## ',
+    ' ###      ### ',
+    ' ####    #### ',
+    ' ## ##  ## ## ',
+    ' ##  ####  ## ',
+    ' ##   ##   ## ',
+    ' ##        ## ',
+    '              ',
+  ];
+  const info = [
+    'matthew@os',
+    '----------',
+    'SO:          Matthew OS 3.0',
+    'Rol:         ' + txt('.hero-etiqueta'),
+    'Estudios:    ' + txt('.ficha dd'),
+    'Ubicación:   ' + sobre.querySelectorAll('.ficha dd')[1].textContent.trim(),
+    'Proyectos:   ' + PROYECTOS.length + ' públicos (escribe proyectos)',
+    'Desarrollo:  ' + txt('.tecnologias dd').split(' · ').slice(0, 6).join(' · ') + ' …',
+    'Shell:       mosh (escribe ayuda)',
+    'Navegador:   ' + navegador,
+    'Contacto:    ' + correoDeContacto(),
+  ];
+  return info.map((l, i) => (logo[i] ?? ' '.repeat(14)) + '   ' + l).join('\n');
+}
+
+// ---------- Centro de software: cada proyecto como una app, con su ficha ----------
+APPS.centro = body => {
+  const enlaces = p => [
+    p.demo ? `<a class="btn primario" href="${p.demo}" target="_blank" rel="noopener">${p.demoTexto || 'Abrir demo'}</a>` : '',
+    `<a class="btn${p.demo ? '' : ' primario'}" href="${p.codigo}" target="_blank" rel="noopener">Ver código</a>`,
+  ].join(' ');
+  const tarjeta = p => `<button class="app-card" data-id="${p.id}">
+      ${ICONO(p.icon)}
+      <span class="app-nombre">${p.nombre}</span>
+      <span class="app-stack">${p.stack}</span>
+      ${p.destacado ? '<span class="app-sello">destacada</span>' : ''}
+    </button>`;
+
+  function lista() {
+    body.innerHTML = `<div class="centro">
+      <p class="muted">${PROYECTOS.length} proyectos públicos. Abre uno para ver captura, demo y código.</p>
+      <h3>Destacadas</h3>
+      <div class="app-grid">${PROYECTOS.filter(p => p.destacado).map(tarjeta).join('')}</div>
+      <h3>Más apps</h3>
+      <div class="app-grid">${PROYECTOS.filter(p => !p.destacado).map(tarjeta).join('')}</div>
+      <p class="nota">Más en <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">github.com/Matthew-Garay</a></p>
+    </div>`;
+    body.querySelectorAll('.app-card').forEach(b => { b.onclick = () => ver(b.dataset.id); });
+  }
+
+  function ver(id) {
+    const p = PROYECTOS.find(x => x.id === id);
+    if (!p) return lista();
+    const caso = p.problema ? `<dl class="caso">
+        <dt>problema</dt><dd>${p.problema}</dd>
+        <dt>solución</dt><dd>${p.solucion}</dd>
+        <dt>resultado</dt><dd>${p.resultado}</dd>
+      </dl>` : '';
+    const creado = new Date(p.creado + 'T12:00').toLocaleDateString('es', { month: 'long', year: 'numeric' });
+    body.innerHTML = `<div class="centro ficha-app">
+      <button class="btn volver">‹ Todas las apps</button>
+      <header class="ficha-cab">${ICONO(p.icon)}<div><h3>${p.nombre}</h3><p class="muted">${p.stack} · desde ${creado}</p></div></header>
+      <p class="acciones">${enlaces(p)}</p>
+      ${p.img ? `<img class="captura" src="assets/img/${p.img}.webp" width="800" height="${p.img === 'weftscan' ? 487 : 500}" alt="${p.alt}">` : ''}
+      <p>${p.desc}</p>
+      ${caso}
+    </div>`;
+    const volver = body.querySelector('.volver');
+    volver.onclick = lista;
+    volver.focus();
+    body.scrollTop = 0;
+  }
+
+  lista();
+  return { ver };
+};
+
+// Abre el centro de software en la ficha de un proyecto (explorador, terminal, buscador y calendario).
+function abrirProyecto(id) {
+  openWin(T('proyectos')).api?.ver(id);
+}
+
 // ---------- Terminal: navega el mismo sistema de archivos que el explorador ----------
 APPS.terminal = body => {
   body.innerHTML = '<pre class="term-out" aria-live="polite"></pre><form class="term-line"><label for="term-in">matthew@os:~$</label><input id="term-in" autocomplete="off" spellcheck="false" autocapitalize="off"></form>';
@@ -49,7 +137,7 @@ APPS.terminal = body => {
   const historial = [];
   let h = 0, cwd = []; // cwd: carpeta actual como lista de nombres
 
-  const print = texto => { out.textContent += texto + '\n'; body.scrollTop = body.scrollHeight; };
+  const print = texto => { out.textContent += texto + '\n'; out.scrollTop = out.scrollHeight; };
   const sinAcentos = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const rutaTexto = () => '~' + cwd.map(n => '/' + n).join('');
   const prompt = () => `matthew@os:${rutaTexto()}$`;
@@ -68,14 +156,15 @@ APPS.terminal = body => {
       'pwd                 carpeta actual',
       'ls                  lista la carpeta actual',
       'cd <carpeta>        entra a una carpeta (cd .. sube, cd ~ vuelve)',
-      'cat <archivo>       muestra un documento de texto',
+      'cat <archivo>       muestra un documento de texto (prueba cat cv.txt)',
       'abrir <nombre>      abre un programa o documento en una ventana',
       'web <url>           abre una dirección en el navegador',
       'proyectos           lista de proyectos',
+      'neofetch            mi perfil, al estilo de Linux',
       'commits             commits públicos de hoy (GitHub)',
       'logros              logros calculados con tu actividad pública',
       'hire                disponibilidad y cómo contactarte',
-      'cv                  descarga el CV (assets/cv.pdf)',
+      'cv                  descarga el CV en PDF',
       'atajos              lista de atajos de teclado',
       'whoami              quién soy',
       'sysinfo             datos de tu equipo',
@@ -83,6 +172,8 @@ APPS.terminal = body => {
       'fecha               fecha y hora',
       'eco <texto>         repite el texto',
       'cls                 limpia la pantalla',
+      '',
+      'Tab completa comandos y nombres de archivo. Flechas: comandos anteriores.',
     ].join('\n'),
     pwd: () => rutaTexto(),
     ls: () => {
@@ -108,8 +199,9 @@ APPS.terminal = body => {
       if (!e) return `cat: ${arg}: no existe`;
       if (e.hijos) return `cat: ${arg}: es una carpeta`;
       if (e.accion === 'vcard') return 'Es una tarjeta de contacto. Descárgala desde archivos.';
-      if (e.accion === 'cv') return 'Es un PDF. Usa el comando cv para descargarlo.';
-      if (e.repo) return `cat: ${arg}: es un repositorio. Usa web github.com/Matthew-Garay/${e.repo}`;
+      if (e.texto) return e.texto();
+      if (e.tpl === 'cv') return 'Es un PDF. Usa abrir cv.pdf para verlo, o cat cv.txt para el resumen en texto.';
+      if (e.proyecto) return `cat: ${arg}: es un proyecto. Usa abrir ${arg}`;
       const t = T(e.tpl);
       if (t.dataset.app) return `cat: ${arg}: es un programa. Usa abrir ${arg}`;
       return textoDe(t);
@@ -120,8 +212,8 @@ APPS.terminal = body => {
       if (!e) return `abrir: ${arg}: no existe`;
       if (e.hijos) return `abrir: ${arg}: es una carpeta. Usa cd.`;
       if (e.tpl) { openWin(T(e.tpl)); return 'Abriendo ' + arg + '...'; }
-      if (e.repo) { openWin(T('navegador')).api.go('https://github.com/Matthew-Garay/' + e.repo); return 'Abriendo ' + arg + ' en el navegador...'; }
-      if (e.accion === 'cv') { descargarCv(); return 'Descargando el CV...'; }
+      if (e.proyecto) { abrirProyecto(e.proyecto); return 'Abriendo ' + arg + ' en el centro de software...'; }
+      if (e.texto) return e.texto();
       return 'Este archivo no se puede abrir desde la terminal. Usa archivos.';
     },
     web: arg => {
@@ -129,9 +221,8 @@ APPS.terminal = body => {
       openWin(T('navegador')).api.go(arg);
       return 'Abriendo ' + arg + '...';
     },
-    proyectos: () => [...T('proyectos').content.querySelectorAll('.destacado, tbody tr')]
-      .map(el => `  ${el.querySelector('strong').textContent.padEnd(32)}${(el.cells ? el.cells[1] : el.querySelector('h3 small')).textContent}`)
-      .join('\n'),
+    proyectos: () => PROYECTOS.map(p => `  ${p.nombre.padEnd(32)}${p.stack}`).join('\n') + '\n\nabrir proyectos/ para verlos con capturas',
+    neofetch: () => neofetch(),
     commits: async () => {
       const gh = await cargarGitHub();
       if (gh.error) return 'GitHub no respondió: ' + gh.error;
@@ -167,7 +258,7 @@ APPS.terminal = body => {
     },
     cv: () => { descargarCv(); return 'Descargando assets/cv.pdf...'; },
     atajos: () => ATAJOS.map(a => a.keys.padEnd(18) + a.desc).join('\n'),
-    whoami: () => 'matthew · estudiante de Ingeniería en Sistemas Computacionales · soporte de TI',
+    whoami: () => 'matthew · auxiliar de soporte de TI · desarrollador · estudiante de Ingeniería en Sistemas Computacionales',
     sysinfo: () => sysRows().map(([k, v]) => `${k.padEnd(14)}${v}`).join('\n'),
     uptime: () => 'sesión activa ' + dur(performance.now() / 1000 | 0),
     fecha: () => new Date().toLocaleString('es'),
@@ -192,8 +283,20 @@ APPS.terminal = body => {
     input.value = '';
     ejecutar(linea);
   };
+  // Tab completa el comando (primera palabra) o un nombre de la carpeta actual (las demás).
   // Flechas arriba/abajo recorren los comandos anteriores.
   input.onkeydown = e => {
+    // Con la línea vacía o con Shift, Tab mueve el foco como siempre: no atrapa a quien navega con teclado.
+    if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) {
+      e.preventDefault();
+      const nombres = input.value.includes(' ')
+        ? Object.entries(nodoEn(cwd).hijos).map(([k, v]) => (v.hijos ? k + '/' : k))
+        : Object.keys(CMDS);
+      const { valor, opciones } = completar(input.value, nombres);
+      if (opciones.length > 1) print(prompt() + ' ' + input.value + '\n' + opciones.join('  '));
+      input.value = valor;
+      return;
+    }
     if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
     e.preventDefault();
     h = Math.min(historial.length, Math.max(0, h + (e.key === 'ArrowUp' ? -1 : 1)));
@@ -404,6 +507,9 @@ APPS.ajustes = body => {
       <fieldset class="opciones"><legend>Color de acento</legend>
         ${ACENTOS.map(([v, t]) => `<label class="acento acento-${v}"><input type="radio" name="acento" value="${v}"><span aria-hidden="true"></span> ${t}</label>`).join('')}
       </fieldset>
+      <fieldset class="opciones"><legend>Fondo de escritorio</legend>
+        ${FONDOS.map(([v, t]) => `<label><input type="radio" name="fondo" value="${v}"> ${t}</label>`).join('')}
+      </fieldset>
     </section>
     <section>
       <h3>Sistema</h3>
@@ -418,6 +524,7 @@ APPS.ajustes = body => {
   const tema = document.body.dataset.theme, acento = document.body.dataset.accent;
   body.querySelector(`[name=tema][value="${tema}"]`).checked = true;
   body.querySelector(`[name=acento][value="${acento}"]`).checked = true;
+  body.querySelector(`[name=fondo][value="${document.body.dataset.fondo}"]`).checked = true;
   body.querySelector('#ver-arranque').onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
   const dl = body.querySelector('.sys');
   for (const [k, v] of sysRows()) {

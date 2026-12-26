@@ -256,16 +256,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 
 .acciones-hero{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 
-/* Proyectos destacados: captura + problema, solución y resultado */
-.destacado { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; margin: 0 0 14px; padding: 14px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); }
-.destacado img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linea); align-self: start; }
-.destacado h3 { margin: 0 0 8px !important; font-size: 16px; }
-.destacado h3 strong { font-weight: 500; }
-.destacado h3 small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--texto2); }
+/* Ficha de proyecto: problema, solución y resultado */
 .caso { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 16px; font-size: 13px; line-height: 1.45; }
 .caso dt { color: var(--texto2); font-weight: 500; }
 .caso dd { margin: 0; }
-@media (max-width: 720px) { .destacado { grid-template-columns: 1fr; } }
 
 /* Sobre mí: puesto y tecnologías agrupadas */
 .puesto { padding: 12px 14px; margin-bottom: 4px; background: var(--app); border-radius: var(--radio); }
@@ -273,3 +267,37 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .puesto ul { margin: 0 !important; }
 .tecnologias dt { white-space: nowrap; }
 .tabla td:last-child { white-space: nowrap; }
+
+/* Centro de software: cuadrícula de apps y ficha */
+.centro h3 { margin: 18px 0 10px; }
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.app-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px 14px;
+  background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); cursor: pointer; text-align: center;
+}
+.app-card:hover { border-color: var(--acento); }
+.app-card .ico { width: 56px; height: 56px; margin-bottom: 6px; }
+.app-nombre { font-weight: 500; line-height: 1.3; }
+.app-stack { font-size: 12px; color: var(--texto2); }
+.app-sello { position: absolute; top: 8px; right: 8px; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--resalte); color: var(--texto2); }
+.ficha-app .volver { margin-bottom: 14px; }
+.ficha-cab { display: flex; align-items: center; gap: 14px; }
+.ficha-cab .ico { width: 64px; height: 64px; }
+.ficha-cab h3 { margin: 0 !important; font-size: 20px; font-weight: 500; }
+.ficha-cab p { margin: 2px 0 0 !important; font-size: 13px; }
+.captura { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--linea); }
+
+/* Visor de documentos */
+.visor { display: flex; flex-direction: column; gap: 12px; height: min(72vh, 820px); }
+.visor-barra { margin: 0 !important; }
+.visor iframe { flex: 1; width: 100%; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.visor-vacio { text-align: center; padding: 24px 12px; }
+.visor-vacio .ico { width: 64px; height: 64px; margin: 0 auto 10px; }
+.visor-vacio .acciones { justify-content: center; }
+
+/* Monitor: pestañas y procesos */
+.pestanas { display: flex; gap: 4px; margin-bottom: 14px; padding: 3px; background: var(--app); border-radius: 999px; width: fit-content; }
+.pestanas button { border: 0; background: transparent; padding: 6px 16px; border-radius: 999px; cursor: pointer; font-weight: 500; color: var(--texto2); }
+.pestanas [aria-selected="true"] { background: var(--resalte); color: var(--texto); }
+.procesos td:first-child { font-family: var(--mono); color: var(--texto2); }
+.procesos .activo { color: var(--ok); }

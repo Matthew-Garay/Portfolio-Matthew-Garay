@@ -5,7 +5,7 @@
   const KEY = 'mos-arranque';
   const boot = document.getElementById('boot');
   if (!boot) return;
-  if (sessionStorage.getItem(KEY)) { boot.remove(); openWin(T('sobre')); return; }
+  if (sessionStorage.getItem(KEY)) { boot.remove(); openWin(T('sobre')); avisoPracticas(); return; }
   sessionStorage.setItem(KEY, '1');
 
   // Mientras arranca, el escritorio, la barra y el dock no reciben foco ni clics.
@@ -21,7 +21,7 @@
   const entradas = (function contar(nodo) {
     return Object.values(nodo.hijos).reduce((s, e) => s + (e.hijos ? contar(e) : 1), 0);
   })({ hijos: FS });
-  const proyectos = document.getElementById('proyectos').content.querySelectorAll('.destacado, tbody tr').length;
+  const proyectos = PROYECTOS.length;
   const grupos = (document.getElementById('habilidades').content.textContent.match(/[├└]──/g) || []).length;
 
   const local = async () => { await esperar(260); return { ok: true }; };
@@ -62,5 +62,6 @@
     detras.forEach(el => { el.inert = false; });
     boot.remove();
     openWin(T('sobre'));
+    avisoPracticas();
   }
 })();

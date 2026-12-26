@@ -157,11 +157,41 @@ APPS.serpiente = body => {
   // Pausa al cerrar: el intervalo se detiene solo cuando la ventana desaparece.
 };
 
-// ---------- Monitor del sistema: datos reales de este navegador ----------
+// Procesos del monitor: las tecnologías de "sobre mí" (.tecnologias), agrupadas. Sin porcentajes a propósito.
+function filasProcesos() {
+  let pid = 1200;
+  return [...T('sobre').content.querySelectorAll('.tecnologias dt')].flatMap(dt =>
+    dt.nextElementSibling.textContent.split('·').map(t => `<tr><td>${pid++}</td><td>${t.trim()}</td><td>${dt.textContent}</td><td class="activo">en ejecución</td></tr>`)).join('');
+}
+
+// ---------- Monitor del sistema: rendimiento real de este navegador y procesos (habilidades) ----------
 APPS.monitor = body => {
-  body.innerHTML = `<canvas width="440" height="110" aria-label="Gráfica de cuadros por segundo"></canvas>
-    <dl class="sys mon"></dl>
-    <p class="muted">Datos reales de tu navegador. Se actualiza cada segundo. La latencia mide la respuesta de este mismo sitio.</p>`;
+  body.innerHTML = `<div class="pestanas" role="tablist" aria-label="Vistas del monitor">
+      <button role="tab" id="tab-rend" aria-controls="pan-rend" aria-selected="true">Rendimiento</button>
+      <button role="tab" id="tab-proc" aria-controls="pan-proc" aria-selected="false" tabindex="-1">Procesos</button>
+    </div>
+    <div role="tabpanel" id="pan-rend" aria-labelledby="tab-rend">
+      <canvas width="440" height="110" aria-label="Gráfica de cuadros por segundo"></canvas>
+      <dl class="sys mon"></dl>
+      <p class="muted">Datos reales de tu navegador. Se actualiza cada segundo. La latencia mide la respuesta de este mismo sitio.</p>
+    </div>
+    <div role="tabpanel" id="pan-proc" aria-labelledby="tab-proc" hidden>
+      <table class="tabla procesos"><thead><tr><th>PID</th><th>proceso</th><th>grupo</th><th>estado</th></tr></thead><tbody>${filasProcesos()}</tbody></table>
+      <p class="nota">Cada proceso es una tecnología que uso. Sin porcentajes: lo que sé hacer con ellas se ve en el centro de software.</p>
+    </div>`;
+  // Pestañas: clic o flechas izquierda/derecha.
+  const tabs = [...body.querySelectorAll('[role=tab]')];
+  const elegir = tab => tabs.forEach(t => {
+    const si = t === tab;
+    t.setAttribute('aria-selected', si);
+    t.tabIndex = si ? 0 : -1;
+    body.querySelector('#' + t.getAttribute('aria-controls')).hidden = !si;
+    if (si) t.focus();
+  });
+  tabs.forEach((t, i) => {
+    t.onclick = () => elegir(t);
+    t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') elegir(tabs[(i + 1) % 2]); };
+  });
   const cv = body.querySelector('canvas'), g = cv.getContext('2d'), dl = body.querySelector('.mon');
   const filas = ['FPS', 'memoria JS', 'conexión', 'latencia a este sitio', 'batería', 'sesión'];
   const valores = {};

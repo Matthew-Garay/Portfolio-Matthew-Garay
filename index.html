@@ -33,8 +33,9 @@
 <!-- EDITA AQUÍ: cada <template> es una app del escritorio. data-title = nombre en el dock, la vista y la ventana.
      data-icon: sobre, code, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard.
      data-app: navegador, explorador, terminal, notas, calculadora, serpiente, monitor, buscaminas, lienzo,
-               ajustes, actividad, atajos (cada una tiene su código en js/).
-     data-w: ancho de la ventana en px. -->
+               ajustes, actividad, atajos, centro (proyectos), visor (cv.pdf) (cada una tiene su código en js/).
+     data-w: ancho de la ventana en px.
+     Los proyectos se editan en PROYECTOS (js/archivos.js); estudios y trabajo del calendario en TRAYECTORIA (js/barra.js). -->
 
 <template id="sobre" data-title="sobre-mi.md" data-icon="sobre">
   <header class="hero">
@@ -69,77 +70,7 @@
   </dl>
 </template>
 
-<template id="proyectos" data-title="proyectos/" data-icon="code" data-w="780">
-  <h3>Destacados</h3>
-  <article class="destacado" aria-labelledby="d-weftscan">
-    <img src="assets/img/weftscan.webp" width="800" height="487" alt="WeftScan: lista de dispositivos de una red de oficina con tipo, marca, modelo y puertos abiertos" loading="lazy">
-    <div>
-      <h3 id="d-weftscan"><strong>WeftScan</strong> <small>Python · redes · seguridad</small></h3>
-      <dl class="caso">
-        <dt>problema</dt><dd>En una oficina pequeña nadie sabe qué equipos hay conectados a la red ni cuáles exponen servicios inseguros, y las herramientas profesionales piden servidor o configuración compleja.</dd>
-        <dt>solución</dt><dd>App de escritorio para Windows que descubre cada dispositivo (ARP, ICMP, SSDP, mDNS), identifica tipo, marca y modelo, revisa puertos abiertos y audita riesgos como SMBv1, FTP anónimo o certificados vencidos. Todo local, sin enviar datos fuera.</dd>
-        <dt>resultado</dt><dd>Clasifica dispositivos en 18 tipos, guarda historial y compara escaneos, programa escaneos con reporte HTML y está traducida a 5 idiomas.</dd>
-      </dl>
-      <p class="acciones"><a class="btn primario" href="https://github.com/Matthew-Garay/WeftScan" target="_blank" rel="noopener">Ver código</a></p>
-    </div>
-  </article>
-  <article class="destacado" aria-labelledby="d-simulador">
-    <img src="assets/img/simulador.webp" width="800" height="500" alt="Simulador de terminal: consola de CMD junto a la referencia de comandos y el panel de sintaxis" loading="lazy">
-    <div>
-      <h3 id="d-simulador"><strong>Simulador de terminal</strong> <small>JavaScript</small></h3>
-      <dl class="caso">
-        <dt>problema</dt><dd>Practicar comandos de soporte y administración en tu propio equipo da miedo: un rm o un del mal escrito borra archivos reales.</dd>
-        <dt>solución</dt><dd>Simulador web de CMD, PowerShell, Linux y un servidor de laboratorio sobre un disco virtual aislado, con lecciones, ejercicios que se validan solos y escenarios de incidentes reales (disco lleno, fuerza bruta, nginx caído).</dd>
-        <dt>resultado</dt><dd>27 lecciones, 41 retos y referencia de más de 150 comandos, cubiertos por 10 suites de pruebas automáticas. Se usa gratis desde el navegador.</dd>
-      </dl>
-      <p class="acciones"><a class="btn primario" href="https://matthew-garay.github.io/simulador-terminal/" target="_blank" rel="noopener">Probar demo</a> <a class="btn" href="https://github.com/Matthew-Garay/simulador-terminal" target="_blank" rel="noopener">Ver código</a></p>
-    </div>
-  </article>
-  <article class="destacado" aria-labelledby="d-office">
-    <img src="assets/img/office.webp" width="800" height="500" alt="Página del instalador de Office: comando de PowerShell para copiar y versiones LTSC disponibles" loading="lazy">
-    <div>
-      <h3 id="d-office"><strong>Instalador de Microsoft Office</strong> <small>PowerShell</small></h3>
-      <dl class="caso">
-        <dt>problema</dt><dd>Instalar Office en cada equipo a mano (descargar, configurar la herramienta de implementación, elegir apps) es lento y repetitivo en el día a día del soporte.</dd>
-        <dt>solución</dt><dd>Script de PowerShell que descarga e instala Office LTSC desde los servidores de Microsoft con un solo comando, con interfaz gráfica o de consola y sin dependencias externas.</dd>
-        <dt>resultado</dt><dd>Una instalación completa con un comando, para 4 versiones (2024, 2021, 2019 y 2016), con guía de solución de problemas y página propia.</dd>
-      </dl>
-      <p class="acciones"><a class="btn primario" href="https://matthew-garay.github.io/Microsoft-Office-Installer/" target="_blank" rel="noopener">Ver página</a> <a class="btn" href="https://github.com/Matthew-Garay/Microsoft-Office-Installer" target="_blank" rel="noopener">Ver código</a></p>
-    </div>
-  </article>
-  <h3>Otros proyectos</h3>
-  <table class="tabla">
-    <thead><tr><th>nombre</th><th>stack</th><th>enlaces</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><strong>SIDE-B</strong><small>Lo que suena en Windows, convertido en CD, cassette o tocadiscos 3D en el escritorio: letra en karaoke, widget y tarjetas para compartir.</small></td>
-        <td>JavaScript</td>
-        <td><a href="https://matthew-garay.github.io/SIDE-B/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/SIDE-B" target="_blank" rel="noopener">código</a></td>
-      </tr>
-      <tr>
-        <td><strong>MG-Toolkit</strong><small>Herramientas de limpieza, optimización y reparación de Windows 10 y 11 en un solo archivo .bat.</small></td>
-        <td>Batch</td>
-        <td><a href="https://github.com/Matthew-Garay/MG-Toolkit" target="_blank" rel="noopener">código</a></td>
-      </tr>
-      <tr>
-        <td><strong>Museo 3D</strong><small>Museo de arte en 3D dentro del navegador, hecho con Three.js.</small></td>
-        <td>HTML, Three.js</td>
-        <td><a href="https://matthew-garay.github.io/museo-3d/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/museo-3d" target="_blank" rel="noopener">código</a></td>
-      </tr>
-      <tr>
-        <td><strong>QR Studio</strong><small>Generador de códigos QR con logo, patrones, colores y degradados.</small></td>
-        <td>JavaScript</td>
-        <td><a href="https://matthew-garay.github.io/qr-studio/" target="_blank" rel="noopener">demo</a> · <a href="https://github.com/Matthew-Garay/qr-studio" target="_blank" rel="noopener">código</a></td>
-      </tr>
-      <tr>
-        <td><strong>Quitar avisos de Adobe AGS</strong><small>Script de PowerShell que detiene y desactiva Adobe Genuine Service para quitar sus avisos de Acrobat. Es reversible.</small></td>
-        <td>PowerShell</td>
-        <td><a href="https://github.com/Matthew-Garay/Adobe-Genuine-Service-AGS-Alert" target="_blank" rel="noopener">código</a></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="nota">Más en <a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">github.com/Matthew-Garay</a></p>
-</template>
+<template id="proyectos" data-title="centro de software" data-icon="code" data-app="centro" data-w="780"></template>
 
 <template id="actividad" data-title="github.log" data-icon="pulse" data-app="actividad" data-w="640"></template>
 
@@ -150,11 +81,7 @@
 └── infraestructura/  Windows · Linux · PowerShell · redes · Git · soporte técnico</pre>
 </template>
 
-<template id="cv" data-title="cv.pdf" data-icon="pdf">
-  <p>La versión completa de mi experiencia y formación está en LinkedIn.</p>
-  <p class="acciones"><button class="btn primario" data-cv>Descargar cv.pdf</button> <a class="btn" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">Abrir LinkedIn</a></p>
-  <!-- El PDF va en assets/cv.pdf. El botón comprueba que exista antes de descargarlo. -->
-</template>
+<template id="cv" data-title="cv.pdf" data-icon="pdf" data-app="visor" data-w="760"></template>
 
 <template id="contacto" data-title="contacto.vcf" data-icon="mail">
   <p>¿Tienes un proyecto o una vacante? Escríbeme. Para ver disponibilidad en la terminal, escribe <b>hire</b>.</p>
@@ -187,7 +114,11 @@
   </button>
   <div class="top-der">
     <button id="pill-commits" class="pill" title="Actividad de GitHub (Ctrl+Alt+G)">GitHub …</button>
-    <span id="red" class="top-txt"><i class="punto" aria-hidden="true"></i><span>en línea</span></span>
+    <button id="estado-btn" class="top-btn estado" aria-haspopup="menu" aria-expanded="false" title="Wi-Fi, sonido, tema y apagar">
+      <svg class="i-red" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6a9.5 9.5 0 0 1 13 0M4 8.7a6 6 0 0 1 8 0M6.4 11.3a2.6 2.6 0 0 1 3.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="13.6" r="1.2" fill="currentColor"/></svg>
+      <svg class="i-vol" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="ondas-vol" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.4 6.4 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-pow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v5.4M4.6 4a5.2 5.2 0 1 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
     <button id="atajos-btn" class="top-btn" title="Atajos de teclado (Ctrl+Alt+K)">Atajos</button>
   </div>
 </header>
@@ -221,6 +152,7 @@
   </div>
 </div>
 
+<script src="js/util.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/escritorio.js"></script>
 <script src="js/archivos.js"></script>
@@ -228,6 +160,7 @@
 <script src="js/programas.js"></script>
 <script src="js/github.js"></script>
 <script src="js/apps.js"></script>
+<script src="js/barra.js"></script>
 <script src="js/boot.js"></script>
 </body>
 </html>
