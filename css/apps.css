@@ -94,6 +94,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .repos a { font-weight: 500; }
 .repos .desc { color: var(--texto); }
 .repos .meta { font-size: 12px; color: var(--texto2); }
+.fila-repo { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.repos .btn.mini { padding: 4px 10px; font-size: 12px; }
+.estado-datos { margin: 8px 0 0 !important; font-size: 12.5px; }
+.estado-datos.aviso-leve { color: var(--acento); }
 .filtro { width: 100%; margin-bottom: 12px; border-radius: 999px; padding: 8px 16px; }
 .repo h2 { margin: 0 0 6px; font-size: 20px; font-weight: 500; }
 .repo p { margin: 0 0 8px; }
@@ -291,25 +295,52 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .ficha-cab p { margin: 2px 0 0 !important; font-size: 13px; }
 .captura { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--linea); }
 
-/* Formulario de contacto */
-.form-contacto { display: grid; gap: 12px; margin-top: 18px; padding: 16px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); }
-.form-contacto h3 { margin: 0 !important; font-size: 15px; font-weight: 500; }
-.form-contacto .campo { display: grid; gap: 5px; }
-.form-contacto label { font-size: 13px; color: var(--texto2); }
-.form-contacto input, .form-contacto select, .form-contacto textarea {
-  width: 100%; box-sizing: border-box; padding: 9px 11px; font: inherit; font-size: 14px; color: var(--texto);
-  background: var(--fondo, transparent); border: 1px solid var(--linea); border-radius: 8px;
+/* Formulario de contacto: tres pasos con barra de progreso, opciones tipo tarjeta y pantalla final */
+.form-contacto { margin-top: 18px; display: grid; gap: 14px; padding: 18px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); }
+.form-contacto [hidden] { display: none !important; }
+.cc-cab { display: grid; gap: 8px; }
+.cc-barra { height: 6px; border-radius: 6px; background: var(--linea); overflow: hidden; }
+.cc-barra span { display: block; height: 100%; width: 33%; border-radius: 6px; background: linear-gradient(90deg, var(--acento), color-mix(in srgb, var(--acento) 60%, #fff)); transition: width .4s ease; }
+.cc-paso-n { margin: 0 !important; font-size: 12px; color: var(--texto2); }
+.cc-paso { display: grid; gap: 12px; animation: cc-entra .3s ease; }
+@keyframes cc-entra { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.cc-paso h3 { margin: 0 !important; font-size: 19px; font-weight: 500; }
+.form-contacto .campo { display: grid; gap: 6px; }
+.form-contacto input:not([type="radio"]), .form-contacto textarea {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 15px; color: var(--texto);
+  background: var(--fondo, transparent); border: 1px solid var(--linea); border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
 }
-.form-contacto textarea { resize: vertical; min-height: 110px; }
-.form-contacto input:focus-visible, .form-contacto select:focus-visible, .form-contacto textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
-.form-contacto .acciones { margin: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
-.form-contacto .form-nota { margin: 0 !important; font-size: 12.5px; }
-.form-contacto[aria-busy="true"] { opacity: .75; }
+.form-contacto input:not([type="radio"]):focus, .form-contacto textarea:focus {
+  outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent);
+}
+.form-contacto textarea { resize: vertical; min-height: 120px; }
+.form-contacto .campo.error input, .form-contacto .campo.error textarea { border-color: var(--acento); animation: cc-sacudir .3s; }
+@keyframes cc-sacudir { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.form-contacto .contador { justify-self: end; font-size: 12px; color: var(--texto2); font-variant-numeric: tabular-nums; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opcion { position: relative; cursor: pointer; }
+.opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.opcion span {
+  display: block; padding: 16px 12px; border: 1px solid var(--linea); border-radius: 12px; text-align: center; font-size: 14px; color: var(--texto);
+  transition: transform .15s, border-color .15s, background .15s, color .15s;
+}
+.opcion:hover span { transform: translateY(-2px); border-color: var(--acento); }
+.opcion input:checked + span { background: var(--acento); border-color: var(--acento); color: #fff; }
+.opcion input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+.resumen { display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--acento) 12%, transparent); font-size: 13.5px; }
+.resumen p { margin: 0 !important; }
+.form-contacto .form-nota { margin: 0 !important; font-size: 12px; }
+.cc-nav { display: flex; justify-content: space-between; gap: 10px; }
+.cc-nav .primario { margin-left: auto; min-width: 170px; font-weight: 600; border-radius: 999px; }
+.cc-extra { margin: 0 !important; text-align: center; }
 .form-estado p { margin: 0 !important; font-size: 13.5px; }
-.form-ok { color: var(--texto); padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--acento) 18%, transparent); }
 .form-error { color: var(--texto); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--acento); }
-/* Campo trampa anti-spam: fuera de la vista y del foco */
-.form-contacto .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.listo { display: grid; justify-items: center; gap: 12px; padding: 18px 10px; text-align: center; }
+.listo .check { position: relative; width: 60px; height: 60px; border-radius: 50%; background: var(--acento); animation: cc-pop .45s cubic-bezier(.2, 1.4, .4, 1); }
+.listo .check::after { content: ""; position: absolute; left: 22px; top: 14px; width: 12px; height: 23px; border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+@keyframes cc-pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .form-contacto *, .form-contacto *::after { animation: none !important; transition: none !important; } }
 
 /* Disponibilidad visible en sobre-mi.md */
 .disponible { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; font-weight: 500; }

@@ -48,7 +48,7 @@ HTML, CSS e JavaScript puros &nbsp;·&nbsp; Sem frameworks nem etapa de compila�
 </table>
 
 > [!IMPORTANT]
-> O formulário de contato só funciona depois que o FormSubmit for ativado para o e-mail de destino. Veja [Notas e limitações](#notas-e-limitações).
+> O formulário de contato abre seu app de e-mail com a mensagem pronta. Este site não envia nada e não precisa de ativação.
 
 ### Opção 1 · Abrir o site (recomendado)
 
@@ -96,7 +96,7 @@ O site é estático, então qualquer hospedagem estática serve.
 | **Disposição das janelas** | Ao reduzir a janela do navegador, as janelas abertas são organizadas em grade para que nenhuma fique fora da tela. |
 | **Atividades** | Busque apps e projetos com `Ctrl+Esc`. As setas movem e Enter abre. |
 | **Centro de software** | Cada projeto tem o problema que resolve, a solução, o resultado, a stack e os links. As demos ao vivo só aparecem quando estão confirmadas. |
-| **Formulário de contato** | Envia a mensagem para o meu e-mail pelo [FormSubmit](https://formsubmit.co). Mostra os estados de envio, sucesso e erro, e oferece tentar de novo e uma alternativa com `mailto:`. |
+| **Formulário de contato** | Três passos curtos: nome e e-mail, em que posso ajudar e a mensagem. Abre seu app de e-mail com tudo preenchido, sem serviços de terceiros nem ativações. |
 | **Navegador** | Perfil do GitHub, repositórios e READMEs, lidos da API pública do GitHub, com filtros por linguagem e nome. |
 | **Terminal** | Comandos reais sobre o mesmo sistema de arquivos do app Arquivos (veja a tabela abaixo). Tab completa e as setas recuperam o histórico. |
 | **Jogos** | Tetris, 2048 e Pong contra o computador. Os melhores placares ficam salvos no navegador. A cobrinha e o campo minado estão em `Programas/Jogos`. |
@@ -156,7 +156,7 @@ Eles cobrem o autocompletar do terminal, as regras do Tetris (rotação e remoç
 | Trajetória no calendário | `TRAYECTORIA` em `js/barra.js` (os projetos são adicionados sozinhos) |
 | Disponibilidade (comando `hire`) | Chaves `hire.*` em `js/i18n.js` |
 | Dados de contato | Os links do modelo `#contacto` em `index.html` |
-| Destinatário do formulário | O `action` do formulário em `index.html` (`formsubmit.co/ajax/<e-mail>`) |
+| Destinatário do formulário | O link `mailto:` do modelo `#contacto` em `index.html` |
 | Apps | Cada `<template>` em `index.html` é um app: `data-title`, `data-icon`, `data-app` |
 | Ícones | `js/iconos.js` |
 | Cores, temas e papéis de parede | `css/tema.css` |
@@ -177,11 +177,11 @@ js/gestion.js         arquivos do usuário: salvamento, lixeira, restauração e
 js/explorador.js      app Arquivos: barra de ações, menu com o botão direito e atalhos
 js/barra.js           menu de status, calendário, menu de contexto da área de trabalho e desligamento
 js/navegador.js       navegador do GitHub
-js/github.js          dados do GitHub com cache de 30 minutos
+js/github.js          dados do GitHub com cache de 5 minutos
 js/apps.js            centro de software, terminal, campo minado, tela de desenho e ajustes
 js/programas.js       calculadora, notas, cobrinha e monitor
 js/juegos.js          Tetris, 2048 e Pong
-js/contacto.js        formulário de contato (FormSubmit) com estados e alternativa
+js/contacto.js        formulário de contato em três passos; monta a mensagem mailto:
 js/boot.js            tela de inicialização (uma vez por sessão do navegador)
 test/                 testes do Node
 assets/               capturas dos projetos, capturas do README, imagem de capa e o CV (opcional)
@@ -190,7 +190,7 @@ favicon.svg           ícone da aba
 
 ## Notas e limitações
 
-- **Ativação do formulário**: o FormSubmit envia um e-mail de confirmação para o endereço de destino na primeira vez que o formulário é usado. As mensagens só chegam depois que esse link é confirmado uma vez. As mensagens seguintes não precisam de nova confirmação.
+- **Formulário de contato**: o site não guarda nem envia as mensagens. Abre-se seu app de e-mail com a mensagem pronta e você clica em Enviar. Alguns apps cortam mensagens longas, por isso o formulário aceita até 800 caracteres.
 - **API do GitHub**: o navegador, o painel de atividade e o terminal usam a API pública sem autenticação, que permite cerca de 60 consultas por hora por visitante. Quando o limite é atingido, são usados os dados guardados em cache.
 - **Cobertura de idiomas**: toda a interface, os apps, a saída do terminal, os textos dos projetos e o resumo do CV estão traduzidos. Continuam em espanhol, por escolha: as descrições de repositórios que vêm do GitHub, o texto alternativo para navegadores sem JavaScript, os nomes das pastas internas usadas nos caminhos do terminal (`Documentos`, `Proyectos`, `Programas`, `Papelera`, que a interface mostra traduzidas) e os comentários do código.
 - **Comentários do código**: os comentários dos arquivos JavaScript estão em espanhol.

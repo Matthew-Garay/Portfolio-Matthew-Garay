@@ -1,85 +1,133 @@
-// Formulario de contacto. El mensaje se envía a mi correo con FormSubmit (servicio gratuito, sin servidor propio ni clave).
-// La primera vez, FormSubmit manda un correo de activación a 1911.garay.perez@gmail.com: hay que confirmarlo una sola vez.
-// Si el envío falla, la ventana ofrece reintentar y abrir el correo con el mensaje ya escrito (mailto:).
-// El campo _honey es una trampa para robots: va fuera de la vista; si alguien lo llena, el mensaje no se envía.
+// Formulario de contacto en tres pasos: nombre y correo, en qué ayudar, y el mensaje.
+// No envía nada desde el sitio ni usa servicios de terceros: al enviar se abre la app de correo
+// del visitante con el mensaje ya escrito (mailto:), así que no hay correos de activación ni claves.
+// El mensaje se limita a 800 caracteres porque algunas apps de correo cortan los enlaces mailto: largos.
 
 APPS.contacto = body => {
   const form = body.querySelector('form.form-contacto');
   if (!form) return;
+
+  const TOTAL_PASOS = 3;
+  const MAX_MENSAJE = 800;
+  const campo = nombre => form.elements.namedItem(nombre);
+  const pasos = [...form.querySelectorAll('.cc-paso')];
+  const barra = form.querySelector('.cc-barra span');
+  const etiquetaPaso = form.querySelector('.cc-paso-n');
+  const btnAtras = form.querySelector('[data-atras]');
+  const btnSig = form.querySelector('.cc-nav .primario');
+  const nav = form.querySelector('.cc-nav');
   const estado = form.querySelector('.form-estado');
-  const boton = form.querySelector('button[type="submit"]');
-  const tiempoMax = 20000;
+  const resumen = form.querySelector('.resumen');
+  const contador = form.querySelector('.contador');
+  let actual = 0;
 
   body.querySelector('[data-vcard]').onclick = () => descargarVcard();
+  campo('message').maxLength = MAX_MENSAJE;
 
-  // form.name sería el atributo del formulario: los campos se leen con form.elements.
-  const campo = nombre => form.elements.namedItem(nombre);
-  const limpiarEstado = () => estado.replaceChildren();
+  const limpiarAviso = () => estado.replaceChildren();
 
-  function mensajeOk() {
-    form.reset();
-    estado.replaceChildren(Object.assign(document.createElement('p'), { className: 'form-ok', textContent: tr('form.ok') }));
-  }
-
-  function avisar(texto, extra = []) {
+  function avisar(texto) {
     const p = Object.assign(document.createElement('p'), { className: 'form-error', textContent: texto });
     p.setAttribute('role', 'alert');
-    estado.replaceChildren(p, ...extra);
+    estado.replaceChildren(p);
   }
 
-  function mensajeError() {
-    const correo = correoDeContacto();
-    const asunto = tr('form.asunto');
+  // Valida los campos de un paso. Marca el primero que falle y lo enfoca.
+  function validarPaso(i) {
+    const entradas = [...pasos[i].querySelectorAll('input:not([type="radio"]), textarea')];
+    pasos[i].querySelectorAll('.campo').forEach(c => c.classList.remove('error'));
+    const malo = entradas.find(c => !c.checkValidity() || (c.required && !c.value.trim()));
+    if (!malo) { limpiarAviso(); return true; }
+    malo.closest('.campo').classList.add('error');
+    avisar(malo.type === 'email' && malo.value ? tr('form.correo-invalido') : tr('form.aviso-paso'));
+    malo.focus({ preventScroll: true });
+    return false;
+  }
+
+  function actualizarResumen() {
+    resumen.querySelector('[data-r="de"]').textContent = `${campo('name').value.trim()} <${campo('email').value.trim()}>`;
+    resumen.querySelector('[data-r="tema"]').textContent = campo('tipo').value;
+  }
+
+  function mostrar(i) {
+    actual = i;
+    limpiarAviso();
+    pasos.forEach((p, k) => { p.hidden = k !== i; });
+    barra.style.width = `${((i + 1) / TOTAL_PASOS) * 100}%`;
+    etiquetaPaso.textContent = tr('form.paso', { n: i + 1, t: TOTAL_PASOS });
+    btnAtras.hidden = i === 0;
+    btnSig.textContent = tr(i === TOTAL_PASOS - 1 ? 'form.enviar-correo' : 'form.siguiente');
+    if (i === TOTAL_PASOS - 1) actualizarResumen();
+    pasos[i].querySelector('input:not([type="radio"]), textarea, input[type="radio"]:checked')?.focus({ preventScroll: true });
+  }
+
+  function siguiente() {
+    if (validarPaso(actual)) mostrar(actual + 1);
+  }
+
+  function actualizarContador() {
+    contador.textContent = `${campo('message').value.length} / ${MAX_MENSAJE}`;
+  }
+
+  function enviar() {
     const cuerpo = [
-      tr('form.nombre') + ': ' + campo('name').value,
-      tr('form.correo-remitente') + ': ' + campo('email').value,
-      tr('form.tipo') + ': ' + campo('tipo').value,
+      `${tr('form.nombre')}: ${campo('name').value.trim()}`,
+      `${tr('form.correo-remitente')}: ${campo('email').value.trim()}`,
+      `${tr('form.tipo')}: ${campo('tipo').value}`,
       '',
-      campo('message').value,
+      campo('message').value.trim(),
     ].join('\n');
-    const reintentar = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: tr('form.reintentar') });
-    reintentar.onclick = () => form.requestSubmit();
-    const respaldo = Object.assign(document.createElement('a'), {
-      className: 'btn',
-      textContent: tr('form.respaldo'),
-      href: `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`,
-    });
-    const acciones = Object.assign(document.createElement('p'), { className: 'acciones' });
-    acciones.append(reintentar, document.createTextNode(' '), respaldo);
-    avisar(tr('form.error'), [acciones]);
+    const asunto = tr('form.asunto');
+    location.href = `mailto:${correoDeContacto()}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    mostrarListo();
   }
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    limpiarEstado();
-    if (campo('_honey').value) return mensajeOk(); // robot: se finge el éxito y no se envía nada
-    if (!form.checkValidity()) {
-      const primero = [...form.querySelectorAll('input, textarea')].find(c => c.name !== '_honey' && !c.checkValidity());
-      avisar(primero?.type === 'email' ? tr('form.correo-invalido') : tr('form.requerido'));
-      primero?.focus();
-      return;
-    }
+  function mostrarListo() {
+    pasos.forEach(p => { p.hidden = true; });
+    nav.hidden = true;
+    form.querySelector('.cc-barra').hidden = true;
+    etiquetaPaso.hidden = true;
+    const check = Object.assign(document.createElement('span'), { className: 'check', 'aria-hidden': 'true' });
+    const texto = Object.assign(document.createElement('p'), { textContent: tr('form.listo') });
+    const otro = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: tr('form.otro') });
+    otro.onclick = reiniciar;
+    estado.replaceChildren(Object.assign(document.createElement('div'), { className: 'listo' }));
+    estado.firstChild.append(check, texto, otro);
+    otro.focus({ preventScroll: true });
+  }
 
-    form.elements.namedItem('_subject').value = tr('form.asunto');
-    boton.disabled = true;
-    boton.textContent = tr('form.enviando');
-    form.setAttribute('aria-busy', 'true');
-    const ctl = new AbortController();
-    const corte = setTimeout(() => ctl.abort(), tiempoMax);
-    try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: ctl.signal });
-      const datos = await r.json().catch(() => ({}));
-      if (!r.ok || !(datos.success === true || datos.success === 'true')) throw new Error('envío rechazado');
-      mensajeOk();
-    } catch {
-      mensajeError();
-    } finally {
-      clearTimeout(corte);
-      boton.disabled = false;
-      boton.textContent = tr('form.enviar');
-      form.removeAttribute('aria-busy');
+  function reiniciar() {
+    form.reset();
+    actualizarContador();
+    nav.hidden = false;
+    form.querySelector('.cc-barra').hidden = false;
+    etiquetaPaso.hidden = false;
+    form.querySelectorAll('.campo.error').forEach(c => c.classList.remove('error'));
+    mostrar(0);
+  }
+
+  // Enter en un campo, o el botón principal, pasan al siguiente paso o envían en el último.
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (actual < TOTAL_PASOS - 1) return siguiente();
+    for (let i = 0; i < TOTAL_PASOS; i++) {
+      if (!validarPaso(i)) return mostrar(i);
     }
+    enviar();
   });
 
-  return { enfocar: () => form.elements.namedItem('name').focus() };
+  btnAtras.addEventListener('click', () => mostrar(actual - 1));
+
+  // Al elegir un tipo de consulta se pasa solo al siguiente paso.
+  form.querySelectorAll('input[name="tipo"]').forEach(r => {
+    r.addEventListener('change', () => {
+      if (actual === 1) setTimeout(siguiente, 220);
+    });
+  });
+
+  campo('message').addEventListener('input', actualizarContador);
+  actualizarContador();
+  mostrar(0);
+
+  return { enfocar: () => campo('name').focus() };
 };

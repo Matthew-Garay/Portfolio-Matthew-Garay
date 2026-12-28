@@ -18,23 +18,28 @@ async function ghCache(ruta) {
   return d;
 }
 
-// Repos públicos de un usuario (API pública, sin autenticación). Caché en localStorage durante 30 min.
-// Si GitHub falla o limita las consultas, se usa la última respuesta guardada aunque ya haya vencido.
-// Lanza un Error con un motivo legible solo si no hay nada guardado.
-const REPOS_TTL_MIN = 30;
-async function cargarRepos(usuario = GH_USER) {
+// Repos públicos de un usuario (API pública, sin autenticación). Caché en localStorage durante 5 min.
+// Con forzar: true se ignora la caché y se consulta GitHub en vivo.
+// Si GitHub falla o limita las consultas, se usa la última respuesta guardada aunque ya haya vencido,
+// marcada como desactualizada. Lanza un Error con un motivo legible solo si no hay nada guardado.
+const REPOS_TTL_MIN = 5;
+async function cargarReposInfo(usuario = GH_USER, { forzar = false } = {}) {
   const clave = 'mos-repos:' + usuario;
   let guardado = null;
   try { guardado = JSON.parse(localStorage.getItem(clave)); } catch { /* caché dañada: se ignora */ }
-  if (Array.isArray(guardado?.d) && Date.now() - guardado.t < REPOS_TTL_MIN * 60000) return guardado.d;
+  const hayCache = Array.isArray(guardado?.d);
+  if (hayCache && !forzar && Date.now() - guardado.t < REPOS_TTL_MIN * 60000) {
+    return { d: guardado.d, t: guardado.t, desactualizado: false, motivo: null };
+  }
   let motivo;
   try {
     const r = await fetch(`${GH_API}/users/${encodeURIComponent(usuario)}/repos?sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } });
     if (r.ok) {
       const d = await r.json();
       if (Array.isArray(d)) {
-        try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), d })); } catch { /* sin espacio: se usa sin caché */ }
-        return d;
+        const t = Date.now();
+        try { localStorage.setItem(clave, JSON.stringify({ t, d })); } catch { /* sin espacio: se usa sin caché */ }
+        return { d, t, desactualizado: false, motivo: null };
       }
       motivo = tr('gh.inesperada');
     } else if (r.status === 403 || r.status === 429) {
@@ -45,9 +50,11 @@ async function cargarRepos(usuario = GH_USER) {
   } catch {
     motivo = tr('gh.sin-red');
   }
-  if (Array.isArray(guardado?.d)) return guardado.d;
+  if (hayCache) return { d: guardado.d, t: guardado.t, desactualizado: true, motivo };
   throw new Error(motivo);
 }
+// Solo la lista de repos (escritorio y terminal).
+const cargarRepos = async (usuario = GH_USER) => (await cargarReposInfo(usuario)).d;
 
 // Día local en formato AAAA-MM-DD (los eventos vienen en UTC).
 const diaLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

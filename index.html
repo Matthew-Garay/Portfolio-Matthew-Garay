@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matthew Garay — Ingeniero en Sistemas Computacionales</title>
-<meta name="description" content="Matthew Garay, ingeniero en sistemas computacionales (egresado de TESCo): desarrollo de software, soporte técnico, bases de datos e infraestructura. Proyectos, repositorios de GitHub y contacto.">
+<title>Matthew Garay | Ingeniero en Sistemas Computacionales y Soporte TI</title>
+<meta name="description" content="Portafolio de Matthew Garay, Ingeniero en Sistemas Computacionales (TESCo). Proyectos públicos en Python, JavaScript, React, automatización y soporte técnico TI en Estado de México.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#2b1a2e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Matthew Garay — Ingeniero en Sistemas Computacionales">
@@ -31,13 +32,10 @@
   "@type": "Person",
   "name": "Matthew Garay",
   "url": "https://matthewgaray.dev/",
-  "image": "https://matthewgaray.dev/assets/og.jpg",
   "jobTitle": "Ingeniero en Sistemas Computacionales",
-  "description": "Desarrollo de software, soporte técnico, bases de datos e infraestructura.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Tecámac", "addressRegion": "Estado de México", "addressCountry": "MX" },
   "sameAs": [
     "https://github.com/Matthew-Garay",
-    "https://linkedin.com/in/matthewgarayperez"
+    "https://www.linkedin.com/in/matthewgarayperez/"
   ]
 }
 </script>
@@ -78,7 +76,7 @@
 
 <template id="sobre" data-title="sobre-mi.md" data-icon="sobre">
   <header class="hero">
-    <p class="hero-etiqueta" data-i18n="sobre.rol">Ingeniero en Sistemas Computacionales (Egresado - TESCo)</p>
+    <p class="hero-etiqueta" data-i18n="sobre.rol">Ingeniero en Sistemas Computacionales</p>
     <h2 class="titulo">Matthew Garay</h2>
     <p class="hero-lema" data-i18n="sobre.lema">Desarrollo de software, soporte técnico e infraestructura: lo que construyo sale de resolver problemas reales.</p>
     <p class="disponible"><span class="punto" aria-hidden="true"></span> <span data-i18n="sobre.disponible">Disponible (Tiempo completo / Freelance)</span> <span class="muted" data-i18n-html="sobre.hire">(o escribe <b>hire</b> en la terminal)</span></p>
@@ -88,7 +86,7 @@
     </nav>
   </header>
   <dl class="ficha">
-    <dt data-i18n="sobre.estudia">estudia</dt><dd data-i18n="sobre.estudia.valor">Ingeniería en Sistemas Computacionales · TESCo (egresado)</dd>
+    <dt data-i18n="sobre.estudia">estudia</dt><dd data-i18n="sobre.estudia.valor">Ingeniería en Sistemas Computacionales · TESCo</dd>
     <dt data-i18n="sobre.ubicacion">ubicación</dt><dd data-i18n="sobre.ubicacion.valor">Tecámac, Estado de México</dd>
   </dl>
   <p data-i18n="sobre.perfil">Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
@@ -129,40 +127,48 @@
     <li><span>linkedin</span><a href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">matthewgarayperez</a></li>
     <li><span>github</span><a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew-Garay</a></li>
   </ul>
-  <form class="form-contacto" action="https://formsubmit.co/ajax/1911.garay.perez@gmail.com" method="POST" novalidate>
-    <h3 data-i18n="form.titulo">Escríbeme un mensaje</h3>
-    <input type="hidden" name="_subject" value="Contacto desde el portafolio">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="campo">
-      <label for="f-nombre"><span data-i18n="form.nombre">Nombre</span> *</label>
-      <input id="f-nombre" name="name" required autocomplete="name" maxlength="80">
+  <form class="form-contacto" novalidate>
+    <div class="cc-cab">
+      <div class="cc-barra" aria-hidden="true"><span></span></div>
+      <p class="cc-paso-n"></p>
     </div>
-    <div class="campo">
-      <label for="f-correo"><span data-i18n="form.correo-remitente">Tu correo</span> *</label>
-      <input id="f-correo" name="email" type="email" required autocomplete="email" maxlength="120">
+    <section class="cc-paso" data-n="1">
+      <h3 data-i18n="form.p1">¿Cómo te llamas?</h3>
+      <div class="campo">
+        <input id="f-nombre" name="name" autocomplete="name" maxlength="80" required data-i18n-attr="placeholder:form.ph.nombre;aria-label:form.nombre" placeholder="Tu nombre" aria-label="Nombre">
+      </div>
+      <div class="campo">
+        <input id="f-correo" name="email" type="email" autocomplete="email" maxlength="120" required data-i18n-attr="placeholder:form.ph.correo;aria-label:form.correo-remitente" placeholder="tu@correo.com" aria-label="Tu correo">
+      </div>
+    </section>
+    <section class="cc-paso" data-n="2" hidden>
+      <h3 data-i18n="form.p2">¿En qué te puedo ayudar?</h3>
+      <div class="opciones" role="radiogroup" data-i18n-attr="aria-label:form.tipo">
+        <label class="opcion"><input type="radio" name="tipo" value="Soporte TI" checked><span data-i18n="form.tipo.soporte">Soporte TI</span></label>
+        <label class="opcion"><input type="radio" name="tipo" value="Desarrollo de software"><span data-i18n="form.tipo.desarrollo">Desarrollo de software</span></label>
+        <label class="opcion"><input type="radio" name="tipo" value="Vacante"><span data-i18n="form.tipo.vacante">Vacante</span></label>
+        <label class="opcion"><input type="radio" name="tipo" value="Freelance"><span data-i18n="form.tipo.freelance">Freelance</span></label>
+      </div>
+    </section>
+    <section class="cc-paso" data-n="3" hidden>
+      <h3 data-i18n="form.p3">Cuéntame más</h3>
+      <div class="resumen" aria-live="polite">
+        <p><b data-i18n="form.r.de">De</b>: <span data-r="de"></span></p>
+        <p><b data-i18n="form.r.tema">Tema</b>: <span data-r="tema"></span></p>
+      </div>
+      <div class="campo">
+        <textarea id="f-mensaje" name="message" rows="5" required data-i18n-attr="placeholder:form.ph.mensaje;aria-label:form.mensaje" placeholder="Cuéntame tu proyecto, vacante o duda…" aria-label="Mensaje"></textarea>
+        <span class="contador" aria-hidden="true">0 / 800</span>
+      </div>
+    </section>
+    <p class="form-nota muted" data-i18n="form.nota">No se guarda nada en este sitio: tu app de correo abre el mensaje listo y tú decides enviarlo.</p>
+    <div class="cc-nav">
+      <button type="button" class="btn" data-atras data-i18n="form.atras" hidden>Atrás</button>
+      <button type="submit" class="btn primario" data-i18n="form.siguiente">Siguiente</button>
     </div>
-    <div class="campo">
-      <label for="f-tipo"><span data-i18n="form.tipo">Tipo de consulta</span></label>
-      <select id="f-tipo" name="tipo">
-        <option value="Soporte TI" data-i18n="form.tipo.soporte">Soporte TI</option>
-        <option value="Desarrollo de software" data-i18n="form.tipo.desarrollo">Desarrollo de software</option>
-        <option value="Vacante" data-i18n="form.tipo.vacante">Vacante</option>
-        <option value="Freelance" data-i18n="form.tipo.freelance">Freelance</option>
-      </select>
-    </div>
-    <div class="campo">
-      <label for="f-mensaje"><span data-i18n="form.mensaje">Mensaje</span> *</label>
-      <textarea id="f-mensaje" name="message" required rows="5" maxlength="2000"></textarea>
-    </div>
-    <p class="form-nota muted" data-i18n="form.nota">El mensaje llega a mi correo a través de FormSubmit, un servicio gratuito de formularios.</p>
-    <p class="acciones">
-      <button type="submit" class="btn primario" data-i18n="form.enviar">Enviar mensaje</button>
-      <button type="button" class="btn" data-vcard data-i18n="form.vcard">Descargar tarjeta (.vcf)</button>
-    </p>
     <div class="form-estado" role="status" aria-live="polite"></div>
   </form>
+  <p class="cc-extra"><button type="button" class="btn" data-vcard data-i18n="form.vcard">Descargar tarjeta (.vcf)</button></p>
 </template>
 
 <template id="navegador" data-title="navegador" data-icon="globe" data-app="navegador" data-w="780"></template>

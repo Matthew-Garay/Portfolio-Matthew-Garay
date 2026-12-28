@@ -48,7 +48,7 @@ Plain HTML, CSS and JavaScript &nbsp;·&nbsp; No frameworks, no build step &nbsp
 </table>
 
 > [!IMPORTANT]
-> The contact form only works after FormSubmit has been activated for the destination email. See [Notes and limitations](#notes-and-limitations).
+> The contact form opens your email app with the message ready. This site sends nothing itself and needs no activation.
 
 ### Option 1 · Open the site (recommended)
 
@@ -96,7 +96,7 @@ The site is static, so any static host works.
 | **Window layout** | When the browser window shrinks, open windows are tiled in a grid so none is left outside the screen. |
 | **Activities** | Search apps and projects with `Ctrl+Esc`. Arrow keys move and Enter opens. |
 | **Software center** | Each project has its problem, its solution, its result, its tech stack and its links. Live demos appear only when they are confirmed. |
-| **Contact form** | Sends the message to my inbox through [FormSubmit](https://formsubmit.co). It shows sending, success and error states, and offers a retry and a `mailto:` fallback. |
+| **Contact form** | Three short steps: name and email, what you need, then your message. It opens your email app with everything filled in, so no third-party service or activation is required. |
 | **Browser** | GitHub profile, repositories and READMEs, read from the public GitHub API, with filters by language and name. |
 | **Terminal** | Real commands on the same virtual file system as the Files app (see the table below). Tab completes and the arrow keys recall history. |
 | **Games** | Tetris, 2048 and Pong against the CPU. Best scores are saved in the browser. Snake and Minesweeper are in `Programs/Games`. |
@@ -156,7 +156,7 @@ They cover the terminal's autocomplete, the Tetris rules (rotation and line clea
 | Career path in the calendar | `TRAYECTORIA` in `js/barra.js` (projects are added automatically) |
 | Availability (`hire` command) | Keys `hire.*` in `js/i18n.js` |
 | Contact details | The links in the `#contacto` template in `index.html` |
-| Form recipient | The `action` of the form in `index.html` (`formsubmit.co/ajax/<email>`) |
+| Form recipient | The `mailto:` link in the `#contacto` template in `index.html` |
 | Apps | Each `<template>` in `index.html` is an app: `data-title`, `data-icon`, `data-app` |
 | Icons | `js/iconos.js` |
 | Colors, themes and wallpapers | `css/tema.css` |
@@ -177,11 +177,11 @@ js/gestion.js         user files: saving, trash, restore and the text editor
 js/explorador.js      Files app: toolbar, right-click menu and shortcuts
 js/barra.js           status menu, calendar, desktop context menu and shutdown
 js/navegador.js       GitHub browser
-js/github.js          GitHub data with a 30-minute cache
+js/github.js          GitHub data with a 5-minute cache
 js/apps.js            software center, terminal, minesweeper, canvas and settings
 js/programas.js       calculator, notes, snake and monitor
 js/juegos.js          Tetris, 2048 and Pong
-js/contacto.js        contact form (FormSubmit) with states and fallback
+js/contacto.js        three-step contact form; builds the mailto: message
 js/boot.js            boot screen (once per browser session)
 test/                 Node tests
 assets/               project screenshots, the README screenshots, cover image and the (optional) CV
@@ -190,7 +190,7 @@ favicon.svg           tab icon
 
 ## Notes and limitations
 
-- **Contact form activation**: FormSubmit sends one confirmation email to the destination address the first time the form is used. Messages are delivered only after that link has been confirmed once. Later messages do not need a new confirmation.
+- **Contact form**: the site does not store or send messages. The visitor's email app opens with the message ready and they press Send. Some mail apps cut long links, so the form accepts up to 800 characters.
 - **GitHub API**: the browser, the activity panel and the terminal use the unauthenticated GitHub API, which allows about 60 requests per hour per visitor. Cached data is used when the limit is reached.
 - **Language coverage**: all the interface, the apps, the terminal output, the project texts and the CV summary are translated. Still in Spanish or by design: the repository descriptions that come from GitHub, the fallback text for browsers without JavaScript, the names of the internal folders used by terminal paths (`Documentos`, `Proyectos`, `Programas`, `Papelera`, which the interface shows translated), and the code comments.
 - **Code comments**: comments in the JavaScript files are in Spanish.

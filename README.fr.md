@@ -48,7 +48,7 @@ HTML, CSS et JavaScript purs &nbsp;·&nbsp; Sans framework ni étape de compilat
 </table>
 
 > [!IMPORTANT]
-> Le formulaire de contact ne fonctionne qu’après l’activation de FormSubmit pour l’adresse de destination. Voir [Notes et limites](#notes-et-limites).
+> Le formulaire de contact ouvre votre messagerie avec le message prêt. Ce site n’envoie rien et ne demande aucune activation.
 
 ### Option 1 · Ouvrir le site (recommandé)
 
@@ -96,7 +96,7 @@ Le site est statique : n’importe quel hébergement statique convient.
 | **Disposition des fenêtres** | Quand la fenêtre du navigateur rétrécit, les fenêtres ouvertes se disposent en grille pour qu’aucune ne sorte de l’écran. |
 | **Activités** | Recherchez des applications et des projets avec `Ctrl+Échap`. Les flèches déplacent la sélection et Entrée ouvre. |
 | **Centre logiciel** | Chaque projet présente son problème, sa solution, son résultat, sa pile technique et ses liens. Les démos en ligne n’apparaissent que lorsqu’elles sont confirmées. |
-| **Formulaire de contact** | Envoie le message à ma boîte mail via [FormSubmit](https://formsubmit.co). Affiche les états d’envoi, de réussite et d’erreur, et propose de réessayer ainsi qu’une solution de repli avec `mailto:`. |
+| **Formulaire de contact** | Trois étapes courtes : nom et e-mail, en quoi aider, puis le message. Ouvre votre messagerie avec tout rempli, sans service tiers ni activation. |
 | **Navigateur** | Profil GitHub, dépôts et README, lus depuis l’API publique de GitHub, avec des filtres par langage et par nom. |
 | **Terminal** | Des commandes réelles sur le même système de fichiers que l’application Fichiers (voir le tableau ci-dessous). Tab complète et les flèches rappellent l’historique. |
 | **Jeux** | Tetris, 2048 et Pong contre l’ordinateur. Les meilleurs scores sont enregistrés dans le navigateur. Le serpent et le démineur sont dans `Programas/Juegos`. |
@@ -156,7 +156,7 @@ Ils couvrent l’autocomplétion du terminal, les règles de Tetris (rotation et
 | Parcours dans le calendrier | `TRAYECTORIA` dans `js/barra.js` (les projets sont ajoutés automatiquement) |
 | Disponibilité (commande `hire`) | Clés `hire.*` dans `js/i18n.js` |
 | Coordonnées | Les liens du modèle `#contacto` dans `index.html` |
-| Destinataire du formulaire | L’`action` du formulaire dans `index.html` (`formsubmit.co/ajax/<adresse>`) |
+| Destinataire du formulaire | Le lien `mailto:` du modèle `#contacto` dans `index.html` |
 | Applications | Chaque `<template>` de `index.html` est une application : `data-title`, `data-icon`, `data-app` |
 | Icônes | `js/iconos.js` |
 | Couleurs, thèmes et fonds d’écran | `css/tema.css` |
@@ -177,11 +177,11 @@ js/gestion.js         fichiers de l’utilisateur : enregistrement, corbeille, r
 js/explorador.js      application Fichiers : barre d’outils, menu du clic droit et raccourcis
 js/barra.js           menu d’état, calendrier, menu contextuel du bureau et arrêt
 js/navegador.js       navigateur GitHub
-js/github.js          données GitHub avec un cache de 30 minutes
+js/github.js          données GitHub avec un cache de 5 minutes
 js/apps.js            centre logiciel, terminal, démineur, toile de dessin et réglages
 js/programas.js       calculatrice, notes, serpent et moniteur
 js/juegos.js          Tetris, 2048 et Pong
-js/contacto.js        formulaire de contact (FormSubmit) avec états et solution de repli
+js/contacto.js        formulaire de contact en trois étapes ; construit le message mailto:
 js/boot.js            écran de démarrage (une fois par session du navigateur)
 test/                 tests Node
 assets/               captures des projets, captures du README, image de couverture et le CV (facultatif)
@@ -190,7 +190,7 @@ favicon.svg           icône de l’onglet
 
 ## Notes et limites
 
-- **Activation du formulaire** : FormSubmit envoie un e-mail de confirmation à l’adresse de destination la première fois que le formulaire est utilisé. Les messages ne sont livrés qu’après la confirmation de ce lien, une seule fois. Les messages suivants ne demandent pas de nouvelle confirmation.
+- **Formulaire de contact** : le site ne stocke ni n’envoie les messages. Votre messagerie s’ouvre avec le message prêt et vous cliquez sur Envoyer. Certaines messageries coupent les longs messages, c’est pourquoi le formulaire accepte 800 caractères maximum.
 - **API GitHub** : le navigateur, le panneau d’activité et le terminal utilisent l’API publique sans authentification, qui autorise environ 60 requêtes par heure et par visiteur. Quand la limite est atteinte, les données en cache sont utilisées.
 - **Couverture des langues** : toute l’interface, les applications, la sortie du terminal, les textes des projets et le résumé du CV sont traduits. Restent en espagnol, par choix : les descriptions de dépôts qui viennent de GitHub, le texte de secours pour les navigateurs sans JavaScript, les noms des dossiers internes utilisés dans les chemins du terminal (`Documentos`, `Proyectos`, `Programas`, `Papelera`, que l’interface affiche traduits) et les commentaires du code.
 - **Commentaires du code** : les commentaires des fichiers JavaScript sont en espagnol.

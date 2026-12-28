@@ -2,7 +2,8 @@
 // Los sitios *.github.io se abren dentro de la ventana. Los demás bloquean que se muestren
 // en otra página, así que se ofrece abrirlos en una pestaña nueva.
 // La API de GitHub permite 60 consultas por hora desde cada navegador sin iniciar sesión:
-// perfil y README se guardan en sessionStorage; la lista de repos, en localStorage (cargarRepos, 30 min).
+// perfil y repo se guardan en localStorage 5 min (gh); la lista de repos usa cargarReposInfo (también 5 min,
+// con "Actualizar" para consultar en vivo). El README se pide en cada visita.
 const GH_USUARIO = 'Matthew-Garay';
 
 // Crea un elemento sin usar innerHTML con datos externos.
@@ -19,17 +20,19 @@ const h = (tag, props = {}, ...hijos) => {
 };
 const fecha = iso => new Date(iso).toLocaleDateString(LANG, { day: '2-digit', month: 'short', year: 'numeric' });
 
-// Consulta a la API de GitHub con caché en sessionStorage.
+// Consulta a la API de GitHub con caché en localStorage de 5 minutos.
+const GH_TTL_MIN = 5;
 async function gh(ruta) {
-  const clave = 'gh' + ruta;
-  const guardado = sessionStorage.getItem(clave);
-  if (guardado) return JSON.parse(guardado);
+  const clave = 'mos-gh' + ruta;
+  let guardado = null;
+  try { guardado = JSON.parse(localStorage.getItem(clave)); } catch { /* caché dañada: se ignora */ }
+  if (guardado && Date.now() - guardado.t < GH_TTL_MIN * 60000) return guardado.d;
   const r = await fetch('https://api.github.com' + ruta, { headers: { Accept: 'application/vnd.github+json' } });
   if (r.status === 404) throw new Error(tr('nav.err-404'));
   if (r.status === 403) throw new Error(tr('nav.err-403'));
   if (!r.ok) throw new Error(tr('nav.err-otro', { c: r.status }));
   const datos = await r.json();
-  sessionStorage.setItem(clave, JSON.stringify(datos));
+  try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), d: datos })); } catch { /* sin espacio: se usa sin caché */ }
   return datos;
 }
 
@@ -83,31 +86,74 @@ async function paginaPerfil(usuario) {
         h('a', { href: d.html_url, target: '_blank', rel: 'noopener', text: tr('nav.abrir-github') }))));
 }
 
-// Explorador de repos públicos: filtro por nombre y por lenguaje. Los datos vienen de cargarRepos (caché de 30 min).
+// Hora corta (HH:MM) en el idioma de la página.
+const horaCorta = t => new Date(t).toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
+
+// Explorador de repos públicos. Filtra por nombre y por lenguaje mientras se escribe.
+// Los datos vienen de cargarReposInfo (caché de 5 min). "Actualizar" ignora la caché y consulta GitHub en vivo.
 async function paginaRepos(usuario) {
-  const lista = await cargarRepos(usuario);
+  let info = await cargarReposInfo(usuario);
+  let lista = info.d;
+  const titulo = h('h2', {});
+  const estado = h('p', { class: 'muted estado-datos', role: 'status' });
   const buscar = h('input', { type: 'search', class: 'filtro', placeholder: tr('nav.buscar'), 'aria-label': tr('nav.buscar.aria') });
-  const idiomas = [...new Set(lista.map(r => r.language).filter(Boolean))].sort((a, b) => a.localeCompare(b, LANG));
-  const lenguaje = h('select', { class: 'filtro', 'aria-label': tr('nav.lenguaje.aria') },
-    h('option', { value: '', text: tr('nav.lenguaje') }),
-    ...idiomas.map(l => h('option', { value: l, text: l })));
+  const lenguaje = h('select', { class: 'filtro', 'aria-label': tr('nav.lenguaje.aria') });
+  const boton = h('button', { type: 'button', class: 'btn', text: tr('gh.actualizar') });
   const ul = h('ul', { class: 'repos' });
-  const pintar = () => {
+
+  const pintarFiltros = () => {
+    const anterior = lenguaje.value;
+    const idiomas = [...new Set(lista.map(r => r.language).filter(Boolean))].sort((a, b) => a.localeCompare(b, LANG));
+    lenguaje.replaceChildren(h('option', { value: '', text: tr('nav.lenguaje') }), ...idiomas.map(l => h('option', { value: l, text: l })));
+    lenguaje.value = idiomas.includes(anterior) ? anterior : '';
+  };
+  const pintarTitulo = () => { titulo.textContent = tr('nav.repos', { u: usuario, n: lista.length }); };
+  const pintarEstado = () => {
+    estado.textContent = info.desactualizado
+      ? tr('nav.desactualizado', { m: info.motivo, h: horaCorta(info.t) })
+      : tr('nav.actualizado', { h: horaCorta(info.t) });
+    estado.classList.toggle('aviso-leve', info.desactualizado);
+  };
+  const pintarLista = () => {
     const q = buscar.value.trim().toLowerCase();
     const visibles = lista.filter(r =>
       (!q || r.name.toLowerCase().includes(q)) && (!lenguaje.value || r.language === lenguaje.value));
-    ul.replaceChildren(...(visibles.length ? visibles : [h('li', { class: 'muted', text: tr('nav.sin-filtro') })]).map(r => r.nodeType ? r :
-      h('li', {},
-        h('a', { href: r.html_url, 'data-ir': r.html_url, text: r.name }),
-        h('span', { class: 'desc', text: r.description || tr('nav.sin-descripcion') }),
-        h('span', { class: 'meta', text: [r.language || tr('nav.sin-lenguaje'), '★ ' + r.stargazers_count, r.fork ? tr('nav.bifurcacion') : null, tr('nav.ultimo', { f: fecha(r.pushed_at) })].filter(Boolean).join(' · ') }))));
+    ul.replaceChildren(...(visibles.length
+      ? visibles.map(r => h('li', {},
+          h('div', { class: 'fila-repo' },
+            h('a', { href: r.html_url, 'data-ir': r.html_url, text: r.name }),
+            h('a', { class: 'btn mini', href: r.html_url, target: '_blank', rel: 'noopener', text: tr('nav.abrir-github') })),
+          h('span', { class: 'desc', text: r.description || tr('nav.sin-descripcion') }),
+          h('span', { class: 'meta', text: [r.language || tr('nav.sin-lenguaje'), '★ ' + r.stargazers_count, r.fork ? tr('nav.bifurcacion') : null, tr('nav.ultimo', { f: fecha(r.pushed_at) })].filter(Boolean).join(' · ') })))
+      : [h('li', { class: 'muted', text: tr('nav.sin-filtro') })]));
   };
-  buscar.addEventListener('input', pintar);
-  lenguaje.addEventListener('change', pintar);
-  pintar();
+  const pintarTodo = () => { pintarFiltros(); pintarTitulo(); pintarEstado(); pintarLista(); };
+
+  async function actualizar() {
+    boton.disabled = true;
+    boton.textContent = tr('gh.consultando');
+    try {
+      info = await cargarReposInfo(usuario, { forzar: true });
+      lista = info.d;
+      pintarTodo();
+    } catch (err) {
+      // Sin datos guardados y sin respuesta: se conserva la lista que ya se ve.
+      estado.textContent = err.message;
+      estado.classList.add('aviso-leve');
+    } finally {
+      boton.disabled = false;
+      boton.textContent = tr('gh.actualizar');
+    }
+  }
+
+  boton.onclick = actualizar;
+  buscar.addEventListener('input', pintarLista);
+  lenguaje.addEventListener('change', pintarLista);
+  pintarTodo();
   return h('section', {},
-    h('h2', { text: tr('nav.repos', { u: usuario, n: lista.length }) }),
-    h('div', { class: 'filtros' }, buscar, lenguaje),
+    titulo,
+    estado,
+    h('div', { class: 'filtros' }, buscar, lenguaje, boton),
     ul);
 }
 
@@ -189,7 +235,11 @@ APPS.navegador = body => {
     page.replaceChildren(h('p', { class: 'muted', text: tr('nav.cargando') }));
     let nodo;
     try { nodo = await construir(r); }
-    catch (err) { nodo = aviso(tr('nav.no-carga'), err.message); }
+    catch (err) {
+      // Si la API no responde o se alcanzó el límite, se ofrece el perfil directo en GitHub.
+      nodo = aviso(tr('nav.no-carga'), err.message,
+        h('p', {}, h('a', { href: `https://github.com/${GH_USUARIO}`, target: '_blank', rel: 'noopener', text: tr('nav.ver-perfil-github') })));
+    }
     if (mi === vez) page.replaceChildren(nodo); // solo pinta la última navegación pedida
   }
 
