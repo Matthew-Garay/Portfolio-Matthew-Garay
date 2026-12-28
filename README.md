@@ -1,43 +1,127 @@
-<p align="center">
-  <img src="favicon.svg" width="96" alt="Matthew OS logo">
-</p>
+<div align="center">
 
-<h1 align="center">Matthew Garay · Portfolio</h1>
+<img src="favicon.svg" alt="Matthew OS logo" width="88" height="88">
 
-<p align="center">
-  A personal portfolio that works like a desktop: windows, a dock, an Activities view and apps.<br>
-  Plain HTML, CSS and JavaScript. No frameworks, no build step.
-</p>
+# Matthew Garay · Portfolio
 
-<p align="center">
-  <b>English</b> · <a href="README.es.md">Español</a>
-</p>
+**A personal portfolio that works like a desktop, with windows, a dock, Activities, games and files.**
 
----
+Plain HTML, CSS and JavaScript &nbsp;·&nbsp; No frameworks, no build step &nbsp;·&nbsp; Four languages
 
-## Screenshots
+**English** &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Português](README.pt.md) &nbsp;·&nbsp; [Français](README.fr.md)
 
-| Desktop | Browser (GitHub explorer) |
-|---|---|
-| ![Desktop with the about window and the software center](assets/screenshots/desktop.png) | ![Browser app with bookmarks and public repositories](assets/screenshots/browser.png) |
-| **Terminal** | **Contact form** |
-| ![Terminal running neofetch](assets/screenshots/terminal.png) | ![Contact window with the message form](assets/screenshots/contact.png) |
-| **Windows rearranged on a small screen** | **Mobile (390 px)** |
-| ![Four windows tiled in a 2 by 2 grid](assets/screenshots/resized-windows.png) | ![Single window on a phone-sized screen](assets/screenshots/mobile.png) |
+<br>
+
+<table>
+  <tr>
+    <td colspan="2" align="center"><a href="https://matthewgaray.dev"><img src="assets/screenshots/desktop.webp" alt="The desktop with the about window, the software center and the dock" width="780"></a><br><sub><b>Desktop</b> · the live site at matthewgaray.dev</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/games.webp" alt="Tetris, 2048 and Pong windows open on the desktop" width="380"><br><sub><b>Games</b> · Tetris, 2048 and Pong, with saved best scores</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/files.webp" alt="The file explorer showing the Documents folder with its toolbar" width="380"><br><sub><b>Files</b> · create, rename, trash and restore</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/terminal.webp" alt="The terminal running neofetch" width="380"><br><sub><b>Terminal</b> · neofetch, gh, cat, mkdir and more</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/contact.webp" alt="The contact window with the message form" width="380"><br><sub><b>Contact</b> · a form with no server of my own</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/browser.webp" alt="The browser app showing GitHub repositories" width="380"><br><sub><b>Browser</b> · GitHub profile and repositories</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/resized-windows.webp" alt="Four windows tiled in a 2 by 2 grid" width="380"><br><sub><b>Window layout</b> · windows rearrange when the screen shrinks</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="assets/screenshots/mobile.webp" alt="One window on a phone-sized screen" width="200"><br><sub><b>Mobile</b> · one window at a time below 760 px</sub></td>
+  </tr>
+</table>
+
+</div>
+
+<br>
+
+## How to open it
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="#option-1--open-the-site-recommended"><b>1 · Open the site</b></a><br><sub>For most people. Nothing to install.</sub></td>
+    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy"><b>2 · Local copy</b></a><br><sub>Read the code, change it and run it on your computer.</sub></td>
+    <td width="33%" valign="top"><a href="#option-3--publish-your-own-copy"><b>3 · Your own copy</b></a><br><sub>Publish a copy with your own details on Cloudflare Pages or GitHub Pages.</sub></td>
+  </tr>
+</table>
+
+> [!IMPORTANT]
+> The contact form only works after FormSubmit has been activated for the destination email. See [Notes and limitations](#notes-and-limitations).
+
+### Option 1 · Open the site (recommended)
+
+Go to **[matthewgaray.dev](https://matthewgaray.dev)**. The boot screen plays once per browser session, then the desktop opens. Press `Ctrl+Esc` (or the Super key alone) to open Activities.
+
+### Option 2 · Run a local copy
+
+**1.** Clone the repository, or download it with **Code → Download ZIP** and extract it:
+
+```bash
+git clone https://github.com/Matthew-Garay/Portfolio-Matthew-Garay.git
+cd Portfolio-Matthew-Garay
+```
+
+**2.** Serve the folder with any static server. Python is enough:
+
+```bash
+python -m http.server 8000
+```
+
+**3.** Open <http://localhost:8000>.
+
+A server is needed because the page loads its scripts and the CV with relative links. Opening `index.html` directly from the file system works for most apps, but not for the CV viewer.
+
+### Option 3 · Publish your own copy
+
+The site is static, so any static host works.
+
+**Cloudflare Pages**
+
+1. Fork the repository, then create a Pages project from it.
+2. Leave the build command empty and set the output directory to `/`.
+3. Replace the contact details and the form address (see [Customize it](#customize-it)).
+
+**GitHub Pages**
+
+1. Fork the repository.
+2. In **Settings → Pages**, deploy from the `main` branch, folder `/ (root)`.
 
 ## What is inside
 
-- **Desktop**: draggable windows with minimize, maximize and close. The dock shows pinned and open apps. On screens narrower than 760 px, one window is shown at a time.
-- **Window layout**: when the browser window shrinks, open windows are tiled in a grid so none is left outside the screen or stacked on top of another.
-- **Activities**: search apps and projects (`Ctrl+Esc`, or press the Super key alone).
-- **Software center**: each project is a card with the problem it solves, its tech stack, a link to its code and, when confirmed, a live demo.
-- **Contact form**: sends the message to my inbox through [FormSubmit](https://formsubmit.co), with no server of my own. It shows sending, success and error states, and offers a retry and a `mailto:` fallback.
-- **Languages**: Spanish, English, Portuguese and French. Switch from the top bar; the choice is saved in the browser.
-- **Browser**: my GitHub profile, repositories and READMEs, read from the public GitHub API, with filters by language and name.
-- **Terminal**: `help`, `ls`, `cd`, `cat`, `gh repos`, `gh projects`, `gh info`, `gh open`, `ping`, `neofetch`, `hire`, `contact --form`, `lang <es|en|pt|fr>`, and more. Tab autocompletes and the arrow keys recall history.
-- **Calendar and career path**: click the clock in the top bar.
-- **Small apps**: calculator, notes, snake, minesweeper, a paint canvas, a system monitor and settings (theme, accent color and wallpaper).
-- **Keyboard shortcuts**: the full list is in `atajos.txt` on the desktop, which also has a "Reset desktop" button.
+| Area | What you can do |
+|---|---|
+| **Desktop** | Drag, minimize, maximize and close windows. The dock keeps pinned and open apps. Below 760 px one window is shown at a time. |
+| **Window layout** | When the browser window shrinks, open windows are tiled in a grid so none is left outside the screen. |
+| **Activities** | Search apps and projects with `Ctrl+Esc`. Arrow keys move and Enter opens. |
+| **Software center** | Each project has its problem, its solution, its result, its tech stack and its links. Live demos appear only when they are confirmed. |
+| **Contact form** | Sends the message to my inbox through [FormSubmit](https://formsubmit.co). It shows sending, success and error states, and offers a retry and a `mailto:` fallback. |
+| **Browser** | GitHub profile, repositories and READMEs, read from the public GitHub API, with filters by language and name. |
+| **Terminal** | Real commands on the same virtual file system as the Files app (see the table below). Tab completes and the arrow keys recall history. |
+| **Games** | Tetris, 2048 and Pong against the CPU. Best scores are saved in the browser. Snake and Minesweeper are in `Programs/Games`. |
+| **Files** | Create, rename, move to the trash, restore and permanently delete files and folders in `Documents`. A right-click menu, a toolbar and the `Delete` and `F2` keys. |
+| **Text editor** | Text files open in a built-in editor that saves while you type (`Ctrl+S` also saves). |
+| **Small apps** | Calculator, notes, snake, minesweeper, a paint canvas, a performance monitor, settings (theme, accent color and wallpaper). |
+| **Status menu** | Wi-Fi, sound, theme and power off. Click the clock for settings and the career path. |
+| **Shortcuts** | The full list is in `atajos.txt` on the desktop, with a "Reset desktop" button. |
+
+### Terminal commands
+
+| Command | What it does |
+|---|---|
+| `help` | Lists every command |
+| `ls`, `cd`, `pwd`, `cat` | Browse the file system, and read documents and the CV summary (`cat cv.txt`) |
+| `mkdir`, `touch`, `rm` | Create a folder or text file in `Documents`, or move an item to the trash |
+| `open` (or `abrir`) | Open a program, a document or a project |
+| `projects` (or `proyectos`) | List the projects |
+| `gh repos`, `gh projects`, `gh info <repo>`, `gh open <repo>` | Public GitHub repositories and the software center |
+| `commits`, `logros` | Today's public commits and achievements calculated from public activity |
+| `neofetch`, `whoami`, `sysinfo`, `uptime`, `date` | Profile, device data and session time |
+| `contact` (or `contacto`), `hire`, `cv` | Contact details, availability and the CV download |
+| `ping [domain]`, `web <url>` | Check that a site responds, or open an address in the browser |
+| `lang <es\|en\|pt\|fr>` | Change the language of the whole interface |
+| `clear` (or `cls`) | Clear the screen |
 
 ## Languages
 
@@ -52,16 +136,6 @@ The interface is available in four languages. Use the selector at the top right,
 
 On the first visit the language comes from the browser (`navigator.languages`). After that, the choice is stored in `localStorage` under the key `portfolio_lang`, and the page's `<html lang>`, title and meta description are updated to match. Proper names (Matthew Garay, TESCo, WeftScan, SIDE-B, MG-Toolkit, GitHub, Cloudflare) are never translated.
 
-## Run it locally
-
-The site is static. Serve the folder with any static server; the simplest option is Python:
-
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
 ## Run the tests
 
 The tests use Node's built-in test runner, with no dependencies:
@@ -70,14 +144,17 @@ The tests use Node's built-in test runner, with no dependencies:
 node --test test/
 ```
 
+They cover the terminal's autocomplete, the Tetris rules (rotation and line clearing), the 2048 moves and the game-over check.
+
 ## Customize it
 
 | What | Where |
 |---|---|
-| Translations (all UI text) | `js/i18n.js`: one row per string, in the order es, en, pt, fr |
+| All interface text | `js/i18n.js`: one row per string, in the order es, en, pt, fr |
 | Projects (cards, terminal, calendar) | `PROYECTOS` in `js/archivos.js` |
+| Project texts (problem, solution, result) | Keys `caso.<id>.problema`, `caso.<id>.solucion` and `caso.<id>.resultado` in `js/i18n.js` |
 | Career path in the calendar | `TRAYECTORIA` in `js/barra.js` (projects are added automatically) |
-| Availability (`hire` command) | `DISPONIBILIDAD` in `js/apps.js` |
+| Availability (`hire` command) | Keys `hire.*` in `js/i18n.js` |
 | Contact details | The links in the `#contacto` template in `index.html` |
 | Form recipient | The `action` of the form in `index.html` (`formsubmit.co/ajax/<email>`) |
 | Apps | Each `<template>` in `index.html` is an app: `data-title`, `data-icon`, `data-app` |
@@ -88,34 +165,39 @@ node --test test/
 ## Project structure
 
 ```
-index.html          desktop, top bar, dock, Activities view and app templates
-css/tema.css        theme tokens: light and dark colors, accents, typography
-css/escritorio.css  desktop, top bar, dock, windows, Activities, notices, boot screen and mobile
-css/apps.css        app content (project cards, browser, contact form)
-js/util.js          pure helpers (terminal autocomplete), tested in test/
-js/i18n.js          translation dictionary, language selector and language switch
-js/escritorio.js    windows, dock, Activities, wallpapers, shortcuts and window layout
-js/archivos.js      projects, virtual file system, file explorer and CV viewer
-js/barra.js         status menu, calendar, desktop context menu and shutdown
-js/navegador.js     GitHub browser
-js/github.js        GitHub data with a 30-minute cache
-js/apps.js          software center, terminal, minesweeper, canvas and settings
-js/programas.js     calculator, notes, snake and monitor
-js/contacto.js      contact form (FormSubmit) with states and fallback
-js/boot.js          boot screen (once per browser session)
-test/               node tests
-assets/             project screenshots, cover image and the (optional) CV
-favicon.svg         tab icon
+index.html            desktop, top bar, dock, Activities view and app templates
+css/tema.css          theme tokens: light and dark colors, accents, typography
+css/escritorio.css    desktop, top bar, dock, windows, Activities, notices, boot screen and mobile
+css/apps.css          app content: project cards, browser, games, explorer, editor and contact form
+js/util.js            pure logic (terminal autocomplete, Tetris, 2048), tested in test/
+js/i18n.js            translation dictionary, language selector and language switch
+js/escritorio.js      windows, dock, Activities, wallpapers, shortcuts and window layout
+js/archivos.js        projects, virtual file system, CV viewer
+js/gestion.js         user files: saving, trash, restore and the text editor
+js/explorador.js      Files app: toolbar, right-click menu and shortcuts
+js/barra.js           status menu, calendar, desktop context menu and shutdown
+js/navegador.js       GitHub browser
+js/github.js          GitHub data with a 30-minute cache
+js/apps.js            software center, terminal, minesweeper, canvas and settings
+js/programas.js       calculator, notes, snake and monitor
+js/juegos.js          Tetris, 2048 and Pong
+js/contacto.js        contact form (FormSubmit) with states and fallback
+js/boot.js            boot screen (once per browser session)
+test/                 Node tests
+assets/               project screenshots, the README screenshots, cover image and the (optional) CV
+favicon.svg           tab icon
 ```
 
 ## Notes and limitations
 
-- **Contact form activation**: FormSubmit sends a confirmation email the first time the form is used. Messages are not delivered until that link is confirmed once.
-- **GitHub API**: the browser and the status bar use the unauthenticated GitHub API, which allows about 60 requests per hour per visitor. Cached data is used when the limit is reached.
-- **Language coverage**: the interface, software center, browser, calendar, menus and app labels are translated. Some content is still in Spanish: the detailed project texts (problem, solution, result), the output of most terminal commands, the CV text and the monitor app.
+- **Contact form activation**: FormSubmit sends one confirmation email to the destination address the first time the form is used. Messages are delivered only after that link has been confirmed once. Later messages do not need a new confirmation.
+- **GitHub API**: the browser, the activity panel and the terminal use the unauthenticated GitHub API, which allows about 60 requests per hour per visitor. Cached data is used when the limit is reached.
+- **Language coverage**: all the interface, the apps, the terminal output, the project texts and the CV summary are translated. Still in Spanish or by design: the repository descriptions that come from GitHub, the fallback text for browsers without JavaScript, the names of the internal folders used by terminal paths (`Documentos`, `Proyectos`, `Programas`, `Papelera`, which the interface shows translated), and the code comments.
 - **Code comments**: comments in the JavaScript files are in Spanish.
-- **Example data**: the availability values in `DISPONIBILIDAD` are placeholders and should be checked before publishing.
+- **CV file**: `assets/cv.pdf` is not in the repository yet, so the CV viewer and `cv` command show the "in preparation" message.
 - **Fonts**: Ubuntu and Ubuntu Mono load from Google Fonts; without a connection the system fonts are used.
+- **Saved files**: files and folders you create, scores and notes are kept in this browser's local storage (`mos-archivos`, `mos-tetris`, `mos-2048`, `mos-pong`, `mos-notas`). Clearing the site data removes them. The system files (`sobre-mi.md`, `cv.pdf`, `contacto.vcf`, `habilidades.tree`) cannot be changed.
+- **Availability values**: the values of the `hire` command are examples and should be checked before publishing.
 
 ## License
 
