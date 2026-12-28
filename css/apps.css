@@ -266,6 +266,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .puesto p { margin: 0 0 6px !important; }
 .puesto ul { margin: 0 !important; }
 .tecnologias dt { white-space: nowrap; }
+@media (max-width: 760px) {
+  .proy-grid { grid-template-columns: 1fr; }
+  .filtros .filtro { flex-basis: 100%; }
+}
 .tabla td:last-child { white-space: nowrap; }
 
 /* Centro de software: cuadrícula de apps y ficha */
@@ -286,6 +290,50 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .ficha-cab h3 { margin: 0 !important; font-size: 20px; font-weight: 500; }
 .ficha-cab p { margin: 2px 0 0 !important; font-size: 13px; }
 .captura { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--linea); }
+
+/* Formulario de contacto */
+.form-contacto { display: grid; gap: 12px; margin-top: 18px; padding: 16px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); }
+.form-contacto h3 { margin: 0 !important; font-size: 15px; font-weight: 500; }
+.form-contacto .campo { display: grid; gap: 5px; }
+.form-contacto label { font-size: 13px; color: var(--texto2); }
+.form-contacto input, .form-contacto select, .form-contacto textarea {
+  width: 100%; box-sizing: border-box; padding: 9px 11px; font: inherit; font-size: 14px; color: var(--texto);
+  background: var(--fondo, transparent); border: 1px solid var(--linea); border-radius: 8px;
+}
+.form-contacto textarea { resize: vertical; min-height: 110px; }
+.form-contacto input:focus-visible, .form-contacto select:focus-visible, .form-contacto textarea:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.form-contacto .acciones { margin: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
+.form-contacto .form-nota { margin: 0 !important; font-size: 12.5px; }
+.form-contacto[aria-busy="true"] { opacity: .75; }
+.form-estado p { margin: 0 !important; font-size: 13.5px; }
+.form-ok { color: var(--texto); padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--acento) 18%, transparent); }
+.form-error { color: var(--texto); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--acento); }
+/* Campo trampa anti-spam: fuera de la vista y del foco */
+.form-contacto .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Disponibilidad visible en sobre-mi.md */
+.disponible { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; font-weight: 500; }
+.disponible .punto { flex: none; }
+
+/* Centro de software: fichas de 3 líneas (problema, stack y enlaces) */
+.proy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.proy { padding: 14px; background: var(--app); border: 1px solid var(--linea); border-radius: var(--radio); display: flex; flex-direction: column; gap: 8px; }
+.proy-cab { display: flex; align-items: center; gap: 10px; }
+.proy-cab .ico { width: 40px; height: 40px; flex: none; }
+.proy-cab h3 { margin: 0 !important; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.proy p { margin: 0 !important; font-size: 13.5px; }
+.proy-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto !important; }
+.proy-enlaces .btn { padding: 5px 12px; font-size: 13px; }
+.pendiente { font-size: 12.5px; }
+.btn-texto { border: 0; background: none; padding: 4px 2px; color: var(--acento-texto, var(--texto)); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }
+
+/* Explorador de GitHub: filtros por nombre y lenguaje */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.filtros .filtro { flex: 1 1 180px; min-width: 0; }
+
+/* Archivos: accesos rápidos */
+.exp-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 12.5px; }
+.exp-acc .btn { padding: 4px 10px; font-size: 12.5px; }
 
 /* Visor de documentos */
 .visor { display: flex; flex-direction: column; gap: 12px; height: min(72vh, 820px); }

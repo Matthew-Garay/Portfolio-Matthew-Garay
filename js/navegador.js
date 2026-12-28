@@ -1,8 +1,8 @@
-// Navegador: GitHub se muestra desde su API pública (perfil, repos y README).
+// Navegador: GitHub se muestra desde su API pública (perfil, repos, README y explorador).
 // Los sitios *.github.io se abren dentro de la ventana. Los demás bloquean que se muestren
 // en otra página, así que se ofrece abrirlos en una pestaña nueva.
-// La API de GitHub permite 60 consultas por hora desde cada navegador sin iniciar sesión;
-// por eso las respuestas se guardan en sessionStorage.
+// La API de GitHub permite 60 consultas por hora desde cada navegador sin iniciar sesión:
+// perfil y README se guardan en sessionStorage; la lista de repos, en localStorage (cargarRepos, 30 min).
 const GH_USUARIO = 'Matthew-Garay';
 
 // Crea un elemento sin usar innerHTML con datos externos.
@@ -17,7 +17,7 @@ const h = (tag, props = {}, ...hijos) => {
   for (const c of hijos.flat()) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
   return e;
 };
-const fecha = iso => new Date(iso).toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' });
+const fecha = iso => new Date(iso).toLocaleDateString(LANG, { day: '2-digit', month: 'short', year: 'numeric' });
 
 // Consulta a la API de GitHub con caché en sessionStorage.
 async function gh(ruta) {
@@ -71,34 +71,44 @@ async function paginaPerfil(usuario) {
     h('img', { src: d.avatar_url, alt: '', width: 96, height: 96, class: 'avatar-img' }),
     h('div', {},
       h('h2', { text: d.name || d.login }),
-      h('p', { class: 'muted', text: '@' + d.login + (d.location ? ' · ' + d.location : '') + ' · en GitHub desde ' + fecha(d.created_at) }),
+      h('p', { class: 'muted', text: '@' + d.login + (d.location ? ' · ' + d.location : '') + ' · ' + tr('nav.en-github-desde') + ' ' + fecha(d.created_at) }),
       d.bio ? h('p', { text: d.bio }) : null,
       h('ul', { class: 'stats' },
-        h('li', {}, h('b', { text: d.public_repos }), ' repos públicos'),
-        h('li', {}, h('b', { text: d.followers }), ' seguidores'),
-        h('li', {}, h('b', { text: d.following }), ' siguiendo')),
+        h('li', {}, h('b', { text: d.public_repos }), ' ' + tr('nav.repos-publicos')),
+        h('li', {}, h('b', { text: d.followers }), ' ' + tr('nav.seguidores')),
+        h('li', {}, h('b', { text: d.following }), ' ' + tr('nav.siguiendo'))),
       h('p', {},
-        h('a', { href: `https://github.com/${usuario}?tab=repositories`, 'data-ir': `https://github.com/${usuario}/repos`, text: 'Ver repositorios' }),
+        h('a', { href: `https://github.com/${usuario}?tab=repositories`, 'data-ir': `https://github.com/${usuario}/repos`, text: tr('nav.ver-repos') }),
         ' · ',
-        h('a', { href: d.html_url, target: '_blank', rel: 'noopener', text: 'Abrir en GitHub' }))));
+        h('a', { href: d.html_url, target: '_blank', rel: 'noopener', text: tr('nav.abrir-github') }))));
 }
 
+// Explorador de repos públicos: filtro por nombre y por lenguaje. Los datos vienen de cargarRepos (caché de 30 min).
 async function paginaRepos(usuario) {
-  const lista = await gh(`/users/${usuario}/repos?per_page=100&sort=pushed`);
-  const filtro = h('input', { type: 'search', class: 'filtro', placeholder: 'filtrar por nombre, descripción o lenguaje…', 'aria-label': 'Filtrar repositorios' });
+  const lista = await cargarRepos(usuario);
+  const buscar = h('input', { type: 'search', class: 'filtro', placeholder: tr('nav.buscar'), 'aria-label': tr('nav.buscar.aria') });
+  const idiomas = [...new Set(lista.map(r => r.language).filter(Boolean))].sort((a, b) => a.localeCompare(b, LANG));
+  const lenguaje = h('select', { class: 'filtro', 'aria-label': tr('nav.lenguaje.aria') },
+    h('option', { value: '', text: tr('nav.lenguaje') }),
+    ...idiomas.map(l => h('option', { value: l, text: l })));
   const ul = h('ul', { class: 'repos' });
   const pintar = () => {
-    const q = filtro.value.trim().toLowerCase();
-    const visibles = lista.filter(r => !q || `${r.name} ${r.description || ''} ${r.language || ''}`.toLowerCase().includes(q));
-    ul.replaceChildren(...(visibles.length ? visibles : [h('li', { class: 'muted', text: 'Ningún repositorio coincide.' })]).map(r => r.nodeType ? r :
+    const q = buscar.value.trim().toLowerCase();
+    const visibles = lista.filter(r =>
+      (!q || r.name.toLowerCase().includes(q)) && (!lenguaje.value || r.language === lenguaje.value));
+    ul.replaceChildren(...(visibles.length ? visibles : [h('li', { class: 'muted', text: tr('nav.sin-filtro') })]).map(r => r.nodeType ? r :
       h('li', {},
         h('a', { href: r.html_url, 'data-ir': r.html_url, text: r.name }),
-        h('span', { class: 'desc', text: r.description || 'Sin descripción' }),
-        h('span', { class: 'meta', text: [r.language, '★ ' + r.stargazers_count, r.fork ? 'bifurcación' : null, 'último cambio ' + fecha(r.pushed_at)].filter(Boolean).join(' · ') }))));
+        h('span', { class: 'desc', text: r.description || tr('nav.sin-descripcion') }),
+        h('span', { class: 'meta', text: [r.language || tr('nav.sin-lenguaje'), '★ ' + r.stargazers_count, r.fork ? tr('nav.bifurcacion') : null, tr('nav.ultimo', { f: fecha(r.pushed_at) })].filter(Boolean).join(' · ') }))));
   };
-  filtro.addEventListener('input', pintar);
+  buscar.addEventListener('input', pintar);
+  lenguaje.addEventListener('change', pintar);
   pintar();
-  return h('section', {}, h('h2', { text: `Repositorios públicos de ${usuario} (${lista.length})` }), filtro, ul);
+  return h('section', {},
+    h('h2', { text: tr('nav.repos', { u: usuario, n: lista.length }) }),
+    h('div', { class: 'filtros' }, buscar, lenguaje),
+    ul);
 }
 
 async function paginaRepo(usuario, nombre) {
@@ -109,31 +119,38 @@ async function paginaRepo(usuario, nombre) {
   const documento = html ? `<!doctype html><meta charset="utf-8"><base target="_blank"><style>${estilo}</style>${html}` : null;
   return h('article', { class: 'repo' },
     h('h2', { text: d.full_name }),
-    h('p', { text: d.description || 'Sin descripción' }),
-    h('p', { class: 'meta', text: [d.language, '★ ' + d.stargazers_count, 'bifurcaciones ' + d.forks_count, 'último cambio ' + fecha(d.pushed_at)].filter(Boolean).join(' · ') }),
+    h('p', { text: d.description || tr('nav.sin-descripcion') }),
+    h('p', { class: 'meta', text: [d.language || tr('nav.sin-lenguaje'), '★ ' + d.stargazers_count, tr('nav.forks', { n: d.forks_count }), tr('nav.ultimo', { f: fecha(d.pushed_at) })].filter(Boolean).join(' · ') }),
     h('p', {},
-      h('a', { href: d.html_url, target: '_blank', rel: 'noopener', text: 'Ver código en GitHub' }),
-      d.homepage && /^https?:\/\//.test(d.homepage) ? [' · ', h('a', { href: d.homepage, target: '_blank', rel: 'noopener', text: 'Ver demo' })] : null),
+      h('a', { href: d.html_url, target: '_blank', rel: 'noopener', text: tr('nav.ver-codigo') }),
+      d.homepage && /^https?:\/\//.test(d.homepage) ? [' · ', h('a', { href: d.homepage, target: '_blank', rel: 'noopener', text: tr('nav.ver-demo') })] : null),
     documento
       // Sin scripts (sandbox sin allow-scripts); los enlaces se abren en pestaña nueva.
       ? h('iframe', { class: 'readme', sandbox: 'allow-popups allow-popups-to-escape-sandbox', srcdoc: documento, title: 'README de ' + nombre })
-      : h('p', { class: 'muted', text: 'Este repositorio no tiene README.' }));
+      : h('p', { class: 'muted', text: tr('nav.sin-readme') }));
 }
 
-function paginaInicio() {
-  const accesos = [
-    ['Mi perfil de GitHub', `https://github.com/${GH_USUARIO}`],
-    ['Mis repositorios', `https://github.com/${GH_USUARIO}/repos`],
-    ['Simulador de terminal', `https://github.com/${GH_USUARIO}/simulador-terminal`],
-    ['WeftScan', `https://github.com/${GH_USUARIO}/WeftScan`],
+// Inicio: marcadores y el explorador de repos públicos. Los enlaces de GitHub y de las demos se abren aquí dentro.
+async function paginaInicio() {
+  const marcadores = [
+    ['GitHub', `https://github.com/${GH_USUARIO}`, true],
+    ['LinkedIn', 'https://linkedin.com/in/matthewgarayperez', false],
+    ['WeftScan', `https://github.com/${GH_USUARIO}/WeftScan`, true],
+    [tr('nombre.simulador-terminal'), 'https://matthew-garay.github.io/simulador-terminal/', true],
   ];
-  return h('section', {},
-    h('h2', { text: 'Hola, soy Matthew.' }),
-    h('p', { text: 'Este navegador abre mi GitHub de verdad: perfil, repositorios y README. Escribe una dirección arriba o usa estos accesos.' }),
-    h('ul', { class: 'accesos' },
-      ...accesos.map(([texto, url]) => h('li', {}, h('a', { href: url, 'data-ir': url, text: texto }))),
-      h('li', {}, h('a', { href: 'https://matthew-garay.github.io/qr-studio/', 'data-ir': 'https://matthew-garay.github.io/qr-studio/', text: 'QR Studio (demo dentro del navegador)' })),
-      h('li', {}, h('a', { href: 'https://linkedin.com/in/matthewgarayperez', target: '_blank', rel: 'noopener', text: 'LinkedIn (se abre en pestaña nueva)' }))));
+  let explorador;
+  try { explorador = await paginaRepos(GH_USUARIO); }
+  catch (err) { explorador = aviso(tr('nav.no-carga'), err.message, h('p', {}, h('a', { href: `https://github.com/${GH_USUARIO}?tab=repositories`, target: '_blank', rel: 'noopener', text: tr('nav.ver-repos') }))); }
+  return h('div', {},
+    h('p', { class: 'muted', text: tr('nav.bienvenida') }),
+    h('section', {},
+      h('h2', { text: tr('nav.marcadores') }),
+      h('ul', { class: 'accesos' },
+        ...marcadores.map(([texto, url, dentro]) => h('li', {},
+          dentro
+            ? h('a', { href: url, 'data-ir': url, text: texto })
+            : h('a', { href: url, target: '_blank', rel: 'noopener', text: texto + ' ' + tr('nav.pestana') }))))),
+    explorador);
 }
 
 async function construir(r) {
@@ -142,19 +159,19 @@ async function construir(r) {
     case 'perfil': return paginaPerfil(r.usuario);
     case 'repos': return paginaRepos(r.usuario);
     case 'repo': return paginaRepo(r.usuario, r.repo);
-    case 'web': return h('iframe', { class: 'web-frame', src: r.url, title: 'Página web' });
-    default: return aviso('Este sitio no se puede mostrar aquí',
-      `${new URL(r.url).hostname} no permite abrirse dentro de otra página.`,
-      h('p', {}, h('a', { class: 'btn', href: r.url, target: '_blank', rel: 'noopener', text: 'Abrir en una pestaña nueva' })));
+    case 'web': return h('iframe', { class: 'web-frame', src: r.url, title: tr('nav.tab-web') });
+    default: return aviso(tr('nav.no-sitio'),
+      `${new URL(r.url).hostname} ${tr('nav.no-permite')}`,
+      h('p', {}, h('a', { class: 'btn', href: r.url, target: '_blank', rel: 'noopener', text: tr('nav.nueva-pestana') })));
   }
 }
 
 APPS.navegador = body => {
   body.innerHTML = `<div class="nav-bar">
-      <button class="btn" data-act="atras" aria-label="Atrás">‹</button>
-      <button class="btn" data-act="adelante" aria-label="Adelante">›</button>
-      <button class="btn" data-act="inicio" aria-label="Inicio">⌂</button>
-      <form class="nav-form"><input name="url" aria-label="Dirección" placeholder="github.com/Matthew-Garay" autocomplete="off" spellcheck="false"></form>
+      <button class="btn" data-act="atras" data-i18n-attr="aria-label:nav.atras;title:nav.atras">‹</button>
+      <button class="btn" data-act="adelante" data-i18n-attr="aria-label:nav.adelante;title:nav.adelante">›</button>
+      <button class="btn" data-act="inicio" data-i18n-attr="aria-label:nav.inicio;title:nav.inicio">⌂</button>
+      <form class="nav-form"><input name="url" data-i18n-attr="aria-label:nav.direccion" placeholder="github.com/Matthew-Garay" autocomplete="off" spellcheck="false"></form>
     </div>
     <div class="nav-page" aria-live="polite"></div>`;
   const form = body.querySelector('form'), input = form.url, page = body.querySelector('.nav-page');
@@ -164,15 +181,15 @@ APPS.navegador = body => {
   // entrada: texto de la barra o una ruta ya resuelta. historial: false al volver o avanzar.
   async function ir(entrada, { historial = true } = {}) {
     const r = typeof entrada === 'string' ? ruta(entrada) : entrada;
-    if (!r) return page.replaceChildren(aviso('Dirección no válida', 'Prueba con algo como github.com/Matthew-Garay'));
+    if (!r) return page.replaceChildren(aviso(tr('nav.direccion-no-valida'), 'github.com/Matthew-Garay'));
     if (historial && actual) { atras.push(actual); adelante.length = 0; }
     actual = r;
     input.value = direccion(r);
     const mi = ++vez;
-    page.replaceChildren(h('p', { class: 'muted', text: 'cargando…' }));
+    page.replaceChildren(h('p', { class: 'muted', text: tr('nav.cargando') }));
     let nodo;
     try { nodo = await construir(r); }
-    catch (err) { nodo = aviso('No se pudo cargar', err.message); }
+    catch (err) { nodo = aviso(tr('nav.no-carga'), err.message); }
     if (mi === vez) page.replaceChildren(nodo); // solo pinta la última navegación pedida
   }
 
@@ -189,5 +206,6 @@ APPS.navegador = body => {
   });
 
   ir('inicio', { historial: false });
-  return { go: raw => ir(raw) };
+  // Al cambiar de idioma se vuelve a dibujar la página que se ve.
+  return { go: raw => ir(raw), idioma: () => { if (actual) ir(actual, { historial: false }); } };
 };

@@ -1,5 +1,6 @@
 // Barra y escritorio: menú de estado, calendario con trayectoria, menú de clic derecho,
 // accesos directos del escritorio y apagado. Usa openWin, notificar, setTema y PROYECTOS.
+// Los textos salen de tr(): los menús y el calendario se crean al abrirse, así que ya usan el idioma actual.
 
 // ---------- Paneles emergentes (menús y calendario) ----------
 // Uno abierto a la vez. Esc, un clic fuera o abrir otro lo cierran; el foco vuelve a quien lo abrió.
@@ -58,26 +59,30 @@ const silencio = () => !!localStorage.getItem('mos-silencio');
 function pintarEstado() {
   estadoBtn.classList.toggle('sin-red', !navigator.onLine);
   estadoBtn.classList.toggle('silencio', silencio());
-  estadoBtn.setAttribute('aria-label', `Menú de estado: ${navigator.onLine ? 'conectado' : 'sin conexión'}, sonido ${silencio() ? 'apagado' : 'activado'}`);
+  estadoBtn.setAttribute('aria-label', tr('estado.aria', {
+    c: tr(navigator.onLine ? 'estado.conectado' : 'estado.sin-conexion'),
+    s: tr(silencio() ? 'estado.apagado' : 'estado.activado'),
+  }));
 }
 estadoBtn.onclick = () => {
   if (panelAbierto?.origen === estadoBtn) return cerrarPanel();
   const claro = document.body.dataset.theme === 'claro';
-  abrirPanel(menu('Estado del sistema', [
-    [navigator.onLine ? 'Wi-Fi: conectado' : 'Wi-Fi: sin conexión', () => notificar(navigator.onLine ? 'Conectado a internet' : 'Sin conexión: el portafolio sigue funcionando sin los datos de GitHub')],
-    [silencio() ? 'Sonido: apagado (activar)' : 'Sonido: activado (silenciar)', () => {
+  abrirPanel(menu(tr('estado.menu'), [
+    [tr(navigator.onLine ? 'estado.wifi-on' : 'estado.wifi-off'), () => notificar(tr(navigator.onLine ? 'estado.msg.conectado' : 'estado.msg.sin-conexion'))],
+    [tr(silencio() ? 'estado.sonido-off' : 'estado.sonido-on'), () => {
       silencio() ? localStorage.removeItem('mos-silencio') : localStorage.setItem('mos-silencio', '1');
       pintarEstado();
-      notificar(silencio() ? 'Sonido apagado' : 'Sonido activado');
+      notificar(tr(silencio() ? 'estado.msg.silencio-on' : 'estado.msg.silencio-off'));
     }],
-    [claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', () => setTema(claro ? 'oscuro' : 'claro')],
+    [tr(claro ? 'estado.tema-oscuro' : 'estado.tema-claro'), () => setTema(claro ? 'oscuro' : 'claro')],
     null,
-    ['Ajustes', () => openWin(T('sistema'))],
-    ['Apagar…', apagar],
+    [tr('estado.ajustes'), () => openWin(T('sistema'))],
+    [tr('estado.apagar'), apagar],
   ]), estadoBtn, estadoBtn);
 };
 addEventListener('online', pintarEstado);
 addEventListener('offline', pintarEstado);
+alCambiarIdioma(pintarEstado);
 pintarEstado();
 
 // Apagar: pantalla negra con "Encender", que vuelve a mostrar el arranque.
@@ -87,8 +92,8 @@ function apagar() {
   capa.id = 'apagado';
   capa.setAttribute('role', 'dialog');
   capa.setAttribute('aria-modal', 'true');
-  capa.setAttribute('aria-label', 'Matthew OS apagado');
-  capa.innerHTML = '<p>Matthew OS se apagó.</p><button class="btn primario">Encender</button>';
+  capa.setAttribute('aria-label', tr('apagado.aria'));
+  capa.innerHTML = `<p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button>`;
   capa.querySelector('button').onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
   document.body.append(capa);
   capa.querySelector('button').focus();
@@ -96,9 +101,10 @@ function apagar() {
 
 // ---------- Calendario con trayectoria ----------
 // EDITA AQUÍ: estudios y trabajo, sin fechas a propósito. Los proyectos salen solos de PROYECTOS.
+// tipo, titulo y nota son claves del diccionario (i18n.js), así se traducen con el resto.
 const TRAYECTORIA = [
-  { tipo: 'trabajo', titulo: 'Auxiliar de soporte de TI', nota: 'actual' },
-  { tipo: 'estudios', titulo: 'Ingeniería en Sistemas Computacionales · TESCo', nota: 'en curso' },
+  { tipo: 'tray.trabajo', titulo: 'tray.puesto', nota: 'tray.actual' },
+  { tipo: 'tray.estudios', titulo: 'tray.carrera', nota: 'tray.en-curso' },
 ];
 function calendario() {
   const hoy = new Date();
@@ -108,23 +114,24 @@ function calendario() {
   const celdas = [...Array(hueco).fill(''), ...Array.from({ length: dias }, (_, i) => i + 1)];
   const semanas = [];
   for (let i = 0; i < celdas.length; i += 7) semanas.push(celdas.slice(i, i + 7));
-  const mes = hoy.toLocaleDateString('es', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
-  const mesCorto = f => new Date(f + 'T12:00').toLocaleDateString('es', { month: 'short', year: 'numeric' }).replace('.', '');
+  const mes = hoy.toLocaleDateString(LANG, { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+  const mesCorto = f => new Date(f + 'T12:00').toLocaleDateString(LANG, { month: 'short', year: 'numeric' }).replace('.', '');
+  const letras = tr('cal.dias').split(' ');
 
   const el = Object.assign(document.createElement('div'), { className: 'panel-cal' });
   el.setAttribute('role', 'dialog');
-  el.setAttribute('aria-label', 'Calendario y trayectoria');
+  el.setAttribute('aria-label', tr('cal.titulo'));
   el.tabIndex = -1;
-  el.innerHTML = `<div class="cal-hoy"><b>${hoy.toLocaleDateString('es', { weekday: 'long' })}</b><span>${hoy.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
+  el.innerHTML = `<div class="cal-hoy"><b>${hoy.toLocaleDateString(LANG, { weekday: 'long' })}</b><span>${hoy.toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
     <table class="cal"><caption>${mes}</caption>
-      <thead><tr>${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(d => `<th scope="col">${d}</th>`).join('')}</tr></thead>
+      <thead><tr>${letras.map(d => `<th scope="col">${d}</th>`).join('')}</tr></thead>
       <tbody>${semanas.map(s => `<tr>${s.map(d => `<td${d === hoy.getDate() ? ' class="hoy" aria-current="date"' : ''}>${d}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>
-    <h3>Trayectoria</h3>
+    <h3>${tr('cal.trayectoria')}</h3>
     <ol class="tray">
-      ${TRAYECTORIA.map(t => `<li><span class="tray-tipo">${t.tipo}</span><b>${t.titulo}</b><span class="muted">${t.nota}</span></li>`).join('')}
+      ${TRAYECTORIA.map(t => `<li><span class="tray-tipo">${tr(t.tipo)}</span><b>${tr(t.titulo)}</b><span class="muted">${tr(t.nota)}</span></li>`).join('')}
       ${[...PROYECTOS].sort((a, b) => b.creado.localeCompare(a.creado)).map(p =>
-        `<li><span class="tray-tipo">proyecto</span><button class="enlace" data-proyecto="${p.id}">${p.nombre}</button><span class="muted">${mesCorto(p.creado)}</span></li>`).join('')}
+        `<li><span class="tray-tipo">${tr('cal.proyecto')}</span><button class="enlace" data-proyecto="${p.id}">${nombreDe(p)}</button><span class="muted">${mesCorto(p.creado)}</span></li>`).join('')}
     </ol>`;
   el.querySelectorAll('[data-proyecto]').forEach(b => { b.onclick = () => { cerrarPanel(); abrirProyecto(b.dataset.proyecto); }; });
   return el;
@@ -145,13 +152,13 @@ relojBtn.onclick = () => {
 // ---------- Menú de clic derecho en el escritorio ----------
 // Solo sobre el fondo: dentro de ventanas, barra o dock se deja el menú del navegador.
 const sobreFondo = el => !el.closest('.win, #top, #dock, #vista, .menu, .panel-cal, #avisos, #boot, #apagado, .icono-escritorio');
-const menuEscritorio = pos => abrirPanel(menu('Menú del escritorio', [
-  ['Cambiar fondo', siguienteFondo],
-  ['Abrir terminal', () => openWin(T('terminal'))],
-  ['Centro de software', () => openWin(T('proyectos'))],
-  ['Ver cv.pdf', () => openWin(T('cv'))],
+const menuEscritorio = pos => abrirPanel(menu(tr('menu.escritorio'), [
+  [tr('menu.fondo'), siguienteFondo],
+  [tr('menu.terminal'), () => openWin(T('terminal'))],
+  [tr('escritorio.centro'), () => openWin(T('proyectos'))],
+  [tr('menu.ver-cv'), () => openWin(T('cv'))],
   null,
-  ['Ajustes', () => openWin(T('sistema'))],
+  [tr('estado.ajustes'), () => openWin(T('sistema'))],
 ]), pos, null);
 document.addEventListener('contextmenu', e => {
   if (!sobreFondo(e.target)) return;
@@ -167,12 +174,16 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- Accesos directos del escritorio ----------
-const ACCESOS = [['cv', 'cv.pdf', 'pdf'], ['proyectos', 'Centro de software', 'code'], ['contacto', 'contacto.vcf', 'mail']];
+// Una etiqueta que empieza por "escritorio." es una clave: se traduce y se actualiza al cambiar de idioma.
+const ACCESOS = [['cv', 'cv.pdf', 'pdf'], ['proyectos', 'escritorio.centro', 'code'], ['contacto', 'contacto.vcf', 'mail']];
 $('#escritorio').replaceChildren(...ACCESOS.map(([id, texto, icono]) => {
+  const clave = texto.startsWith('escritorio.');
   const b = document.createElement('button');
   b.className = 'icono-escritorio';
   b.innerHTML = ICONO(icono) + '<span></span>';
-  b.querySelector('span').textContent = texto;
+  const span = b.querySelector('span');
+  span.textContent = clave ? tr(texto) : texto;
+  if (clave) span.dataset.i18n = texto;
   b.onclick = () => openWin(T(id));
   return b;
 }));

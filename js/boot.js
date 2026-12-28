@@ -5,7 +5,7 @@
   const KEY = 'mos-arranque';
   const boot = document.getElementById('boot');
   if (!boot) return;
-  if (sessionStorage.getItem(KEY)) { boot.remove(); openWin(T('sobre')); avisoPracticas(); return; }
+  if (sessionStorage.getItem(KEY)) { boot.remove(); abrirInicio(); avisoPracticas(); return; }
   sessionStorage.setItem(KEY, '1');
 
   // Mientras arranca, el escritorio, la barra y el dock no reciben foco ni clics.
@@ -26,18 +26,18 @@
 
   const local = async () => { await esperar(260); return { ok: true }; };
   const pasos = [
-    ['Preparando la pantalla', local],
-    [`Montando archivos (${entradas} elementos)`, local],
-    [`Cargando habilidades (${grupos} grupos)`, local],
-    [`Cargando proyectos (${proyectos})`, local],
-    ['Conectando con GitHub', async () => {
+    [tr('boot.paso.pantalla'), local],
+    [tr('boot.paso.archivos', { n: entradas }), local],
+    [tr('boot.paso.habilidades', { n: grupos }), local],
+    [tr('boot.paso.proyectos', { n: proyectos }), local],
+    [tr('boot.paso.github'), async () => {
       const r = await Promise.race([cargarGitHub(), esperar(4000).then(() => null)]);
-      if (!r) return { ok: false, nota: 'sin respuesta en 4 s, se continúa' };
-      if (r.error) return { ok: false, nota: 'sin datos en vivo' };
+      if (!r) return { ok: false, nota: tr('boot.nota.sin-respuesta') };
+      if (r.error) return { ok: false, nota: tr('boot.nota.sin-datos') };
       const commits = r.hoy.reduce((s, p) => s + p.n, 0);
-      return { ok: true, nota: `${r.repos.length} repos · ${commits} commit(s) hoy` };
+      return { ok: true, nota: tr('boot.nota.repos', { r: r.repos.length, c: commits }) };
     }],
-    ['Abriendo el escritorio', local],
+    [tr('boot.paso.escritorio'), local],
   ];
 
   try {
@@ -58,10 +58,10 @@
     boot.classList.add('out');
     await esperar(500);
   } finally {
-    // Pase lo que pase, el escritorio vuelve a estar disponible y se abre la primera ventana.
+    // Pase lo que pase, el escritorio vuelve a estar disponible y se abren sobre-mi.md y el centro de software.
     detras.forEach(el => { el.inert = false; });
     boot.remove();
-    openWin(T('sobre'));
+    abrirInicio();
     avisoPracticas();
   }
 })();

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matthew Garay — Portfolio</title>
-<meta name="description" content="Matthew Garay: desarrollo de software, soporte técnico, bases de datos e infraestructura. Proyectos, actividad de GitHub y contacto.">
+<title>Matthew Garay — Ingeniero en Sistemas Computacionales</title>
+<meta name="description" content="Matthew Garay, ingeniero en sistemas computacionales (egresado de TESCo): desarrollo de software, soporte técnico, bases de datos e infraestructura. Proyectos, repositorios de GitHub y contacto.">
 <meta name="theme-color" content="#2b1a2e">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Matthew Garay — Portfolio">
-<meta property="og:description" content="Desarrollo de software, soporte técnico, bases de datos e infraestructura.">
+<meta property="og:title" content="Matthew Garay — Ingeniero en Sistemas Computacionales">
+<meta property="og:description" content="Ingeniero en sistemas computacionales: desarrollo de software, soporte técnico, bases de datos e infraestructura.">
 <meta property="og:url" content="https://matthewgaray.dev/">
 <meta property="og:image" content="https://matthewgaray.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   "name": "Matthew Garay",
   "url": "https://matthewgaray.dev/",
   "image": "https://matthewgaray.dev/assets/og.jpg",
-  "jobTitle": "Auxiliar de soporte de TI y desarrollador",
+  "jobTitle": "Ingeniero en Sistemas Computacionales",
   "description": "Desarrollo de software, soporte técnico, bases de datos e infraestructura.",
   "address": { "@type": "PostalAddress", "addressLocality": "Tecámac", "addressRegion": "Estado de México", "addressCountry": "MX" },
   "sameAs": [
@@ -46,7 +46,7 @@
 <noscript><style>#boot { display: none; }</style>
 <main class="sin-js">
   <h1>Matthew Garay</h1>
-  <p>Auxiliar de soporte de TI y desarrollador. Desarrollo de software, soporte técnico, bases de datos e infraestructura. Estudia Ingeniería en Sistemas Computacionales en TESCo, en Tecámac, Estado de México.</p>
+  <p>Ingeniero en Sistemas Computacionales, egresado de TESCo, en Tecámac, Estado de México. Auxiliar de soporte de TI. Desarrollo de software, soporte técnico, bases de datos e infraestructura.</p>
   <h2>Proyectos</h2>
   <ul>
     <li><a href="https://matthew-garay.github.io/simulador-terminal/">Simulador de terminal</a>: simulador web de CMD, PowerShell y Linux para practicar.</li>
@@ -71,40 +71,40 @@
 <!-- EDITA AQUÍ: cada <template> es una app del escritorio. data-title = nombre en el dock, la vista y la ventana.
      data-icon: sobre, code, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard.
      data-app: navegador, explorador, terminal, notas, calculadora, serpiente, monitor, buscaminas, lienzo,
-               ajustes, actividad, atajos, centro (proyectos), visor (cv.pdf) (cada una tiene su código en js/).
+               ajustes, actividad, atajos, centro (proyectos), visor (cv.pdf), contacto (formulario) (cada una tiene su código en js/).
      data-w: ancho de la ventana en px.
+     Textos traducibles: data-i18n="clave" (texto), data-i18n-html (con etiquetas), data-i18n-attr="atributo:clave" (atributos). Claves en js/i18n.js.
      Los proyectos se editan en PROYECTOS (js/archivos.js); estudios y trabajo del calendario en TRAYECTORIA (js/barra.js). -->
 
 <template id="sobre" data-title="sobre-mi.md" data-icon="sobre">
   <header class="hero">
-    <p class="hero-etiqueta">Auxiliar de soporte de TI · Desarrollador</p>
+    <p class="hero-etiqueta" data-i18n="sobre.rol">Ingeniero en Sistemas Computacionales (Egresado - TESCo)</p>
     <h2 class="titulo">Matthew Garay</h2>
-    <p class="hero-lema">Desarrollo de software, soporte técnico e infraestructura: lo que construyo sale de resolver problemas reales.</p>
+    <p class="hero-lema" data-i18n="sobre.lema">Desarrollo de software, soporte técnico e infraestructura: lo que construyo sale de resolver problemas reales.</p>
+    <p class="disponible"><span class="punto" aria-hidden="true"></span> <span data-i18n="sobre.disponible">Disponible (Tiempo completo / Freelance)</span> <span class="muted" data-i18n-html="sobre.hire">(o escribe <b>hire</b> en la terminal)</span></p>
     <nav class="acciones-hero" aria-label="Accesos rápidos">
-      <button type="button" class="btn primario" data-abrir="proyectos">Ver proyectos</button>
-      <button type="button" class="btn" data-abrir="contacto">Contactar</button>
+      <button type="button" class="btn primario" data-abrir="proyectos" data-i18n="sobre.ver">Ver proyectos</button>
+      <button type="button" class="btn" data-abrir="contacto" data-i18n="sobre.contactar">Contactar</button>
     </nav>
   </header>
   <dl class="ficha">
-    <dt>estudia</dt><dd>Ingeniería en Sistemas Computacionales · TESCo</dd>
-    <dt>ubicación</dt><dd>Tecámac, Estado de México</dd>
-    <dt>disponibilidad</dt><dd>escribe <b>hire</b> en la terminal</dd>
+    <dt data-i18n="sobre.estudia">estudia</dt><dd data-i18n="sobre.estudia.valor">Ingeniería en Sistemas Computacionales · TESCo (egresado)</dd>
+    <dt data-i18n="sobre.ubicacion">ubicación</dt><dd>Tecámac, Estado de México</dd>
   </dl>
-  <p>Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
-  <h3>Experiencia</h3>
+  <p data-i18n="sobre.perfil">Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
+  <h3 data-i18n="sobre.experiencia">Experiencia</h3>
   <div class="puesto">
-    <p><strong>Auxiliar de soporte de TI</strong></p>
+    <p><strong data-i18n="sobre.puesto">Auxiliar de soporte de TI</strong></p>
     <!-- EDITA AQUÍ: añade la fecha de inicio cuando quieras mostrarla, p. ej. <span class="muted">desde marzo 2025</span> -->
     <ul>
-      <li>Atiendo incidencias de usuarios: equipos, red, impresoras y cuentas.</li>
-      <li>Gestiono bases de datos e infraestructura, y convierto las tareas repetidas del soporte en herramientas propias como el instalador de Office.</li>
+      <li data-i18n="sobre.puesto.1">Atiendo incidencias de usuarios: equipos, red, impresoras y cuentas.</li>
+      <li data-i18n="sobre.puesto.2">Gestiono bases de datos e infraestructura, y convierto las tareas repetidas del soporte en herramientas propias como el instalador de Office.</li>
     </ul>
   </div>
-  <h3>Tecnologías</h3>
+  <h3 data-i18n="sobre.stack">Stack</h3>
   <dl class="ficha tecnologias">
-    <dt>desarrollo</dt><dd>Java · Python · C · C# · PHP · TypeScript · React · Node.js · HTML y CSS</dd>
-    <dt>bases de datos</dt><dd>MySQL · SQL Server</dd>
-    <dt>infraestructura</dt><dd>Windows · Linux · PowerShell · redes · Git</dd>
+    <dt data-i18n="sobre.stack.principal">Principal</dt><dd>Python · JavaScript/TypeScript · React · Node.js · SQL</dd>
+    <dt data-i18n="sobre.stack.secundario">Secundario / soporte</dt><dd>Java · C/C++ · C# · PHP · PowerShell · Linux · Windows</dd>
   </dl>
 </template>
 
@@ -121,16 +121,49 @@
 
 <template id="cv" data-title="cv.pdf" data-icon="pdf" data-app="visor" data-w="760"></template>
 
-<template id="contacto" data-title="contacto.vcf" data-icon="mail">
-  <p>¿Tienes un proyecto o una vacante? Escríbeme. Para ver disponibilidad en la terminal, escribe <b>hire</b>.</p>
+<template id="contacto" data-title="contacto.vcf" data-icon="mail" data-app="contacto" data-w="640">
+  <p data-i18n-html="contacto.intro">¿Tienes un proyecto o una vacante? Escríbeme. Para ver disponibilidad en la terminal, escribe <b>hire</b>.</p>
   <ul class="enlaces">
-    <li><span>correo</span><a href="mailto:1911.garay.perez@gmail.com">1911.garay.perez@gmail.com</a></li>
+    <li><span data-i18n="contacto.correo">correo</span><a href="mailto:1911.garay.perez@gmail.com">1911.garay.perez@gmail.com</a></li>
+    <li><span data-i18n="contacto.telefono">teléfono</span><a href="tel:+525568800778">5568800778</a></li>
     <li><span>linkedin</span><a href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">matthewgarayperez</a></li>
     <li><span>github</span><a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">Matthew-Garay</a></li>
   </ul>
+  <form class="form-contacto" action="https://formsubmit.co/ajax/1911.garay.perez@gmail.com" method="POST" novalidate>
+    <h3 data-i18n="form.titulo">Escríbeme un mensaje</h3>
+    <input type="hidden" name="_subject" value="Contacto desde el portafolio">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="campo">
+      <label for="f-nombre"><span data-i18n="form.nombre">Nombre</span> *</label>
+      <input id="f-nombre" name="name" required autocomplete="name" maxlength="80">
+    </div>
+    <div class="campo">
+      <label for="f-correo"><span data-i18n="form.correo-remitente">Tu correo</span> *</label>
+      <input id="f-correo" name="email" type="email" required autocomplete="email" maxlength="120">
+    </div>
+    <div class="campo">
+      <label for="f-tipo"><span data-i18n="form.tipo">Tipo de consulta</span></label>
+      <select id="f-tipo" name="tipo">
+        <option value="Soporte TI" data-i18n="form.tipo.soporte">Soporte TI</option>
+        <option value="Desarrollo de software" data-i18n="form.tipo.desarrollo">Desarrollo de software</option>
+        <option value="Vacante" data-i18n="form.tipo.vacante">Vacante</option>
+        <option value="Freelance" data-i18n="form.tipo.freelance">Freelance</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="f-mensaje"><span data-i18n="form.mensaje">Mensaje</span> *</label>
+      <textarea id="f-mensaje" name="message" required rows="5" maxlength="2000"></textarea>
+    </div>
+    <p class="form-nota muted" data-i18n="form.nota">El mensaje llega a mi correo a través de FormSubmit, un servicio gratuito de formularios.</p>
+    <p class="acciones">
+      <button type="submit" class="btn primario" data-i18n="form.enviar">Enviar mensaje</button>
+      <button type="button" class="btn" data-vcard data-i18n="form.vcard">Descargar tarjeta (.vcf)</button>
+    </p>
+    <div class="form-estado" role="status" aria-live="polite"></div>
+  </form>
 </template>
-
-
 
 <template id="navegador" data-title="navegador" data-icon="globe" data-app="navegador" data-w="780"></template>
 <template id="explorador" data-title="archivos" data-icon="folder" data-app="explorador" data-w="720"></template>
@@ -145,19 +178,20 @@
 <template id="atajos" data-title="atajos.txt" data-icon="keyboard" data-app="atajos" data-w="620"></template>
 
 <header id="top">
-  <button id="actividades" class="top-btn" aria-haspopup="true" aria-expanded="false" title="Actividades (Ctrl+Esc)"><span class="top-marca" data-marca aria-hidden="true"></span>Actividades</button>
-  <span id="app-activa" class="top-app" aria-live="polite">Escritorio</span>
-  <button id="reloj-btn" class="top-reloj" title="Ajustes del sistema" aria-label="Fecha y hora">
+  <button id="actividades" class="top-btn" aria-haspopup="true" aria-expanded="false" data-i18n-attr="title:top.actividades.title"><span class="top-marca" data-marca aria-hidden="true"></span><span data-i18n="top.actividades">Actividades</span></button>
+  <span id="app-activa" class="top-app" aria-live="polite" data-i18n="top.escritorio">Escritorio</span>
+  <button id="reloj-btn" class="top-reloj" data-i18n-attr="title:top.reloj.title;aria-label:top.reloj.title" title="Ajustes del sistema" aria-label="Fecha y hora">
     <span id="reloj"></span>
   </button>
   <div class="top-der">
-    <button id="pill-commits" class="pill" title="Actividad de GitHub (Ctrl+Alt+G)">GitHub …</button>
-    <button id="estado-btn" class="top-btn estado" aria-haspopup="menu" aria-expanded="false" title="Wi-Fi, sonido, tema y apagar">
+    <button id="pill-commits" class="pill" data-i18n-attr="title:top.github.title">GitHub …</button>
+    <button id="estado-btn" class="top-btn estado" aria-haspopup="menu" aria-expanded="false" data-i18n-attr="title:top.estado.title">
       <svg class="i-red" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6a9.5 9.5 0 0 1 13 0M4 8.7a6 6 0 0 1 8 0M6.4 11.3a2.6 2.6 0 0 1 3.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="13.6" r="1.2" fill="currentColor"/></svg>
       <svg class="i-vol" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="ondas-vol" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.4 6.4 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <svg class="i-pow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v5.4M4.6 4a5.2 5.2 0 1 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
-    <button id="atajos-btn" class="top-btn" title="Atajos de teclado (Ctrl+Alt+K)">Atajos</button>
+    <select id="idioma" class="top-idioma" data-i18n-attr="title:top.idioma.title;aria-label:top.idioma.title"></select>
+    <button id="atajos-btn" class="top-btn" data-i18n-attr="title:top.atajos.title" data-i18n="top.atajos">Atajos</button>
   </div>
 </header>
 
@@ -165,32 +199,33 @@
 
 <main id="escritorio" aria-label="Escritorio"></main>
 
-<section id="vista" hidden aria-label="Vista de actividades">
+<section id="vista" hidden data-i18n-attr="aria-label:top.actividades">
   <div class="vista-buscar">
-    <input id="buscar" type="search" placeholder="Escribe para buscar una app…" aria-label="Buscar aplicaciones" autocomplete="off" spellcheck="false">
+    <input id="buscar" type="search" data-i18n-attr="placeholder:vista.buscar;aria-label:vista.buscar.aria" autocomplete="off" spellcheck="false">
   </div>
   <div id="rejilla" class="rejilla" role="listbox" aria-label="Aplicaciones"></div>
-  <p class="vista-pie">Escribe para buscar · Flechas para moverte · Enter abre · Esc cierra</p>
+  <p class="vista-pie" data-i18n="vista.pie">Escribe para buscar · Flechas para moverte · Enter abre · Esc cierra</p>
 </section>
 
 <div id="avisos" aria-live="polite"></div>
 
 <!-- Arranque corto y automático. No tiene botón para saltarlo; se muestra una vez por sesión (js/boot.js). -->
-<div id="boot" role="dialog" aria-modal="true" aria-label="Arranque de Matthew OS">
+<div id="boot" role="dialog" aria-modal="true" data-i18n-attr="aria-label:boot.titulo">
   <div class="boot-centro">
     <div class="boot-marca" data-marca aria-hidden="true"></div>
     <p class="boot-nombre">Matthew OS</p>
     <div class="boot-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <ul class="boot-pasos" aria-live="polite"></ul>
     <div class="hello" hidden>
-      <p class="saludo">Bienvenido</p>
+      <p class="saludo" data-i18n="boot.bienvenido">Bienvenido</p>
       <h1>Matthew Garay</h1>
-      <p>Auxiliar de soporte de TI · Desarrollador</p>
+      <p data-i18n="boot.rol">Ingeniero en Sistemas Computacionales · Auxiliar de soporte de TI</p>
     </div>
   </div>
 </div>
 
 <script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/escritorio.js"></script>
 <script src="js/archivos.js"></script>
@@ -198,6 +233,7 @@
 <script src="js/programas.js"></script>
 <script src="js/github.js"></script>
 <script src="js/apps.js"></script>
+<script src="js/contacto.js"></script>
 <script src="js/barra.js"></script>
 <script src="js/boot.js"></script>
 </body>

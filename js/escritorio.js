@@ -9,6 +9,8 @@ const templates = [...document.querySelectorAll('template')];
 const open = new Map(); // id -> { win, api, t }
 let z = 10, cascada = 0, minimizadasAlMostrar = [], selVista = 0;
 const movil = () => innerWidth <= 760;
+// Nombre de una ventana en el idioma actual (los nombres de archivo no cambian).
+const tituloApp = t => (STR['app.' + t.id] ? tr('app.' + t.id) : t.dataset.title);
 
 // Utilidades globales (las usan las apps).
 const hora = () => new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
@@ -55,7 +57,7 @@ function notificar(texto, accion) {
 function avisoPracticas() {
   if (sessionStorage.getItem('mos-aviso')) return;
   sessionStorage.setItem('mos-aviso', '1');
-  notificar('Matthew está disponible para prácticas', { texto: 'Contactar', abrir: 'contacto' });
+  notificar(tr('aviso.disponible'), { texto: tr('aviso.contactar'), abrir: 'contacto' });
 }
 
 // ---------- Tema y color de acento (Ajustes) ----------
@@ -99,10 +101,14 @@ document.addEventListener('change', e => {
 const activa = () => [...open].find(([, o]) => o.win.classList.contains('activa') && !o.win.hidden)?.[0] ?? null;
 
 function focusWin(id) {
-  for (const [k, o] of open) o.win.classList.toggle('activa', k === id);
+  // En móvil se ve una ventana a la vez: las demás se ocultan (siguen abiertas en el dock) para no encimarse.
+  for (const [k, o] of open) {
+    o.win.classList.toggle('activa', k === id);
+    if (movil() && k !== id) o.win.hidden = true;
+  }
   const o = open.get(id);
   if (o) { o.win.hidden = false; o.win.style.zIndex = ++z; }
-  $('#app-activa').textContent = o ? o.t.dataset.title : 'Escritorio';
+  $('#app-activa').textContent = o ? tituloApp(o.t) : tr('top.escritorio');
   pintarDock();
 }
 
@@ -115,13 +121,14 @@ function openWin(t) {
   win.setAttribute('aria-labelledby', 'h-' + t.id);
   win.innerHTML = `<header class="win-cab"><span class="win-ico"></span><h2 id="h-${t.id}"></h2><div class="win-ctl"><button class="c-min" aria-label="Minimizar" title="Minimizar">${SVG.min}</button><button class="c-max" aria-label="Maximizar" title="Maximizar">${SVG.max}</button><button class="c-x" aria-label="Cerrar" title="Cerrar">${SVG.x}</button></div></header><div class="win-cuerpo"></div>`;
   win.querySelector('.win-ico').innerHTML = ICONO(t.dataset.icon);
-  win.querySelector('h2').textContent = t.dataset.title;
+  win.querySelector('h2').textContent = tituloApp(t);
   win.querySelector('.win-cuerpo').append(t.content.cloneNode(true));
   if (t.dataset.app) win.classList.add('app-' + t.dataset.app);
   if (t.dataset.w && !movil()) win.style.width = `min(${t.dataset.w}px, calc(100vw - 120px))`;
   document.body.append(win);
   // La app se crea con la ventana ya en el documento: sus temporizadores comprueban isConnected.
   const api = APPS[t.dataset.app]?.(win.querySelector('.win-cuerpo'));
+  traducir(win);
 
   // Posición en cascada, a la derecha del dock. En móvil la ventana ocupa la pantalla.
   if (!movil()) {
@@ -147,7 +154,7 @@ function minimizar(id) {
   if (!o) return;
   o.win.hidden = true;
   o.win.classList.remove('activa');
-  if (!activa()) $('#app-activa').textContent = 'Escritorio';
+  if (!activa()) $('#app-activa').textContent = tr('top.escritorio');
   pintarDock();
 }
 
@@ -173,7 +180,7 @@ function closeWin(id) {
   if (eraActiva) {
     const otra = [...open.keys()].reverse().find(k => !open.get(k).win.hidden);
     if (otra) focusWin(otra);
-    else $('#app-activa').textContent = 'Escritorio';
+    else $('#app-activa').textContent = tr('top.escritorio');
   }
   pintarDock();
 }
@@ -208,9 +215,26 @@ function drag(win, handle) {
   });
 }
 
+// Escritorio al cargar: sobre-mi.md y el centro de software. Los archivos se abren a mano o desde la terminal.
+function abrirInicio() {
+  openWin(T('sobre'));
+  openWin(T('proyectos'));
+}
+
+// Restablecer escritorio (ventana atajos.txt): cierra todo, vuelve al tema y acento por defecto y reabre el inicio.
+function restablecerEscritorio() {
+  [...open.keys()].forEach(closeWin);
+  ['mos-tema', 'mos-acento', 'mos-fondo'].forEach(k => localStorage.removeItem(k));
+  setTema('oscuro');
+  setAcento('naranja');
+  setFondo('acento');
+  minimizadasAlMostrar = [];
+  abrirInicio();
+}
+
 // ---------- Dock ----------
 // Fijadas a la izquierda; las apps abiertas que no están fijadas se suman al final con un punto.
-const FIJADAS = ['sobre', 'terminal', 'navegador', 'explorador', 'actividad', 'notas'];
+const FIJADAS = ['sobre', 'proyectos', 'terminal', 'navegador', 'explorador', 'actividad', 'notas'];
 function clickDock(id) {
   if (!open.has(id)) return openWin(T(id));
   const o = open.get(id);
@@ -225,8 +249,8 @@ function pintarDock() {
     const b = document.createElement('button');
     b.className = 'dock-item' + (o ? ' abierta' : '') + (o && !o.win.hidden && o.win.classList.contains('activa') ? ' activa' : '');
     b.innerHTML = ICONO(t.dataset.icon);
-    b.setAttribute('aria-label', t.dataset.title + (o ? ' (abierta)' : ''));
-    b.title = t.dataset.title;
+    b.setAttribute('aria-label', tituloApp(t) + (o ? ' ' + tr('dock.abierta') : ''));
+    b.title = tituloApp(t);
     b.onclick = () => clickDock(id);
     return b;
   }));
@@ -254,10 +278,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-abri
 let visibles = [];
 function filtrar() {
   const q = normal(buscar.value.trim());
-  const apps = templates.filter(t => !q || normal(t.dataset.title).includes(q))
-    .map(t => ({ titulo: t.dataset.title, icon: t.dataset.icon, abrir: () => openWin(t) }));
+  const apps = templates.filter(t => !q || normal(`${tituloApp(t)} ${t.dataset.title}`).includes(q))
+    .map(t => ({ titulo: tituloApp(t), icon: t.dataset.icon, abrir: () => openWin(t) }));
   const proyectos = !q ? [] : PROYECTOS.filter(p => normal(`${p.nombre} ${p.stack} ${p.desc}`).includes(q))
-    .map(p => ({ titulo: p.nombre, icon: p.icon, nota: 'proyecto', abrir: () => abrirProyecto(p.id) }));
+    .map(p => ({ titulo: nombreDe(p), icon: p.icon, nota: tr('vista.proyecto'), abrir: () => abrirProyecto(p.id) }));
   visibles = [...apps, ...proyectos];
   selVista = 0;
   rejilla.replaceChildren(...visibles.map((r, i) => {
@@ -271,7 +295,7 @@ function filtrar() {
     b.onclick = () => { cerrarVista(); r.abrir(); };
     return b;
   }));
-  if (!visibles.length) rejilla.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Ninguna app ni proyecto coincide con la búsqueda.' }));
+  if (!visibles.length) rejilla.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('vista.nada') }));
   marcarSel();
 }
 function marcarSel() {
@@ -292,26 +316,27 @@ vista.addEventListener('click', e => { if (e.target === vista) cerrarVista(); })
 // Una sola lista: alimenta el teclado, la vista de Actividades y la ventana atajos.txt.
 // Ctrl+Alt + letra abre apps. Se usa Ctrl+Alt porque AltGr en teclados latinos produce caracteres
 // que no son letras ASCII, así que no choca con las letras que usamos aquí.
+// desc es una clave de js/i18n.js (atajo.*): se traduce al mostrarla.
 const ATAJOS = [
-  { keys: 'Ctrl+Alt+T', letra: 't', desc: 'Abrir terminal', tpl: 'terminal' },
-  { keys: 'Ctrl+Alt+H', letra: 'h', desc: 'Abrir terminal y ejecutar hire (disponibilidad)', run: () => openWin(T('terminal')).api?.run('hire') },
-  { keys: 'Ctrl+Alt+E', letra: 'e', desc: 'Abrir archivos', tpl: 'explorador' },
-  { keys: 'Ctrl+Alt+B', letra: 'b', desc: 'Abrir navegador', tpl: 'navegador' },
-  { keys: 'Ctrl+Alt+N', letra: 'n', desc: 'Abrir notas', tpl: 'notas' },
-  { keys: 'Ctrl+Alt+C', letra: 'c', desc: 'Abrir calculadora', tpl: 'calculadora' },
-  { keys: 'Ctrl+Alt+G', letra: 'g', desc: 'Abrir github.log (actividad y logros)', tpl: 'actividad' },
-  { keys: 'Ctrl+Alt+M', letra: 'm', desc: 'Abrir monitor', tpl: 'monitor' },
-  { keys: 'Ctrl+Alt+S', letra: 's', desc: 'Abrir ajustes', tpl: 'sistema' },
-  { keys: 'Ctrl+Alt+J', letra: 'j', desc: 'Abrir serpiente', tpl: 'serpiente' },
-  { keys: 'Ctrl+Alt+K', letra: 'k', desc: 'Ver esta lista de atajos', tpl: 'atajos' },
-  { keys: 'Ctrl+Alt+Q', letra: 'q', desc: 'Cerrar la ventana activa', run: () => { const id = activa(); if (id) closeWin(id); } },
-  { keys: 'Ctrl+Alt+D', letra: 'd', desc: 'Mostrar u ocultar las ventanas', run: mostrarEscritorio },
-  { keys: 'Ctrl+Alt+Izq / Der', desc: 'Cambiar de ventana' },
-  { keys: 'Ctrl+Alt+Arriba', desc: 'Maximizar o restaurar la ventana activa' },
-  { keys: 'Ctrl+Alt+Abajo', desc: 'Minimizar la ventana activa' },
-  { keys: 'Ctrl+Esc o Super', desc: 'Abrir o cerrar la vista de Actividades' },
-  { keys: 'Esc', desc: 'Cerrar la vista; si no, la ventana activa' },
-  { keys: 'Flechas y Enter', desc: 'Moverse y abrir en la vista de Actividades' },
+  { keys: 'Ctrl+Alt+T', letra: 't', desc: 'atajo.terminal', tpl: 'terminal' },
+  { keys: 'Ctrl+Alt+H', letra: 'h', desc: 'atajo.hire', run: () => openWin(T('terminal')).api?.run('hire') },
+  { keys: 'Ctrl+Alt+E', letra: 'e', desc: 'atajo.archivos', tpl: 'explorador' },
+  { keys: 'Ctrl+Alt+B', letra: 'b', desc: 'atajo.navegador', tpl: 'navegador' },
+  { keys: 'Ctrl+Alt+N', letra: 'n', desc: 'atajo.notas', tpl: 'notas' },
+  { keys: 'Ctrl+Alt+C', letra: 'c', desc: 'atajo.calculadora', tpl: 'calculadora' },
+  { keys: 'Ctrl+Alt+G', letra: 'g', desc: 'atajo.github', tpl: 'actividad' },
+  { keys: 'Ctrl+Alt+M', letra: 'm', desc: 'atajo.monitor', tpl: 'monitor' },
+  { keys: 'Ctrl+Alt+S', letra: 's', desc: 'atajo.ajustes', tpl: 'sistema' },
+  { keys: 'Ctrl+Alt+J', letra: 'j', desc: 'atajo.serpiente', tpl: 'serpiente' },
+  { keys: 'Ctrl+Alt+K', letra: 'k', desc: 'atajo.atajos', tpl: 'atajos' },
+  { keys: 'Ctrl+Alt+Q', letra: 'q', desc: 'atajo.cerrar', run: () => { const id = activa(); if (id) closeWin(id); } },
+  { keys: 'Ctrl+Alt+D', letra: 'd', desc: 'atajo.mostrar', run: mostrarEscritorio },
+  { keys: 'Ctrl+Alt+Izq / Der', desc: 'atajo.cambiar' },
+  { keys: 'Ctrl+Alt+Arriba', desc: 'atajo.maximizar' },
+  { keys: 'Ctrl+Alt+Abajo', desc: 'atajo.minimizar' },
+  { keys: 'Ctrl+Esc o Super', desc: 'atajo.vista' },
+  { keys: 'Esc', desc: 'atajo.esc' },
+  { keys: 'Flechas y Enter', desc: 'atajo.flechas' },
 ];
 const LETRA = Object.fromEntries(ATAJOS.filter(a => a.letra).map(a => [a.letra, a]));
 const abrirDeAtajo = a => (a.run ? a.run() : openWin(T(a.tpl)));
@@ -345,19 +370,25 @@ document.addEventListener('keyup', e => {
 APPS.atajos = body => {
   const tabla = document.createElement('table');
   tabla.className = 'atajos';
-  tabla.innerHTML = '<thead><tr><th>tecla</th><th>acción</th></tr></thead>';
+  tabla.innerHTML = '<thead><tr><th data-i18n="atajos.tecla">tecla</th><th data-i18n="atajos.accion">acción</th></tr></thead>';
   const cuerpo = document.createElement('tbody');
   for (const a of ATAJOS) {
-    const tr = document.createElement('tr');
+    const fila = document.createElement('tr');
     const td1 = document.createElement('td'), td2 = document.createElement('td');
-    td1.textContent = a.keys; td2.textContent = a.desc;
-    tr.append(td1, td2);
-    cuerpo.append(tr);
+    td1.textContent = a.keys; td2.dataset.i18n = a.desc;
+    fila.append(td1, td2);
+    cuerpo.append(fila);
   }
   tabla.append(cuerpo);
-  body.append(
-    Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Funcionan en todo el escritorio. Ctrl+Alt evita conflictos con los atajos del navegador.' }),
-    tabla);
+  const reiniciar = Object.assign(document.createElement('button'), { className: 'btn' });
+  reiniciar.dataset.i18n = 'atajos.reiniciar';
+  reiniciar.dataset.i18nAttr = 'title:atajos.reiniciar.title';
+  reiniciar.onclick = restablecerEscritorio;
+  const nota = Object.assign(document.createElement('p'), { className: 'muted' });
+  nota.dataset.i18n = 'atajos.nota';
+  const acciones = Object.assign(document.createElement('p'), { className: 'acciones' });
+  acciones.append(reiniciar);
+  body.append(nota, tabla, acciones);
 };
 
 $('#actividades').onclick = e => { e.stopPropagation(); toggleVista(); };
@@ -367,7 +398,7 @@ $('#pill-commits').onclick = () => openWin(T('actividad'));
 // ---------- Barra superior: reloj (el calendario y el menú de estado están en js/barra.js) ----------
 const reloj = $('#reloj');
 function tick() {
-  const f = new Date().toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' });
+  const f = new Date().toLocaleDateString(LANG, { weekday: 'short', day: 'numeric', month: 'short' });
   reloj.textContent = f.replace('.', '') + '  ' + hora();
 }
 tick();
@@ -376,3 +407,52 @@ pintarDock();
 
 // Marca de Matthew OS en los puntos marcados con data-marca (barra, arranque).
 document.querySelectorAll('[data-marca]').forEach(el => { el.innerHTML = MARCA; });
+
+// ---------- Ventanas al achicar la pantalla ----------
+// Si la ventana del navegador se achica y las ventanas quedan fuera del área visible o encimadas,
+// se acomodan en cuadrícula dentro de la pantalla. Al agrandarla no se tocan.
+function reacomodar() {
+  if (movil()) return;
+  const abiertas = [...open.values()].filter(o => !o.win.hidden && !o.win.classList.contains('max'));
+  if (!abiertas.length) return;
+  const x0 = 88, y0 = 52, x1 = innerWidth - 12, y1 = innerHeight - 12;
+  const fuera = abiertas.some(o => {
+    const r = o.win.getBoundingClientRect();
+    return r.right > x1 || r.bottom > y1 || r.left < x0 - 4 || r.top < y0 - 4;
+  });
+  const encimadas = abiertas.some((a, i) => abiertas.slice(i + 1).some(b => {
+    const p = a.win.getBoundingClientRect(), q = b.win.getBoundingClientRect();
+    return Math.min(p.right, q.right) - Math.max(p.left, q.left) > 40 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 40;
+  }));
+  if (!fuera && !encimadas) return;
+  const n = abiertas.length;
+  const cols = Math.max(1, Math.min(n, Math.floor((x1 - x0) / 340)));
+  const filas = Math.ceil(n / cols);
+  const cw = (x1 - x0) / cols, ch = (y1 - y0) / filas;
+  abiertas.forEach((o, i) => {
+    const w = o.win;
+    w.style.left = (x0 + (i % cols) * cw + 6) + 'px';
+    w.style.top = (y0 + Math.floor(i / cols) * ch + 6) + 'px';
+    w.style.width = (cw - 12) + 'px';
+    w.style.height = (ch - 12) + 'px';
+  });
+}
+let vistaAncho = innerWidth, vistaAlto = innerHeight, temporizadorRedim = 0;
+addEventListener('resize', () => {
+  const encogio = innerWidth < vistaAncho || innerHeight < vistaAlto;
+  vistaAncho = innerWidth; vistaAlto = innerHeight;
+  clearTimeout(temporizadorRedim);
+  if (encogio) temporizadorRedim = setTimeout(reacomodar, 150);
+});
+
+// ---------- Cambio de idioma: títulos, barra, dock, vista y las apps que dibujan texto con JavaScript ----------
+alCambiarIdioma(() => {
+  for (const o of open.values()) {
+    o.win.querySelector('h2').textContent = tituloApp(o.t);
+    o.api?.idioma?.();
+  }
+  pintarDock();
+  const id = activa();
+  $('#app-activa').textContent = id ? tituloApp(open.get(id).t) : tr('top.escritorio');
+  if (vistaActiva()) filtrar();
+});

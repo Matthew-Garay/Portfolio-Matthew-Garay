@@ -18,6 +18,37 @@ async function ghCache(ruta) {
   return d;
 }
 
+// Repos públicos de un usuario (API pública, sin autenticación). Caché en localStorage durante 30 min.
+// Si GitHub falla o limita las consultas, se usa la última respuesta guardada aunque ya haya vencido.
+// Lanza un Error con un motivo legible solo si no hay nada guardado.
+const REPOS_TTL_MIN = 30;
+async function cargarRepos(usuario = GH_USER) {
+  const clave = 'mos-repos:' + usuario;
+  let guardado = null;
+  try { guardado = JSON.parse(localStorage.getItem(clave)); } catch { /* caché dañada: se ignora */ }
+  if (Array.isArray(guardado?.d) && Date.now() - guardado.t < REPOS_TTL_MIN * 60000) return guardado.d;
+  let motivo;
+  try {
+    const r = await fetch(`${GH_API}/users/${encodeURIComponent(usuario)}/repos?sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (r.ok) {
+      const d = await r.json();
+      if (Array.isArray(d)) {
+        try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), d })); } catch { /* sin espacio: se usa sin caché */ }
+        return d;
+      }
+      motivo = 'GitHub devolvió una respuesta inesperada';
+    } else if (r.status === 403 || r.status === 429) {
+      motivo = 'se alcanzó el límite de consultas a GitHub; prueba en unos minutos';
+    } else {
+      motivo = 'GitHub respondió ' + r.status;
+    }
+  } catch {
+    motivo = 'sin conexión con GitHub';
+  }
+  if (Array.isArray(guardado?.d)) return guardado.d;
+  throw new Error(motivo);
+}
+
 // Día local en formato AAAA-MM-DD (los eventos vienen en UTC).
 const diaLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -73,7 +104,7 @@ function cargarGitHub() {
     try {
       const [perfil, repos] = await Promise.all([
         ghCache(`/users/${GH_USER}`),
-        ghCache(`/users/${GH_USER}/repos?per_page=100&sort=pushed`),
+        cargarRepos(GH_USER),
       ]);
       // Los eventos se piden en 3 páginas de 100. Si una falla, se usan las demás.
       const paginas = await Promise.allSettled([1, 2, 3].map(p => ghCache(`/users/${GH_USER}/events/public?per_page=100&page=${p}`)));
@@ -99,13 +130,14 @@ function actualizarPanelGitHub() {
   const pill = document.getElementById('pill-commits');
   if (!pill) return;
   pill.hidden = false;
-  if (ESTADO_GH.error) { pill.textContent = 'github: sin datos'; pill.title = ESTADO_GH.error; return; }
+  if (ESTADO_GH.error) { pill.textContent = tr('gh.sin-datos'); pill.title = ESTADO_GH.error; return; }
   if (!ESTADO_GH.listo) { pill.textContent = 'github: …'; return; }
   const total = ESTADO_GH.hoy.reduce((s, p) => s + p.n, 0);
   pill.hidden = total === 0; // un cero en la barra parece inactividad: se oculta
-  pill.textContent = `commits hoy: ${total}`;
-  pill.title = 'Ver actividad y logros de GitHub (Ctrl+Alt+G)';
+  pill.textContent = tr('gh.commits-hoy', { n: total });
 }
+// Al cambiar de idioma, la píldora se vuelve a escribir en el idioma nuevo.
+alCambiarIdioma(() => actualizarPanelGitHub());
 
 // Ventana github.log: actividad de hoy, logros y repos recientes.
 APPS.actividad = body => {
