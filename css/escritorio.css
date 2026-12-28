@@ -13,6 +13,11 @@ a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .noscript { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: #fff; background: #1b1420; }
+/* Versión sin JavaScript (ver <noscript> en index.html) */
+.sin-js { position: fixed; inset: 0; z-index: 3000; overflow: auto; padding: 32px 24px; background: #1b1420; color: #f3f1f4; }
+.sin-js h1, .sin-js h2 { color: #fff; }
+.sin-js a { color: #ffb36b; }
+.sin-js .noscript { position: static; display: block; margin: 24px 0 0; padding: 0; text-align: left; color: #c9c2cc; background: none; }
 
 /* ---------- Fondo: degradado del acento, brillo, ondas y grano fino (sin efectos retro) ---------- */
 .fondo {
