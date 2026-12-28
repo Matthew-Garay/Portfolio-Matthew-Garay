@@ -4,10 +4,13 @@ const COLOR_ICONO = {
   sobre: '#3584E4', code: '#0E7C7B', doc: '#3584E4', nota: '#F6D32D', folder: '#E66100', pulse: '#E95420',
   chip: '#7A5FD0', pdf: '#E01B24', mail: '#1C71D8', terminal: '#2E2E33', globe: '#26A269',
   calc: '#4C9A2A', snake: '#2EC27E', mine: '#5E5C64', paint: '#C061CB', monitor: '#1C71D8',
-  settings: '#77767B', keyboard: '#3D3D42',
+  settings: '#77767B', keyboard: '#3D3D42', tetris: '#2D6CDF', tile: '#C27C0E', pong: '#9A6A2A',
 };
 
 const GLIFO = {
+  tetris: '<g fill="#fff"><rect x="12" y="13" width="8" height="8" rx="1.5"/><rect x="20" y="13" width="8" height="8" rx="1.5"/><rect x="20" y="21" width="8" height="8" rx="1.5"/><rect x="28" y="21" width="8" height="8" rx="1.5"/><rect x="12" y="29" width="8" height="8" rx="1.5" opacity=".6"/></g>',
+  tile: '<g fill="#fff"><rect x="11" y="11" width="13" height="13" rx="3"/><rect x="24" y="11" width="13" height="13" rx="3" opacity=".55"/><rect x="11" y="24" width="13" height="13" rx="3" opacity=".55"/><rect x="24" y="24" width="13" height="13" rx="3"/></g>',
+  pong: '<rect x="10" y="15" width="4" height="18" rx="2" fill="#fff"/><rect x="34" y="15" width="4" height="18" rx="2" fill="#fff"/><circle cx="24" cy="24" r="3.6" fill="#fff"/>',
   code: '<path d="M18 16l-7 8 7 8M30 16l7 8-7 8M26.5 13l-5 22" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
   sobre: '<circle cx="24" cy="18" r="6.5" fill="#fff"/><path d="M12.5 37c1.2-6.2 5.8-9 11.5-9s10.3 2.8 11.5 9z" fill="#fff"/>',
   doc: '<path d="M16 11h11l6 6v20H16z" fill="#fff"/><path d="M27 11v6h6" fill="#D0E4FB"/><g fill="#3584E4"><rect x="20" y="23" width="12" height="2" rx="1"/><rect x="20" y="28" width="12" height="2" rx="1"/><rect x="20" y="33" width="8" height="2" rx="1"/></g>',

@@ -11,8 +11,8 @@ async function ghCache(ruta) {
   try { g = JSON.parse(sessionStorage.getItem(clave)); } catch {}
   if (g && Date.now() - g.t < GH_CACHE_MIN * 60000) return g.d;
   const r = await fetch(GH_API + ruta, { headers: { Accept: 'application/vnd.github+json' } });
-  if (r.status === 403) throw new Error('se alcanzó el límite de consultas a GitHub; prueba en unos minutos');
-  if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+  if (r.status === 403) throw new Error(tr('gh.limite'));
+  if (!r.ok) throw new Error(tr('gh.respondio', { c: r.status }));
   const d = await r.json();
   sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), d }));
   return d;
@@ -36,14 +36,14 @@ async function cargarRepos(usuario = GH_USER) {
         try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), d })); } catch { /* sin espacio: se usa sin caché */ }
         return d;
       }
-      motivo = 'GitHub devolvió una respuesta inesperada';
+      motivo = tr('gh.inesperada');
     } else if (r.status === 403 || r.status === 429) {
-      motivo = 'se alcanzó el límite de consultas a GitHub; prueba en unos minutos';
+      motivo = tr('gh.limite');
     } else {
-      motivo = 'GitHub respondió ' + r.status;
+      motivo = tr('gh.respondio', { c: r.status });
     }
   } catch {
-    motivo = 'sin conexión con GitHub';
+    motivo = tr('gh.sin-red');
   }
   if (Array.isArray(guardado?.d)) return guardado.d;
   throw new Error(motivo);
@@ -87,14 +87,14 @@ function calcularLogros() {
   const estrellas = ESTADO_GH.repos.reduce((s, r) => s + r.stargazers_count, 0);
   const lenguajes = new Set(ESTADO_GH.repos.map(r => r.language).filter(Boolean)).size;
   return [
-    { titulo: 'Primer push visible', desc: 'Al menos un push a un repo público en los eventos visibles.', valor: ESTADO_GH.pushes.length, meta: 1 },
-    { titulo: 'Constancia', desc: '10 días distintos con commits en los eventos visibles.', valor: new Set(dias).size, meta: 10 },
-    { titulo: 'Racha de 5 días', desc: '5 días seguidos con commits, dentro de los eventos visibles.', valor: rachaMax(dias), meta: 5 },
-    { titulo: 'Multi-repo', desc: 'Commits en 5 repos distintos.', valor: reposActivos, meta: 5 },
-    { titulo: 'Publicador', desc: '10 repos públicos en tu cuenta.', valor: ESTADO_GH.perfil?.public_repos ?? 0, meta: 10 },
-    { titulo: 'Estrella', desc: 'Al menos una estrella recibida en tus repos.', valor: estrellas, meta: 1 },
-    { titulo: 'Políglota', desc: '4 lenguajes distintos en tus repos públicos.', valor: lenguajes, meta: 4 },
-    { titulo: 'Comunidad', desc: 'Al menos un seguidor.', valor: ESTADO_GH.perfil?.followers ?? 0, meta: 1 },
+    { titulo: tr('logro.primer-push'), desc: tr('logro.primer-push.d'), valor: ESTADO_GH.pushes.length, meta: 1 },
+    { titulo: tr('logro.constancia'), desc: tr('logro.constancia.d'), valor: new Set(dias).size, meta: 10 },
+    { titulo: tr('logro.racha'), desc: tr('logro.racha.d'), valor: rachaMax(dias), meta: 5 },
+    { titulo: tr('logro.multirepo'), desc: tr('logro.multirepo.d'), valor: reposActivos, meta: 5 },
+    { titulo: tr('logro.publicador'), desc: tr('logro.publicador.d'), valor: ESTADO_GH.perfil?.public_repos ?? 0, meta: 10 },
+    { titulo: tr('logro.estrella'), desc: tr('logro.estrella.d'), valor: estrellas, meta: 1 },
+    { titulo: tr('logro.poliglota'), desc: tr('logro.poliglota.d'), valor: lenguajes, meta: 4 },
+    { titulo: tr('logro.comunidad'), desc: tr('logro.comunidad.d'), valor: ESTADO_GH.perfil?.followers ?? 0, meta: 1 },
   ];
 }
 
@@ -149,24 +149,24 @@ APPS.actividad = body => {
   function pintar() {
     if (ESTADO_GH.error) {
       cont.replaceChildren(h('div', { class: 'aviso' },
-        h('p', { text: 'No se pudo consultar GitHub: ' + ESTADO_GH.error + '.' }),
-        h('p', {}, h('a', { href: `https://github.com/${GH_USER}`, target: '_blank', rel: 'noopener', text: 'Ver el perfil en GitHub' }))));
+        h('p', { text: tr('gh.no-consulta', { e: ESTADO_GH.error }) }),
+        h('p', {}, h('a', { href: `https://github.com/${GH_USER}`, target: '_blank', rel: 'noopener', text: tr('gh.ver-perfil') }))));
       return;
     }
     const total = ESTADO_GH.hoy.reduce((s, p) => s + p.n, 0);
     const hoy = total
       ? h('ul', { class: 'gh-lista' }, ...ESTADO_GH.hoy.map(p => h('li', {},
-          h('span', { class: 'hora', text: p.fecha.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) }),
+          h('span', { class: 'hora', text: p.fecha.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' }) }),
           h('b', { text: p.repo }),
-          h('span', { class: 'muted', text: ` · ${p.rama || 'main'} · ${p.n} commit${p.n === 1 ? '' : 's'}` }),
+          h('span', { class: 'muted', text: ` · ${p.rama || 'main'} · ${p.n} ${p.n === 1 ? tr('gh.commit') : tr('gh.commits')}` }),
           p.mensajes[0] ? h('span', { class: 'msg', text: p.mensajes[0] }) : null)))
-      : h('p', { class: 'muted', text: 'Sin commits públicos hoy. Los commits en repos privados no aparecen aquí.' });
+      : h('p', { class: 'muted', text: tr('term.sin-commits') });
 
     const logros = h('div', { class: 'logros' }, ...ESTADO_GH.logros.map(l => {
       const ok = l.valor >= l.meta;
       const pct = Math.min(100, Math.round(l.valor / l.meta * 100));
       return h('div', { class: 'logro' + (ok ? ' ok' : '') },
-        h('div', { class: 'logro-top' }, h('b', { text: l.titulo }), h('span', { class: 'estado', text: ok ? 'desbloqueado' : `${l.valor} / ${l.meta}` })),
+        h('div', { class: 'logro-top' }, h('b', { text: l.titulo }), h('span', { class: 'estado', text: ok ? tr('term.desbloqueado') : `${l.valor} / ${l.meta}` })),
         h('p', { class: 'muted', text: l.desc }),
         h('div', { class: 'barra' }, h('i', { style: `width:${pct}%` })));
     }));
@@ -176,19 +176,19 @@ APPS.actividad = body => {
       h('span', { class: 'muted', text: [r.language, r.description].filter(Boolean).join(' · ') }))));
 
     cont.replaceChildren(
-      seccion(`Actividad de hoy · ${total} commit${total === 1 ? '' : 's'}`, hoy),
-      seccion('Logros', h('p', { class: 'muted', text: 'Se calculan con tus datos públicos visibles (unos 90 días de eventos).' }), logros),
-      seccion('Repos recientes', recientes),
-      h('p', { class: 'muted pie' }, h('button', { class: 'btn', text: 'actualizar datos', onclick: () => {
+      seccion(tr('gh.hoy', { n: total, c: total === 1 ? tr('gh.commit') : tr('gh.commits') }), hoy),
+      seccion(tr('gh.logros'), h('p', { class: 'muted', text: tr('gh.logros-nota') }), logros),
+      seccion(tr('gh.recientes'), recientes),
+      h('p', { class: 'muted pie' }, h('button', { class: 'btn', text: tr('gh.actualizar'), onclick: () => {
         Object.keys(sessionStorage).filter(k => k.startsWith('ghc:')).forEach(k => sessionStorage.removeItem(k));
         Object.assign(ESTADO_GH, { promesa: null, listo: false, error: null });
-        cont.replaceChildren(h('p', { class: 'muted', text: 'consultando GitHub…' }));
+        cont.replaceChildren(h('p', { class: 'muted', text: tr('gh.consultando') }));
         cargarGitHub().then(pintar);
       } })));
   }
 
   if (ESTADO_GH.listo || ESTADO_GH.error) pintar();
-  else { cont.replaceChildren(h('p', { class: 'muted', text: 'consultando GitHub…' })); cargarGitHub().then(pintar); }
+  else { cont.replaceChildren(h('p', { class: 'muted', text: tr('gh.consultando') })); cargarGitHub().then(pintar); }
 };
 
 // Arranca la carga en segundo plano: el panel superior se actualiza solo.

@@ -25,9 +25,9 @@ async function gh(ruta) {
   const guardado = sessionStorage.getItem(clave);
   if (guardado) return JSON.parse(guardado);
   const r = await fetch('https://api.github.com' + ruta, { headers: { Accept: 'application/vnd.github+json' } });
-  if (r.status === 404) throw new Error('GitHub no encontró esa página. Revisa la dirección.');
-  if (r.status === 403) throw new Error('GitHub limitó las consultas desde este navegador por un rato. Prueba en unos minutos.');
-  if (!r.ok) throw new Error('GitHub respondió con error ' + r.status + '.');
+  if (r.status === 404) throw new Error(tr('nav.err-404'));
+  if (r.status === 403) throw new Error(tr('nav.err-403'));
+  if (!r.ok) throw new Error(tr('nav.err-otro', { c: r.status }));
   const datos = await r.json();
   sessionStorage.setItem(clave, JSON.stringify(datos));
   return datos;
@@ -126,7 +126,7 @@ async function paginaRepo(usuario, nombre) {
       d.homepage && /^https?:\/\//.test(d.homepage) ? [' · ', h('a', { href: d.homepage, target: '_blank', rel: 'noopener', text: tr('nav.ver-demo') })] : null),
     documento
       // Sin scripts (sandbox sin allow-scripts); los enlaces se abren en pestaña nueva.
-      ? h('iframe', { class: 'readme', sandbox: 'allow-popups allow-popups-to-escape-sandbox', srcdoc: documento, title: 'README de ' + nombre })
+      ? h('iframe', { class: 'readme', sandbox: 'allow-popups allow-popups-to-escape-sandbox', srcdoc: documento, title: tr('nav.readme-de', { n: nombre }) })
       : h('p', { class: 'muted', text: tr('nav.sin-readme') }));
 }
 

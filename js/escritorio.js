@@ -5,7 +5,8 @@ const APPS = {};
 const $ = s => document.querySelector(s);
 const T = id => document.getElementById(id);
 const escritorio = $('#escritorio'), dock = $('#dock'), vista = $('#vista'), rejilla = $('#rejilla'), buscar = $('#buscar');
-const templates = [...document.querySelectorAll('template')];
+// Las plantillas con data-oculta no aparecen en el dock ni en Actividades (el editor, por ejemplo, se abre desde archivos).
+const templates = [...document.querySelectorAll('template')].filter(t => !t.hasAttribute('data-oculta'));
 const open = new Map(); // id -> { win, api, t }
 let z = 10, cascada = 0, minimizadasAlMostrar = [], selVista = 0;
 const movil = () => innerWidth <= 760;
@@ -13,7 +14,7 @@ const movil = () => innerWidth <= 760;
 const tituloApp = t => (STR['app.' + t.id] ? tr('app.' + t.id) : t.dataset.title);
 
 // Utilidades globales (las usan las apps).
-const hora = () => new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+const hora = () => new Date().toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
 const dur = s => [s / 3600 | 0, (s % 3600) / 60 | 0, s % 60].map(n => String(n).padStart(2, '0')).join(':');
 const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -43,8 +44,8 @@ function notificar(texto, accion) {
   if (accion) {
     const b = Object.assign(document.createElement('button'), { className: 'btn primario', textContent: accion.texto });
     b.onclick = () => { t.remove(); openWin(T(accion.abrir)); };
-    const x = Object.assign(document.createElement('button'), { className: 'toast-x', textContent: '×', title: 'Cerrar aviso' });
-    x.setAttribute('aria-label', 'Cerrar aviso');
+    const x = Object.assign(document.createElement('button'), { className: 'toast-x', textContent: '×', title: tr('toast.cerrar') });
+    x.setAttribute('aria-label', tr('toast.cerrar'));
     x.onclick = () => t.remove();
     t.append(b, x);
   }
@@ -331,12 +332,12 @@ const ATAJOS = [
   { keys: 'Ctrl+Alt+K', letra: 'k', desc: 'atajo.atajos', tpl: 'atajos' },
   { keys: 'Ctrl+Alt+Q', letra: 'q', desc: 'atajo.cerrar', run: () => { const id = activa(); if (id) closeWin(id); } },
   { keys: 'Ctrl+Alt+D', letra: 'd', desc: 'atajo.mostrar', run: mostrarEscritorio },
-  { keys: 'Ctrl+Alt+Izq / Der', desc: 'atajo.cambiar' },
-  { keys: 'Ctrl+Alt+Arriba', desc: 'atajo.maximizar' },
-  { keys: 'Ctrl+Alt+Abajo', desc: 'atajo.minimizar' },
-  { keys: 'Ctrl+Esc o Super', desc: 'atajo.vista' },
+  { keys: 'Ctrl+Alt+←/→', desc: 'atajo.cambiar' },
+  { keys: 'Ctrl+Alt+↑', desc: 'atajo.maximizar' },
+  { keys: 'Ctrl+Alt+↓', desc: 'atajo.minimizar' },
+  { keys: 'Ctrl+Esc / Super', desc: 'atajo.vista' },
   { keys: 'Esc', desc: 'atajo.esc' },
-  { keys: 'Flechas y Enter', desc: 'atajo.flechas' },
+  { keys: '@atajo.k.flechas', desc: 'atajo.flechas' },
 ];
 const LETRA = Object.fromEntries(ATAJOS.filter(a => a.letra).map(a => [a.letra, a]));
 const abrirDeAtajo = a => (a.run ? a.run() : openWin(T(a.tpl)));
@@ -375,7 +376,7 @@ APPS.atajos = body => {
   for (const a of ATAJOS) {
     const fila = document.createElement('tr');
     const td1 = document.createElement('td'), td2 = document.createElement('td');
-    td1.textContent = a.keys; td2.dataset.i18n = a.desc;
+    td1.textContent = a.keys.startsWith('@') ? tr(a.keys.slice(1)) : a.keys; td2.dataset.i18n = a.desc;
     fila.append(td1, td2);
     cuerpo.append(fila);
   }

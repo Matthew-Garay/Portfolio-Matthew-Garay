@@ -4,28 +4,35 @@
 // EDITA ESTO: es lo que muestra el comando `hire` (y el atajo Ctrl+Alt+H).
 // Son valores de ejemplo: revísalos antes de publicar. El correo se toma de la plantilla #contacto.
 const DISPONIBILIDAD = {
-  estado: 'Disponible (tiempo completo / freelance)',
-  horario: 'lunes a viernes, 18:00 a 21:00 (hora de Ciudad de México)',
-  modalidad: 'remoto, o presencial en el Estado de México',
-  respuesta: 'en menos de 24 horas hábiles',
+  get estado() { return tr('hire.estado'); },
+  get horario() { return tr('hire.horario'); },
+  get modalidad() { return tr('hire.modalidad'); },
+  get respuesta() { return tr('hire.respuesta'); },
   linkedin: 'linkedin.com/in/matthewgarayperez',
 };
+
+// Copia de una plantilla con sus textos en el idioma actual (para leerla como texto).
+function plantilla(id) {
+  const copia = T(id).content.cloneNode(true);
+  traducir(copia);
+  return copia;
+}
 
 // Datos del equipo de quien visita, para Ajustes y el comando sysinfo.
 function sysRows() {
   const ua = navigator.userAgent;
-  const pick = lista => lista.find(([, re]) => re.test(ua))?.[0] || 'Desconocido';
+  const pick = lista => lista.find(([, re]) => re.test(ua))?.[0] || tr('sys.desconocido');
   return [
-    ['Sistema', 'Matthew OS 3.0'],
-    ['Tu navegador', pick([['Edge', /Edg\//], ['Opera', /OPR\//], ['Chrome', /Chrome\//], ['Firefox', /Firefox\//], ['Safari', /Safari\//]])],
-    ['Tu sistema', pick([['Android', /Android/], ['iOS', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Mac OS/], ['Linux', /Linux/]])],
-    ['Pantalla', `${screen.width} × ${screen.height}`],
-    ['Núcleos', navigator.hardwareConcurrency || 'No disponible'],
+    [tr('ajustes.sistema'), 'Matthew OS 3.0'],
+    [tr('sys.navegador'), pick([['Edge', /Edg\//], ['Opera', /OPR\//], ['Chrome', /Chrome\//], ['Firefox', /Firefox\//], ['Safari', /Safari\//]])],
+    [tr('sys.equipo'), pick([['Android', /Android/], ['iOS', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Mac OS/], ['Linux', /Linux/]])],
+    [tr('sys.pantalla'), `${screen.width} × ${screen.height}`],
+    [tr('sys.nucleos'), navigator.hardwareConcurrency || tr('sys.nd')],
     // deviceMemory solo existe en navegadores basados en Chromium y está redondeado.
-    ['Memoria', navigator.deviceMemory ? `${navigator.deviceMemory} GB aprox.` : 'No disponible'],
-    ['Sesión', dur(performance.now() / 1000 | 0)],
-    ['Hecho con', 'HTML, CSS y JavaScript, sin frameworks'],
-    ['Alojado en', 'Cloudflare Pages'],
+    [tr('sys.memoria'), navigator.deviceMemory ? tr('sys.gb', { n: navigator.deviceMemory }) : tr('sys.nd')],
+    [tr('ajustes.sesion'), dur(performance.now() / 1000 | 0)],
+    [tr('sys.hecho'), tr('sys.hecho.v')],
+    [tr('sys.alojado'), 'Cloudflare Pages'],
   ];
 }
 
@@ -43,9 +50,9 @@ function cajaHire(filas) {
 
 // neofetch: logo en texto y perfil, leído de "sobre mí" y de los proyectos (no hay datos escritos dos veces).
 function neofetch() {
-  const sobre = T('sobre').content;
+  const sobre = plantilla('sobre');
   const txt = sel => sobre.querySelector(sel)?.textContent.trim().replace(/\s+/g, ' ') || '';
-  const navegador = sysRows().find(([k]) => k === 'Tu navegador')[1];
+  const navegador = sysRows()[1][1];
   const logo = [
     ' ##        ## ',
     ' ###      ### ',
@@ -56,18 +63,19 @@ function neofetch() {
     ' ##        ## ',
     '              ',
   ];
+  const L = (clave, valor) => tr(clave).padEnd(13) + valor;
   const info = [
     'matthew@os',
     '----------',
-    'SO:          Matthew OS 3.0',
-    'Rol:         ' + txt('.hero-etiqueta'),
-    'Estudios:    ' + txt('.ficha dd'),
-    'Ubicación:   ' + sobre.querySelectorAll('.ficha dd')[1].textContent.trim(),
-    'Stack:       ' + txt('.tecnologias dd'),
-    'Proyectos:   ' + PROYECTOS.length + ' públicos (escribe gh projects)',
-    'Shell:       Matthew OS 3.0 (escribe help)',
-    'Navegador:   ' + navegador,
-    'Contacto:    ' + correoDeContacto(),
+    L('neo.so', 'Matthew OS 3.0'),
+    L('neo.rol', txt('.hero-etiqueta')),
+    L('neo.estudios', txt('.ficha dd')),
+    L('neo.ubicacion', sobre.querySelectorAll('.ficha dd')[1].textContent.trim()),
+    L('neo.stack', txt('.tecnologias dd')),
+    L('neo.proyectos', tr('neo.proyectos.v', { n: PROYECTOS.length })),
+    L('neo.shell', tr('neo.shell.v')),
+    L('neo.navegador', navegador),
+    L('neo.contacto', correoDeContacto()),
   ];
   return info.map((l, i) => (logo[i] ?? ' '.repeat(14)) + '   ' + l).join('\n');
 }
@@ -110,16 +118,16 @@ APPS.centro = body => {
     if (!p) return lista();
     vista = { tipo: 'ver', id };
     const caso = p.problema ? `<dl class="caso">
-        <dt>${tr('centro.caso.problema')}</dt><dd>${p.problema}</dd>
-        <dt>${tr('centro.caso.solucion')}</dt><dd>${p.solucion}</dd>
-        <dt>${tr('centro.caso.resultado')}</dt><dd>${p.resultado}</dd>
+        <dt>${tr('centro.caso.problema')}</dt><dd>${casoDe(p, 'problema')}</dd>
+        <dt>${tr('centro.caso.solucion')}</dt><dd>${casoDe(p, 'solucion')}</dd>
+        <dt>${tr('centro.caso.resultado')}</dt><dd>${casoDe(p, 'resultado')}</dd>
       </dl>` : '';
     const creado = new Date(p.creado + 'T12:00').toLocaleDateString(LANG, { month: 'long', year: 'numeric' });
     body.innerHTML = `<div class="centro ficha-app">
       <button class="btn volver">${tr('centro.volver')}</button>
       <header class="ficha-cab">${ICONO(p.icon)}<div><h3>${nombreDe(p)}</h3><p class="muted">${stackDe(p)} · ${tr('centro.desde')} ${creado}</p></div></header>
       <p class="acciones">${enlaces(p)}</p>
-      ${p.img ? `<img class="captura" src="assets/img/${p.img}.webp" width="800" height="${p.img === 'weftscan' ? 487 : 500}" alt="${p.alt}">` : ''}
+      ${p.img ? `<img class="captura" src="assets/img/${p.img}.webp" width="800" height="${p.img === 'weftscan' ? 487 : 500}" alt="${STR['alt.' + p.img] ? tr('alt.' + p.img) : p.alt}">` : ''}
       <p>${txt('proy.', p, p.desc)}</p>
       ${caso}
     </div>`;
@@ -133,6 +141,9 @@ APPS.centro = body => {
   // Al cambiar de idioma se vuelve a dibujar la vista que estaba abierta.
   return { ver, idioma: () => (vista.tipo === 'ver' ? ver(vista.id) : lista()) };
 };
+
+// Texto de problema, solución o resultado en el idioma actual; si no hay traducción, el original en español.
+const casoDe = (p, campo) => (STR['caso.' + p.id + '.' + campo] ? tr('caso.' + p.id + '.' + campo) : p[campo]);
 
 // Abre el centro de software en la ficha de un proyecto (explorador, terminal, buscador y calendario).
 function abrirProyecto(id) {
@@ -152,7 +163,10 @@ APPS.terminal = body => {
   const rutaTexto = () => '~' + cwd.map(n => '/' + n).join('');
   const prompt = () => `matthew@os:${rutaTexto()}$`;
   // Texto plano de un <template>, sin las líneas vacías que deja la indentación del HTML.
-  const textoDe = t => t.content.textContent.split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+  const textoDe = t => {
+    const copia = plantilla(t.id);
+    return copia.textContent.split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+  };
   // Compara nombres sin distinguir mayúsculas ni acentos (Proyectos = proyectos).
   const coincide = (a, b) => normal(a) === normal(b);
   // Resuelve una ruta: "sobre-mi.md", "Documentos/cv.txt", "../x", "~/Proyectos". Devuelve { ruta, e } o null.
@@ -178,123 +192,110 @@ APPS.terminal = body => {
   };
 
   const CMDS = {
-    ayuda: () => [
-      'ayuda / help        muestra esta lista',
-      'pwd                 carpeta actual',
-      'ls [carpeta]        lista la carpeta actual o la que indiques',
-      'cd <carpeta>        entra a una carpeta (cd .. sube, cd ~ vuelve)',
-      'cat <archivo>       muestra un documento (cat sobre-mi.md, cat cv.txt, cat contacto.vcf)',
-      'abrir <nombre>      abre un programa o documento en una ventana',
-      'gh repos            repos públicos de GitHub (caché de 30 min)',
-      'gh projects         proyectos del centro de software',
-      'gh info <repo>      datos de un repo público',
-      'gh open <repo>      abre un repo en el navegador',
-      'neofetch / whoami   mi perfil, al estilo de Linux',
-      'contacto / contact  correo, teléfono, LinkedIn y GitHub',
-      'hire                disponibilidad y cómo contactarme',
-      'cv                  descarga el CV en PDF',
-      'ping [dominio]      comprueba que un sitio responde (por defecto matthewgaray.dev)',
-      'web <url>           abre una dirección en el navegador',
-      'proyectos           lista de proyectos',
-      'commits             commits públicos de hoy (GitHub)',
-      'logros              logros calculados con tu actividad pública',
-      'atajos              lista de atajos de teclado',
-      'sysinfo             datos de tu equipo',
-      'uptime              tiempo de esta sesión',
-      'fecha               fecha y hora',
-      'eco <texto>         repite el texto',
-      'lang <es|en|pt|fr>  cambia el idioma de la interfaz',
-      'clear / cls         limpia la pantalla',
-      '',
-      'Tab completa comandos y nombres de archivo. Flechas: comandos anteriores.',
-    ].join('\n'),
+    ayuda: () => tr('term.ayuda'),
     pwd: () => rutaTexto(),
     ls: arg => {
       const r = arg ? resolver(arg) : { e: nodoEn(cwd) };
-      if (!r) return `ls: ${arg}: no existe`;
+      if (!r) return tr('term.ls-no', { a: arg });
       if (!r.e.hijos) return arg;
       const nombres = Object.entries(r.e.hijos).map(([k, v]) => (v.hijos ? k + '/' : k));
-      return nombres.length ? nombres.join('  ') : '(carpeta vacía)';
+      return nombres.length ? nombres.join('  ') : tr('term.ls-vacia');
     },
     cd: arg => {
       if (!arg || arg === '~' || arg === '/') { cwd = []; }
       else {
         const r = resolver(arg);
-        if (!r) return `cd: ${arg}: no existe`;
-        if (!r.e.hijos) return `cd: ${arg}: no es una carpeta`;
+        if (!r) return tr('term.cd-no', { a: arg });
+        if (!r.e.hijos) return tr('term.cd-no-carpeta', { a: arg });
         cwd = r.ruta;
       }
       etiqueta.textContent = prompt();
       return undefined;
     },
+    // Archivos: se crean y se mandan a la papelera en la carpeta actual (solo dentro de Documentos).
+    mkdir: arg => {
+      if (!arg) return tr('term.uso', { u: 'mkdir <carpeta>' });
+      const err = crearCarpeta(cwd, arg);
+      return err ? `mkdir: ${arg}: ${tr(err)}` : undefined;
+    },
+    touch: arg => {
+      if (!arg) return tr('term.uso', { u: 'touch <archivo>' });
+      const err = crearTexto(cwd, arg);
+      return err ? `touch: ${arg}: ${tr(err)}` : undefined;
+    },
+    rm: arg => {
+      if (!arg) return tr('term.uso', { u: 'rm <nombre>' });
+      const err = enPapelera(cwd, arg.trim());
+      return err ? `rm: ${arg}: ${tr(err)}` : undefined;
+    },
     cat: arg => {
-      if (!arg) return 'Uso: cat <archivo>';
+      if (!arg) return tr('term.uso', { u: 'cat <archivo>' });
       const r = resolver(arg);
-      if (!r) return `cat: ${arg}: no existe`;
+      if (!r) return tr('term.cat-no', { a: arg });
       const e = r.e;
-      if (e.hijos) return `cat: ${arg}: es una carpeta`;
+      if (e.hijos) return tr('term.cat-carpeta', { a: arg });
       if (e.texto) return e.texto();
-      if (e.tpl === 'cv') return 'Es un PDF. Usa abrir cv.pdf para verlo, o cat cv.txt para el resumen en texto.';
-      if (e.proyecto) return `cat: ${arg}: es un proyecto. Usa abrir ${arg}`;
+      if (e.tpl === 'cv') return tr('term.es-pdf');
+      if (e.proyecto) return tr('term.cat-proyecto', { a: arg });
       const t = T(e.tpl);
-      if (t.dataset.app) return `cat: ${arg}: es un programa. Usa abrir ${arg}`;
+      if (t.dataset.app) return tr('term.cat-programa', { a: arg });
       return textoDe(t);
     },
     abrir: arg => {
-      if (!arg) return 'Uso: abrir <nombre>';
+      if (!arg) return tr('term.uso', { u: 'abrir <nombre>' });
       const r = resolver(arg);
-      if (!r) return `abrir: ${arg}: no existe`;
+      if (!r) return tr('term.abrir-no', { a: arg });
       const e = r.e;
       if (e.hijos) {
-        if (r.ruta.length === 1 && coincide(r.ruta[0], 'Proyectos')) { openWin(T('proyectos')); return 'Abriendo el centro de software...'; }
-        return `abrir: ${arg}: es una carpeta. Usa cd.`;
+        if (r.ruta.length === 1 && coincide(r.ruta[0], 'Proyectos')) { openWin(T('proyectos')); return tr('term.abrir-centro'); }
+        return tr('term.abrir-carpeta', { a: arg });
       }
-      if (e.accion === 'vcard') { descargarVcard(); return 'Descargando matthew-garay.vcf...'; }
-      if (e.tpl) { openWin(T(e.tpl)); return 'Abriendo ' + arg + '...'; }
-      if (e.proyecto) { abrirProyecto(e.proyecto); return 'Abriendo ' + arg + ' en el centro de software...'; }
+      if (e.accion === 'vcard') { descargarVcard(); return tr('term.vcard'); }
+      if (e.tpl) { openWin(T(e.tpl)); return tr('term.abriendo', { a: arg }); }
+      if (e.proyecto) { abrirProyecto(e.proyecto); return tr('term.abriendo-proy', { a: arg }); }
       if (e.texto) return e.texto();
-      return 'Este archivo no se puede abrir desde la terminal. Usa archivos.';
+      return tr('term.no-abre');
     },
     web: arg => {
-      if (!arg) return 'Uso: web <url>';
+      if (!arg) return tr('term.uso', { u: 'web <url>' });
       openWin(T('navegador')).api.go(arg);
-      return 'Abriendo ' + arg + '...';
+      return tr('term.abriendo', { a: arg });
     },
-    proyectos: () => PROYECTOS.map(p => `  ${nombreDe(p).padEnd(32)}${p.stack}`).join('\n') + '\n\nabrir proyectos/ para verlos con capturas',
+    proyectos: () => PROYECTOS.map(p => `  ${nombreDe(p).padEnd(32)}${p.stack}`).join('\n') + '\n\n' + tr('term.proyectos-pie'),
     neofetch: () => neofetch(),
     commits: async () => {
       const gh = await cargarGitHub();
-      if (gh.error) return 'GitHub no respondió: ' + gh.error;
-      if (!gh.hoy.length) return 'Sin commits públicos hoy. Los commits en repos privados no aparecen aquí.';
+      if (gh.error) return tr('term.gh-no', { e: gh.error });
+      if (!gh.hoy.length) return tr('term.sin-commits');
       const total = gh.hoy.reduce((s, p) => s + p.n, 0);
-      return gh.hoy.map(p => `${p.fecha.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}  ${p.repo.padEnd(24)} ${String(p.n).padStart(2)} commit(s)  ${p.mensajes[0] || ''}`)
-        .join('\n') + `\n${total} commit(s) hoy`;
+      return gh.hoy.map(p => `${p.fecha.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' })}  ${p.repo.padEnd(24)} ${String(p.n).padStart(2)} commit(s)  ${p.mensajes[0] || ''}`)
+        .join('\n') + '\n' + tr('term.commits-total', { n: total });
     },
     logros: async () => {
       const gh = await cargarGitHub();
-      if (gh.error) return 'GitHub no respondió: ' + gh.error;
+      if (gh.error) return tr('term.gh-no', { e: gh.error });
       return gh.logros.map(l => {
         const ok = l.valor >= l.meta;
-        return `${ok ? '[x]' : '[ ]'} ${l.titulo.padEnd(20)} ${ok ? 'desbloqueado' : `${l.valor} / ${l.meta}`}`;
+        return `${ok ? '[x]' : '[ ]'} ${l.titulo.padEnd(20)} ${ok ? tr('term.desbloqueado') : `${l.valor} / ${l.meta}`}`;
       }).join('\n');
     },
     hire: () => {
       const correo = correoDeContacto();
       return [
         cajaHire([
-          ['estado', DISPONIBILIDAD.estado],
-          ['horario', DISPONIBILIDAD.horario],
-          ['modalidad', DISPONIBILIDAD.modalidad],
-          ['respuesta', DISPONIBILIDAD.respuesta],
-          ['correo', correo],
-          ['teléfono', telefonoTexto()],
+          [tr('hire.l.estado'), DISPONIBILIDAD.estado],
+          [tr('hire.l.horario'), DISPONIBILIDAD.horario],
+          [tr('hire.l.modalidad'), DISPONIBILIDAD.modalidad],
+          [tr('hire.l.respuesta'), DISPONIBILIDAD.respuesta],
+          [tr('hire.l.correo'), correo],
+          [tr('hire.l.telefono'), telefonoTexto()],
           ['linkedin', DISPONIBILIDAD.linkedin],
           ['github', 'github.com/Matthew-Garay'],
-          ['cv', 'escribe cv para descargarlo (PDF)'],
+          ['cv', tr('hire.cv-valor')],
         ]),
         '',
-        `Enlace directo: mailto:${correo}?subject=${encodeURIComponent('Oportunidad - Matthew Garay')}`,
-        'Abre contacto.vcf para escribirme un mensaje o descargar mi tarjeta.',
+        `${tr('hire.enlace')}: mailto:${correo}?subject=${encodeURIComponent(tr('hire.asunto') + ' - Matthew Garay')}`,
+        tr('hire.pie'),
       ].join('\n');
     },
     // contacto: muestra la tarjeta en texto; "contact --form" abre el formulario de la ventana contacto.vcf.
@@ -314,54 +315,54 @@ APPS.terminal = body => {
       const [sub = '', ...resto] = arg.trim().split(/\s+/);
       const nombre = resto.join(' ').trim();
       if (sub === 'projects') return CMDS.proyectos();
-      if (!['repos', 'info', 'open'].includes(sub)) return 'Uso: gh repos | gh projects | gh info <repo> | gh open <repo>';
+      if (!['repos', 'info', 'open'].includes(sub)) return tr('term.uso', { u: 'gh repos | gh projects | gh info <repo> | gh open <repo>' });
       let repos;
       try { repos = await cargarRepos(); }
-      catch (err) { return 'GitHub no respondió: ' + err.message; }
+      catch (err) { return tr('term.gh-no', { e: err.message }); }
       if (sub === 'repos') {
-        if (!repos.length) return 'Sin repos públicos.';
+        if (!repos.length) return tr('term.repos-vacio');
         const ancho = Math.max(...repos.map(r => r.name.length)) + 2;
-        return repos.map(r => `${r.name.padEnd(ancho)}${(r.language || '—').padEnd(14)}★ ${String(r.stargazers_count).padEnd(4)}${new Date(r.updated_at).toLocaleDateString('es')}`)
-          .join('\n') + `\n${repos.length} repos públicos`;
+        return repos.map(r => `${r.name.padEnd(ancho)}${(r.language || '—').padEnd(14)}★ ${String(r.stargazers_count).padEnd(4)}${new Date(r.updated_at).toLocaleDateString(LANG)}`)
+          .join('\n') + '\n' + tr('term.repos-total', { n: repos.length });
       }
-      if (!nombre) return `Uso: gh ${sub} <repo>`;
+      if (!nombre) return tr('term.uso', { u: 'gh ' + sub + ' <repo>' });
       const r = repos.find(x => coincide(x.name, nombre));
-      if (!r) return `gh: ${nombre}: no es un repo público. Escribe gh repos.`;
-      if (sub === 'open') { openWin(T('navegador')).api.go(r.html_url); return 'Abriendo ' + r.name + ' en el navegador...'; }
+      if (!r) return tr('term.gh-no-repo', { n: nombre });
+      if (sub === 'open') { openWin(T('navegador')).api.go(r.html_url); return tr('term.gh-abre', { n: r.name }); }
       return [
         r.full_name, '',
-        'descripción   ' + (r.description || 'sin descripción'),
-        'lenguaje      ' + (r.language || 'sin lenguaje'),
-        'estrellas     ' + r.stargazers_count + ' · bifurcaciones ' + r.forks_count,
-        'actualizado   ' + new Date(r.updated_at).toLocaleDateString('es'),
-        'código        ' + r.html_url,
+        tr('term.i.descripcion').padEnd(14) + (r.description || tr('term.i.sin-desc')),
+        tr('term.i.lenguaje').padEnd(14) + (r.language || tr('term.i.sin-lenguaje')),
+        tr('term.i.estrellas').padEnd(14) + r.stargazers_count + ' · ' + tr('term.i.bifurcaciones') + ' ' + r.forks_count,
+        tr('term.i.actualizado').padEnd(14) + new Date(r.updated_at).toLocaleDateString(LANG),
+        tr('term.i.codigo').padEnd(14) + r.html_url,
         ...(r.homepage ? ['demo          ' + r.homepage] : []),
       ].join('\n');
     },
     ping: async arg => {
       const host = (arg || 'matthewgaray.dev').replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase();
-      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return `ping: ${arg}: dominio no válido`;
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return tr('term.ping-no', { a: arg });
       const ctl = new AbortController(), corte = setTimeout(() => ctl.abort(), 8000);
       const t0 = performance.now();
       try {
         // Sin CORS no se lee la respuesta, pero sí se sabe si el servidor contestó: se mide el tiempo HTTP.
         await fetch(`https://${host}/`, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal });
-        return `PING ${host}: respondió en ${Math.round(performance.now() - t0)} ms (HTTP, no ICMP)`;
+        return tr('term.ping-ok', { h: host, ms: Math.round(performance.now() - t0) });
       } catch {
-        return `ping: ${host}: sin respuesta`;
+        return tr('term.ping-sin', { h: host });
       } finally { clearTimeout(corte); }
     },
-    cv: () => { descargarCv(); return 'Descargando assets/cv.pdf...'; },
+    cv: () => { descargarCv(); return tr('term.descargando-cv'); },
     atajos: () => ATAJOS.map(a => a.keys.padEnd(18) + tr(a.desc)).join('\n'),
-    whoami: () => 'Matthew Garay · Ingeniero en Sistemas Computacionales (egresado de TESCo) · Auxiliar de soporte de TI · Tecámac, Estado de México',
+    whoami: () => tr('term.whoami'),
     sysinfo: () => sysRows().map(([k, v]) => `${k.padEnd(14)}${v}`).join('\n'),
-    uptime: () => 'sesión activa ' + dur(performance.now() / 1000 | 0),
-    fecha: () => new Date().toLocaleString('es'),
+    uptime: () => tr('term.uptime', { t: dur(performance.now() / 1000 | 0) }),
+    fecha: () => new Date().toLocaleString(LANG),
     eco: arg => arg,
     cls: () => { out.textContent = ''; },
   };
   // Alias en inglés, como en la mayoría de terminales.
-  Object.assign(CMDS, { help: CMDS.ayuda, contact: CMDS.contacto, clear: CMDS.cls });
+  Object.assign(CMDS, { help: CMDS.ayuda, contact: CMDS.contacto, clear: CMDS.cls, open: CMDS.abrir, projects: CMDS.proyectos, date: CMDS.fecha, echo: CMDS.eco });
 
   // Ejecuta una línea de comando: la usa el formulario y también el atajo Ctrl+Alt+H.
   function ejecutar(linea) {
@@ -444,13 +445,13 @@ APPS.buscaminas = body => {
   const F = 9, C = 9, M = 10;
   body.innerHTML = `<div class="mines">
     <div class="mines-top">
-      <span class="lcd cnt" aria-label="Minas restantes"></span>
-      <button class="cara" aria-label="Nueva partida">:)</button>
-      <span class="lcd time" aria-label="Segundos"></span>
+      <span class="lcd cnt" data-i18n-attr="aria-label:mines.minas" aria-label="Minas restantes"></span>
+      <button class="cara" data-i18n-attr="aria-label:mines.nueva" aria-label="Nueva partida">:)</button>
+      <span class="lcd time" data-i18n-attr="aria-label:mines.segundos" aria-label="Segundos"></span>
     </div>
     <div class="mines-grid" style="--cols:${C}"></div>
-    <label class="mines-flag"><input type="checkbox"> Modo bandera (para pantallas táctiles)</label>
-    <p class="mines-help">Clic: abrir · Clic derecho o tecla F: bandera</p>
+    <label class="mines-flag"><input type="checkbox"> <span data-i18n="mines.bandera">Modo bandera (para pantallas táctiles)</span></label>
+    <p class="mines-help" data-i18n="mines.ayuda">Clic: abrir · Clic derecho o tecla F: bandera</p>
   </div>`;
   const grid = body.querySelector('.mines-grid'), cara = body.querySelector('.cara');
   const cnt = body.querySelector('.cnt'), time = body.querySelector('.time');
@@ -524,14 +525,14 @@ APPS.lienzo = body => {
   const COLORES = ['#241F31', '#5E5C64', '#1C71D8', '#613583', '#E66100', '#F6D32D', '#26A269', '#F6F5F4'];
   body.innerHTML = `<div class="paint">
     <div class="paint-tools">
-      <button class="btn primario" data-tool="lapiz">Lápiz</button>
-      <button class="btn" data-tool="borrador">Borrador</button>
-      <label class="grosor">Grosor <select><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
-      <button class="btn" data-act="limpiar">Limpiar</button>
-      <button class="btn" data-act="guardar">Guardar PNG</button>
+      <button class="btn primario" data-tool="lapiz" data-i18n="lienzo.lapiz">Lápiz</button>
+      <button class="btn" data-tool="borrador" data-i18n="lienzo.borrador">Borrador</button>
+      <label class="grosor"><span data-i18n="lienzo.grosor">Grosor</span> <select><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+      <button class="btn" data-act="limpiar" data-i18n="lienzo.limpiar">Limpiar</button>
+      <button class="btn" data-act="guardar" data-i18n="lienzo.guardar">Guardar PNG</button>
     </div>
-    <canvas width="560" height="340" aria-label="Lienzo de dibujo"></canvas>
-    <div class="palette" role="group" aria-label="Colores"></div>
+    <canvas width="560" height="340" data-i18n-attr="aria-label:lienzo.aria" aria-label="Lienzo de dibujo"></canvas>
+    <div class="palette" role="group" data-i18n-attr="aria-label:lienzo.colores" aria-label="Colores"></div>
   </div>`;
   const canvas = body.querySelector('canvas'), ctx = canvas.getContext('2d');
   const grosor = body.querySelector('select'), palette = body.querySelector('.palette');
@@ -544,7 +545,7 @@ APPS.lienzo = body => {
     const b = document.createElement('button');
     b.className = 'swatch';
     b.style.background = c;
-    b.setAttribute('aria-label', 'Color ' + c);
+    b.setAttribute('aria-label', tr('lienzo.color', { c }));
     b.onclick = () => {
       color = c;
       palette.querySelectorAll('.swatch').forEach(s => s.classList.toggle('on', s === b));
@@ -595,7 +596,7 @@ APPS.lienzo = body => {
 APPS.ajustes = body => {
   const ACENTOS = [['naranja', 'Naranja'], ['azul', 'Azul'], ['verde', 'Verde'], ['morado', 'Morado']];
   // Las etiquetas salen del diccionario (ajustes.*); traducir() las pone en el idioma actual.
-  body.innerHTML = `<div class="ajustes"><header class="ajustes-cab">${MARCA}<div><b>Matthew OS 3.0</b><span>Escritorio personal de Matthew Garay</span></div></header>
+  body.innerHTML = `<div class="ajustes"><header class="ajustes-cab">${MARCA}<div><b>Matthew OS 3.0</b><span data-i18n="ajustes.escritorio">Escritorio personal de Matthew Garay</span></div></header>
     <section>
       <h3 data-i18n="ajustes.apariencia">Apariencia</h3>
       <fieldset class="opciones"><legend data-i18n="ajustes.tema">Tema</legend>

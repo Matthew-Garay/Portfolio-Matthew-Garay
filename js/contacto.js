@@ -29,7 +29,7 @@ APPS.contacto = body => {
 
   function mensajeError() {
     const correo = correoDeContacto();
-    const asunto = 'Contacto desde el portafolio';
+    const asunto = tr('form.asunto');
     const cuerpo = [
       tr('form.nombre') + ': ' + campo('name').value,
       tr('form.correo-remitente') + ': ' + campo('email').value,
@@ -60,6 +60,7 @@ APPS.contacto = body => {
       return;
     }
 
+    form.elements.namedItem('_subject').value = tr('form.asunto');
     boton.disabled = true;
     boton.textContent = tr('form.enviando');
     form.setAttribute('aria-busy', 'true');

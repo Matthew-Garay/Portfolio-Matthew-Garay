@@ -6,7 +6,7 @@ APPS.calculadora = body => {
   body.innerHTML = `<div class="calc">
     <output class="calc-pantalla" aria-live="polite">0</output>
     <div class="calc-teclas">${TECLAS.map(t => `<button data-k="${t}" class="${'÷×−+='.includes(t) ? 'op' : ''}${t === 'C' ? ' fn' : ''}">${t}</button>`).join('')}</div>
-    <p class="muted">Teclado: números, + − * /, Enter, Retroceso y Esc</p>
+    <p class="muted" data-i18n="calc.teclado">Teclado: números, + − * /, Enter, Retroceso y Esc</p>
   </div>`;
   const pantalla = body.querySelector('.calc-pantalla');
   let acc = null, op = null, cur = '0', nuevo = true;
@@ -51,14 +51,14 @@ APPS.notas = body => {
     <p class="muted estado"></p>
   </div>`;
   const ta = body.querySelector('textarea'), estado = body.querySelector('.estado');
-  ta.value = localStorage.getItem('mos-notas') ?? 'Notas rápidas.\nLo que escribes se guarda en este navegador.';
+  ta.value = localStorage.getItem('mos-notas') ?? tr('notas.inicial');
   const resumen = () => {
     const t = ta.value.trim();
-    return `${ta.value.length} caracteres · ${t ? t.split(/\s+/).length : 0} palabras`;
+    return tr('notas.resumen', { c: ta.value.length, p: t ? t.split(/\s+/).length : 0 });
   };
   ta.addEventListener('input', () => {
     localStorage.setItem('mos-notas', ta.value);
-    estado.textContent = 'guardado ' + hora() + ' · ' + resumen();
+    estado.textContent = tr('notas.guardado', { h: hora() }) + ' · ' + resumen();
   });
   estado.textContent = resumen();
 };
@@ -67,13 +67,13 @@ APPS.notas = body => {
 APPS.serpiente = body => {
   const N = 15, T = 18; // celdas por lado y tamaño de cada celda en px
   body.innerHTML = `<div class="snake">
-    <div class="snake-top"><span>puntos <b class="pts">0</b></span><span>mejor <b class="mejor">0</b></span></div>
-    <canvas width="${N * T}" height="${N * T}" aria-label="Tablero de la serpiente"></canvas>
-    <div class="dpad" role="group" aria-label="Dirección">
-      <span></span><button data-d="0,-1" aria-label="Arriba">↑</button><span></span>
-      <button data-d="-1,0" aria-label="Izquierda">←</button><button data-d="0,1" aria-label="Abajo">↓</button><button data-d="1,0" aria-label="Derecha">→</button>
+    <div class="snake-top"><span><span data-i18n="juego.puntos">puntos</span> <b class="pts">0</b></span><span><span data-i18n="juego.mejor">mejor</span> <b class="mejor">0</b></span></div>
+    <canvas width="${N * T}" height="${N * T}" data-i18n-attr="aria-label:snake.tablero" aria-label="Tablero de la serpiente"></canvas>
+    <div class="dpad" role="group" data-i18n-attr="aria-label:snake.direccion" aria-label="Dirección">
+      <span></span><button data-d="0,-1" data-i18n-attr="aria-label:juego.arriba" aria-label="Arriba">↑</button><span></span>
+      <button data-d="-1,0" data-i18n-attr="aria-label:juego.izq" aria-label="Izquierda">←</button><button data-d="0,1" data-i18n-attr="aria-label:juego.abajo" aria-label="Abajo">↓</button><button data-d="1,0" data-i18n-attr="aria-label:juego.der" aria-label="Derecha">→</button>
     </div>
-    <p class="muted">Flechas o WASD mueven · Espacio pausa · Enter reinicia</p>
+    <p class="muted" data-i18n="snake.ayuda">Flechas o WASD mueven · Espacio pausa · Enter reinicia</p>
   </div>`;
   const cv = body.querySelector('canvas'), g = cv.getContext('2d');
   const ptsEl = body.querySelector('.pts'), mejorEl = body.querySelector('.mejor');
@@ -95,15 +95,15 @@ APPS.serpiente = body => {
     g.fillStyle = color('--app-fondo'); g.fillRect(0, 0, cv.width, cv.height);
     g.fillStyle = color('--acento');
     serp.slice(1).forEach(s => g.fillRect(s.x * T + 2, s.y * T + 2, T - 4, T - 4));
-    g.fillStyle = color('--fg');
+    g.fillStyle = color('--texto');
     g.fillRect(serp[0].x * T + 1, serp[0].y * T + 1, T - 2, T - 2);
     g.fillStyle = color('--acento-2');
     g.fillRect(comida.x * T + 4, comida.y * T + 4, T - 8, T - 8);
     if (fin || pausa) {
-      g.fillStyle = color('--fg');
+      g.fillStyle = color('--texto');
       g.font = '600 16px ' + color('--fuente');
       g.textAlign = 'center';
-      g.fillText(fin ? 'fin de partida' : 'pausa', cv.width / 2, cv.height / 2);
+      g.fillText(fin ? tr('snake.fin') : tr('juego.pausa'), cv.width / 2, cv.height / 2);
     }
   }
 
@@ -160,24 +160,24 @@ APPS.serpiente = body => {
 // Procesos del monitor: las tecnologías de "sobre mí" (.tecnologias), agrupadas. Sin porcentajes a propósito.
 function filasProcesos() {
   let pid = 1200;
-  return [...T('sobre').content.querySelectorAll('.tecnologias dt')].flatMap(dt =>
-    dt.nextElementSibling.textContent.split('·').map(t => `<tr><td>${pid++}</td><td>${t.trim()}</td><td>${dt.textContent}</td><td class="activo">en ejecución</td></tr>`)).join('');
+  return [...plantilla('sobre').querySelectorAll('.tecnologias dt')].flatMap(dt =>
+    dt.nextElementSibling.textContent.split('·').map(t => `<tr><td>${pid++}</td><td>${t.trim()}</td><td>${dt.textContent}</td><td class="activo">${tr('mon.ejecucion')}</td></tr>`)).join('');
 }
 
 // ---------- Monitor del sistema: rendimiento real de este navegador y procesos (habilidades) ----------
 APPS.monitor = body => {
-  body.innerHTML = `<div class="pestanas" role="tablist" aria-label="Vistas del monitor">
-      <button role="tab" id="tab-rend" aria-controls="pan-rend" aria-selected="true">Rendimiento</button>
-      <button role="tab" id="tab-proc" aria-controls="pan-proc" aria-selected="false" tabindex="-1">Procesos</button>
+  body.innerHTML = `<div class="pestanas" role="tablist" data-i18n-attr="aria-label:mon.vistas" aria-label="Vistas del monitor">
+      <button role="tab" id="tab-rend" aria-controls="pan-rend" aria-selected="true" data-i18n="mon.rend">Rendimiento</button>
+      <button role="tab" id="tab-proc" aria-controls="pan-proc" aria-selected="false" tabindex="-1" data-i18n="mon.proc">Procesos</button>
     </div>
     <div role="tabpanel" id="pan-rend" aria-labelledby="tab-rend">
-      <canvas width="440" height="110" aria-label="Gráfica de cuadros por segundo"></canvas>
+      <canvas width="440" height="110" data-i18n-attr="aria-label:mon.grafica" aria-label="Gráfica de cuadros por segundo"></canvas>
       <dl class="sys mon"></dl>
-      <p class="muted">Datos reales de tu navegador. Se actualiza cada segundo. La latencia mide la respuesta de este mismo sitio.</p>
+      <p class="muted" data-i18n="mon.nota-rend">Datos reales de tu navegador. Se actualiza cada segundo. La latencia mide la respuesta de este mismo sitio.</p>
     </div>
     <div role="tabpanel" id="pan-proc" aria-labelledby="tab-proc" hidden>
-      <table class="tabla procesos"><thead><tr><th>PID</th><th>proceso</th><th>grupo</th><th>estado</th></tr></thead><tbody>${filasProcesos()}</tbody></table>
-      <p class="nota">Cada proceso es una tecnología que uso. Sin porcentajes: lo que sé hacer con ellas se ve en el centro de software.</p>
+      <table class="tabla procesos"><thead><tr><th data-i18n="mon.pid">PID</th><th data-i18n="mon.proceso">proceso</th><th data-i18n="mon.grupo">grupo</th><th data-i18n="mon.estado">estado</th></tr></thead><tbody>${filasProcesos()}</tbody></table>
+      <p class="nota" data-i18n="mon.nota-proc">Cada proceso es una tecnología que uso. Sin porcentajes: lo que sé hacer con ellas se ve en el centro de software.</p>
     </div>`;
   // Pestañas: clic o flechas izquierda/derecha.
   const tabs = [...body.querySelectorAll('[role=tab]')];
@@ -193,11 +193,12 @@ APPS.monitor = body => {
     t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') elegir(tabs[(i + 1) % 2]); };
   });
   const cv = body.querySelector('canvas'), g = cv.getContext('2d'), dl = body.querySelector('.mon');
+  const ETQ = { 'FPS': 'FPS', 'memoria JS': 'mon.memoria', 'conexión': 'mon.conexion', 'latencia a este sitio': 'mon.latencia', 'batería': 'mon.bateria', 'sesión': 'ajustes.sesion' };
   const filas = ['FPS', 'memoria JS', 'conexión', 'latencia a este sitio', 'batería', 'sesión'];
   const valores = {};
   for (const f of filas) {
     const dt = document.createElement('dt'), dd = document.createElement('dd');
-    dt.textContent = f; dd.textContent = '…';
+    dt.textContent = tr(ETQ[f]); dt.dataset.i18n = ETQ[f]; dd.textContent = '…';
     dl.append(dt, dd);
     valores[f] = dd;
   }
@@ -222,12 +223,12 @@ APPS.monitor = body => {
   const latenciaTimer = setInterval(medir, 5000);
 
   navigator.getBattery?.().then(b => {
-    const pintarBateria = () => { valores['batería'].textContent = Math.round(b.level * 100) + '%' + (b.charging ? ' · cargando' : ''); };
+    const pintarBateria = () => { valores['batería'].textContent = Math.round(b.level * 100) + '%' + (b.charging ? ' · ' + tr('mon.cargando') : ''); };
     pintarBateria();
     b.addEventListener('levelchange', pintarBateria);
     b.addEventListener('chargingchange', pintarBateria);
-  }).catch(() => { valores['batería'].textContent = 'no disponible'; });
-  if (!navigator.getBattery) valores['batería'].textContent = 'no disponible';
+  }).catch(() => { valores['batería'].textContent = tr('sys.nd'); });
+  if (!navigator.getBattery) valores['batería'].textContent = tr('sys.nd');
 
   function actualizar() {
     if (!body.isConnected) return clearInterval(tiempo);
@@ -236,10 +237,10 @@ APPS.monitor = body => {
     valores['FPS'].textContent = cuadros + ' fps';
     cuadros = 0;
     const m = performance.memory;
-    valores['memoria JS'].textContent = m ? (m.usedJSHeapSize / 1048576).toFixed(1) + ' MB' : 'no disponible en este navegador';
+    valores['memoria JS'].textContent = m ? (m.usedJSHeapSize / 1048576).toFixed(1) + ' MB' : tr('mon.mem-no');
     const c = navigator.connection;
-    valores['conexión'].textContent = (navigator.onLine ? 'en línea' : 'sin conexión') + (c?.effectiveType ? ' · ' + c.effectiveType : '');
-    valores['latencia a este sitio'].textContent = latencia ?? 'midiendo…';
+    valores['conexión'].textContent = (navigator.onLine ? tr('mon.en-linea') : tr('mon.sin-conexion')) + (c?.effectiveType ? ' · ' + c.effectiveType : '');
+    valores['latencia a este sitio'].textContent = latencia ?? tr('mon.midiendo');
     valores['sesión'].textContent = dur(performance.now() / 1000 | 0);
     dibujarGrafica();
   }

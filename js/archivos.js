@@ -1,4 +1,5 @@
-// Archivos: sistema de archivos virtual del escritorio y el explorador que lo muestra.
+// Archivos: sistema de archivos virtual del escritorio (carpetas, programas y documentos del sistema).
+// El explorador está en explorador.js y la gestión de archivos del usuario en gestion.js.
 // Cada entrada es una carpeta (tiene "hijos"), un archivo que abre una app (tpl),
 // un proyecto que abre el centro de software (proyecto), un texto (texto) o una acción: "vcard" (tarjeta).
 
@@ -58,11 +59,19 @@ const correoDeContacto = () => datoDeContacto('a[href^="mailto:"]').replace(/^ma
 const telefonoDeContacto = () => datoDeContacto('a[href^="tel:"]').replace(/^tel:/, '');
 
 // Documentos, y los mismos archivos como accesos directos en la carpeta principal (la que ve la terminal al abrir).
+// fijo: true marca los archivos del sistema; no se pueden renombrar, mover a la papelera ni editar.
 const DOCUMENTOS = {
-  'sobre-mi.md':      { icon: 'sobre', tpl: 'sobre' },
-  'habilidades.tree': { icon: 'chip', tpl: 'habilidades' },
-  'cv.pdf':           { icon: 'pdf', tpl: 'cv' },
-  'contacto.vcf':     { icon: 'mail', tpl: 'contacto', texto: () => contactoTexto() },
+  'sobre-mi.md':      { icon: 'sobre', tpl: 'sobre', fijo: true },
+  'habilidades.tree': { icon: 'chip', tpl: 'habilidades', fijo: true },
+  'cv.pdf':           { icon: 'pdf', tpl: 'cv', fijo: true },
+  'contacto.vcf':     { icon: 'mail', tpl: 'contacto', texto: () => contactoTexto(), fijo: true },
+};
+const JUEGOS = {
+  'tetris':    { icon: 'tetris', tpl: 'tetris' },
+  '2048':      { icon: 'tile', tpl: '2048' },
+  'pong':      { icon: 'pong', tpl: 'pong' },
+  'serpiente': { icon: 'snake', tpl: 'serpiente' },
+  'buscaminas': { icon: 'mine', tpl: 'buscaminas' },
 };
 const PROGRAMAS = {
   'navegador':    { icon: 'globe', tpl: 'navegador' },
@@ -76,6 +85,7 @@ const PROGRAMAS = {
   'lienzo':       { icon: 'paint', tpl: 'lienzo' },
   'sistema.cfg':  { icon: 'settings', tpl: 'sistema' },
   'atajos.txt':   { icon: 'keyboard', tpl: 'atajos' },
+  'Juegos':       { hijos: JUEGOS },
 };
 const FS = {
   Documentos: { hijos: DOCUMENTOS },
@@ -103,13 +113,13 @@ function descargarVcard() {
   const telefono = telefonoDeContacto().replace(/^\+/, '');
   const texto = [
     'BEGIN:VCARD', 'VERSION:3.0',
-    'FN:Matthew Garay', 'ORG:Soporte de TI',
-    'TITLE:Ingeniero en Sistemas Computacionales',
+    'FN:Matthew Garay', 'ORG:' + tr('vcard.org'),
+    'TITLE:' + tr('vcard.titulo'),
     correo ? `EMAIL;TYPE=INTERNET:${correo}` : null,
     telefono ? `TEL;TYPE=CELL:+${telefono}` : null,
     'URL:https://github.com/Matthew-Garay',
     'URL:https://linkedin.com/in/matthewgarayperez',
-    'NOTE:Ingeniero en Sistemas Computacionales (egresado de TESCo)',
+    'NOTE:' + tr('vcard.nota'),
     'END:VCARD',
   ].filter(Boolean).join('\r\n');
   const url = URL.createObjectURL(new Blob([texto], { type: 'text/vcard' }));
@@ -121,63 +131,64 @@ function descargarVcard() {
 const hayCv = () => fetch('assets/cv.pdf', { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false);
 
 async function descargarCv() {
-  if (!(await hayCv())) return notificar('El CV en PDF está en preparación. Mientras tanto, mira cv.txt o LinkedIn.');
+  if (!(await hayCv())) return notificar(tr('cv.preparacion'));
   descargarArchivo('assets/cv.pdf', 'Matthew-Garay-CV.pdf');
-  notificar('Descargando el CV…');
+  notificar(tr('cv.descargando'));
 }
 
 // Tarjeta de contacto en texto (cat contacto.vcf).
 function contactoTexto() {
   return [
     'MATTHEW GARAY',
-    'Ingeniero en Sistemas Computacionales · Auxiliar de soporte de TI',
+    tr('boot.rol'),
     '',
-    'correo     ' + correoDeContacto(),
-    'teléfono   ' + telefonoDeContacto().replace(/^tel:/, '').replace(/^\+52/, ''),
+    tr('hire.l.correo').padEnd(11) + correoDeContacto(),
+    tr('hire.l.telefono').padEnd(11) + telefonoDeContacto().replace(/^tel:/, '').replace(/^\+52/, ''),
     'linkedin   linkedin.com/in/matthewgarayperez',
     'github     github.com/Matthew-Garay',
     '',
-    'Para guardarla en tus contactos: abrir contacto.vcf',
+    tr('contacto.guardar'),
   ].join('\n');
 }
 
 // Resumen del CV en texto (cat cv.txt). Se arma con el contenido de "sobre mí" y los proyectos destacados.
 function cvTexto() {
-  const sobre = T('sobre').content;
+  const sobre = plantilla('sobre');
   const txt = el => el.textContent.trim().replace(/\s+/g, ' ');
   const tec = [...sobre.querySelectorAll('.tecnologias dt')].map(dt => `  ${txt(dt).padEnd(18)}${txt(dt.nextElementSibling)}`);
   return [
     'MATTHEW GARAY',
     txt(sobre.querySelector('.hero-etiqueta')),
     `${txt(sobre.querySelectorAll('.ficha dd')[1])} · ${correoDeContacto()} · linkedin.com/in/matthewgarayperez`,
-    '', 'FORMACIÓN', '  ' + txt(sobre.querySelector('.ficha dd')),
-    '', 'EXPERIENCIA', '  ' + txt(sobre.querySelector('.puesto strong')),
+    '', tr('cv.txt.formacion'), '  ' + txt(sobre.querySelector('.ficha dd')),
+    '', tr('cv.txt.experiencia'), '  ' + txt(sobre.querySelector('.puesto strong')),
     ...[...sobre.querySelectorAll('.puesto li')].map(li => '  - ' + txt(li)),
-    '', 'PROYECTOS DESTACADOS',
-    ...PROYECTOS.filter(p => p.destacado).map(p => `  - ${p.nombre} (${p.stack}): ${p.resumen}`),
+    '', tr('cv.txt.proyectos'),
+    ...PROYECTOS.filter(p => p.destacado).map(p => `  - ${nombreDe(p)} (${stackDe(p)}): ${STR['res.' + p.id] ? tr('res.' + p.id) : p.resumen}`),
     '', 'STACK', ...tec,
-    '', 'CV completo en PDF: abrir cv.pdf',
+    '', tr('cv.txt.pdf'),
   ].join('\n');
 }
 
 // Visor de documentos: muestra assets/cv.pdf dentro de la ventana, o un aviso si aún no está subido.
 APPS.visor = async body => {
-  body.innerHTML = '<p class="muted">Abriendo cv.pdf…</p>';
+  body.innerHTML = '<p class="muted" data-i18n="visor.abriendo">Abriendo cv.pdf…</p>';
   if (await hayCv()) {
     body.innerHTML = `<div class="visor">
-      <p class="acciones visor-barra"><button class="btn primario" data-cv>Descargar PDF</button>
-        <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">Abrir en otra pestaña</a></p>
-      <iframe src="assets/cv.pdf" title="CV de Matthew Garay"></iframe></div>`;
+      <p class="acciones visor-barra"><button class="btn primario" data-cv data-i18n="visor.descargar">Descargar PDF</button>
+        <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener" data-i18n="visor.pestana">Abrir en otra pestaña</a></p>
+      <iframe src="assets/cv.pdf" data-i18n-attr="title:visor.titulo" title="CV de Matthew Garay"></iframe></div>`;
   } else {
     body.innerHTML = `<div class="visor-vacio">${ICONO('pdf')}
-      <h3>CV en preparación</h3>
-      <p class="muted">La versión en PDF llega pronto. Mientras tanto, mi experiencia está en LinkedIn y el resumen en cv.txt.</p>
-      <p class="acciones"><a class="btn primario" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener">Abrir LinkedIn</a>
-        <button class="btn" data-abrir-terminal="cat cv.txt">Ver cv.txt</button></p></div>`;
+      <h3 data-i18n="visor.prep-titulo">CV en preparación</h3>
+      <p class="muted" data-i18n="visor.prep-texto">La versión en PDF llega pronto. Mientras tanto, mi experiencia está en LinkedIn y el resumen en cv.txt.</p>
+      <p class="acciones"><a class="btn primario" href="https://linkedin.com/in/matthewgarayperez" target="_blank" rel="noopener" data-i18n="visor.linkedin">Abrir LinkedIn</a>
+        <button class="btn" data-abrir-terminal="cat cv.txt" data-i18n="visor.ver-txt">Ver cv.txt</button></p></div>`;
   }
+  traducir(body);
 };
 
-const APPS_DE_PROGRAMA = ['navegador', 'terminal', 'notas', 'calculadora', 'serpiente', 'monitor', 'actividad', 'buscaminas', 'lienzo', 'sistema', 'atajos'];
+const APPS_DE_PROGRAMA = ['navegador', 'terminal', 'notas', 'calculadora', 'serpiente', 'monitor', 'actividad', 'buscaminas', 'lienzo', 'sistema', 'atajos', 'tetris', '2048', 'pong'];
 const tipoDe = e => e.hijos ? tr('exp.tipo.carpeta')
   : e.tpl === 'cv' ? 'PDF'
   : e.proyecto ? tr('exp.tipo.proyecto')
@@ -186,99 +197,6 @@ const tipoDe = e => e.hijos ? tr('exp.tipo.carpeta')
   : APPS_DE_PROGRAMA.includes(e.tpl) ? tr('exp.tipo.programa')
   : tr('exp.tipo.documento');
 
-APPS.explorador = body => {
-  body.innerHTML = `<div class="exp">
-      <div class="exp-barra">
-        <button class="btn" data-act="atras" data-i18n-attr="aria-label:exp.atras;title:exp.atras" aria-label="Atrás">‹</button>
-        <button class="btn" data-act="arriba" data-i18n-attr="aria-label:exp.arriba;title:exp.arriba" aria-label="Subir a la carpeta de arriba">↑</button>
-        <div class="ruta" aria-live="polite"></div>
-      </div>
-      <nav class="exp-acc" data-i18n-attr="aria-label:exp.acceso">
-        <span class="muted" data-i18n="exp.acceso">Accesos rápidos</span>
-        <button class="btn" data-rapido="cv.pdf">cv.pdf</button>
-        <button class="btn" data-rapido="Proyectos">Proyectos</button>
-        <button class="btn" data-rapido="contacto.vcf">contacto.vcf</button>
-      </nav>
-      <div class="exp-cuerpo">
-        <div class="exp-grid" role="listbox" aria-label="Contenido de la carpeta"></div>
-        <aside class="exp-info" aria-live="polite"></aside>
-      </div>
-      <div class="exp-estado"></div>
-    </div>`;
-  const grid = body.querySelector('.exp-grid'), info = body.querySelector('.exp-info');
-  const rutaEl = body.querySelector('.ruta'), estado = body.querySelector('.exp-estado');
-  let ruta = [], historial = [];
-
-  function pintar() {
-    const nodo = nodoEn(ruta);
-    rutaEl.textContent = '~' + ruta.map(n => '/' + n).join('');
-    grid.replaceChildren();
-    info.replaceChildren();
-    const nombres = Object.keys(nodo.hijos);
-    estado.textContent = nombres.length + ' ' + tr(nombres.length === 1 ? 'exp.elemento' : 'exp.elementos');
-    if (!nombres.length) {
-      grid.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('exp.vacia') }));
-      return;
-    }
-    for (const nombre of nombres) {
-      const e = nodo.hijos[nombre];
-      const b = document.createElement('button');
-      b.className = 'exp-item';
-      b.setAttribute('role', 'option');
-      b.innerHTML = ICONO(e.hijos ? 'folder' : e.icon) + '<span></span>';
-      b.querySelector('span').textContent = nombre;
-      b.addEventListener('click', () => {
-        grid.querySelectorAll('.exp-item.sel').forEach(i => i.classList.remove('sel'));
-        b.classList.add('sel');
-        mostrarInfo(nombre, e);
-      });
-      b.addEventListener('dblclick', () => abrir(nombre, e));
-      b.addEventListener('keydown', ev => { if (ev.key === 'Enter') abrir(nombre, e); });
-      grid.append(b);
-    }
-  }
-
-  function mostrarInfo(nombre, e) {
-    const filas = [[tr('exp.tipo'), tipoDe(e)]];
-    if (e.hijos) filas.push([tr('exp.contiene'), Object.keys(e.hijos).length + ' ' + tr('exp.elementos')]);
-    if (e.proyecto) filas.push([tr('exp.abre'), tr('exp.abre.ficha')]);
-    if (e.texto) filas.push([tr('exp.abre'), tr('exp.abre.cat')]);
-    if (e.accion === 'vcard') filas.push([tr('atajos.accion'), tr('exp.accion.vcard')]);
-    if (e.tpl) filas.push([tr('exp.abre'), tr('exp.abre.ventana')]);
-    const h3 = document.createElement('h3');
-    h3.textContent = nombre;
-    const dl = document.createElement('dl');
-    dl.className = 'ficha';
-    for (const [k, v] of filas) {
-      const dt = document.createElement('dt'), dd = document.createElement('dd');
-      dt.textContent = k; dd.textContent = v;
-      dl.append(dt, dd);
-    }
-    info.replaceChildren(h3, dl, Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('exp.doble') }));
-  }
-
-  function abrir(nombre, e) {
-    if (e.hijos) { historial.push([...ruta]); ruta = [...ruta, nombre]; return pintar(); }
-    if (e.tpl) return openWin(T(e.tpl));
-    if (e.accion === 'vcard') return descargarVcard();
-    if (e.proyecto) return abrirProyecto(e.proyecto);
-    if (e.texto) return openWin(T('terminal')).api?.run('cat ' + nombre);
-  }
-
-  body.querySelector('[data-act="atras"]').onclick = () => { if (historial.length) { ruta = historial.pop(); pintar(); } };
-  body.querySelector('[data-act="arriba"]').onclick = () => { if (ruta.length) { historial.push([...ruta]); ruta = ruta.slice(0, -1); pintar(); } };
-  // Accesos rápidos: cv.pdf, la carpeta de proyectos y la tarjeta de contacto.
-  body.querySelector('.exp-acc').onclick = e => {
-    const b = e.target.closest('[data-rapido]');
-    if (!b) return;
-    const nombre = b.dataset.rapido;
-    if (nombre === 'Proyectos') { historial.push([...ruta]); ruta = ['Proyectos']; return pintar(); }
-    abrir(nombre, FS[nombre]);
-  };
-  pintar();
-  // Al cambiar de idioma se vuelve a dibujar la carpeta (las etiquetas fijas ya las traduce traducir()).
-  return { idioma: () => { pintar(); info.replaceChildren(); } };
-};
 
 // Botones delegados (las ventanas se crean al abrirlas): descargar el CV y ejecutar algo en la terminal.
 document.addEventListener('click', e => {

@@ -349,3 +349,37 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .pestanas [aria-selected="true"] { background: var(--resalte); color: var(--texto); }
 .procesos td:first-child { font-family: var(--mono); color: var(--texto2); }
 .procesos .activo { color: var(--ok); }
+
+/* Juegos (Tetris, 2048, Pong) */
+.juego { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.juego-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; width: 100%; max-width: 520px; font-size: 13px; color: var(--texto2); }
+.juego-top b { color: var(--texto); font-weight: 700; }
+.juego-main { display: flex; gap: 14px; align-items: flex-start; justify-content: center; }
+.juego-lado { display: flex; flex-direction: column; gap: 10px; align-items: center; font-size: 13px; }
+.juego-lado p { margin: 0; }
+.juego canvas { border-radius: var(--radio); background: var(--app-fondo); }
+.tetris .tab { width: 200px; height: 400px; }
+.tetris .sig { width: 80px; height: 80px; }
+.juego-botones { display: grid; grid-template-columns: repeat(5, 44px); gap: 6px; }
+.juego-botones button { height: 38px; border-radius: 8px; border: 1px solid var(--linea); background: var(--app); color: var(--texto); font: inherit; cursor: pointer; }
+.juego-botones button:hover, .juego-botones button:focus-visible { background: var(--resalte); outline: none; }
+.juego-ayuda { margin: 0; font-size: 12px; text-align: center; max-width: 440px; }
+.juego-msg { margin: 0; min-height: 1.3em; font-size: 13px; text-align: center; }
+.pong canvas { width: 100%; max-width: 480px; height: auto; }
+.j2048 { max-width: 340px; }
+.j2048-tab { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; box-sizing: border-box; padding: 8px; aspect-ratio: 1; background: #bbada0; border-radius: 10px; }
+.j2048-celda { display: grid; place-items: center; border-radius: 6px; font-weight: 700; user-select: none; transition: background .12s; }
+
+/* Explorador: barra de acciones, nombre de archivo y editor de texto */
+.exp-herr { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.exp-herr .btn { padding: 5px 10px; font-size: 12.5px; }
+.exp-herr .btn:disabled { opacity: .45; cursor: default; }
+.exp-nombre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; padding: 10px; background: var(--app); border-radius: var(--radio); }
+.exp-nombre label { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 180px; font-size: 13px; }
+.exp-nombre input { flex: 1; min-width: 0; padding: 7px 10px; font: inherit; font-size: 13px; color: var(--texto); background: var(--app-fondo); border: 1px solid var(--linea); border-radius: 8px; }
+.exp-nombre input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.exp-aviso { color: var(--texto); }
+.editor { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 360px; }
+.editor-barra { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.editor-texto { flex: 1; width: 100%; min-height: 320px; box-sizing: border-box; padding: 12px; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--texto); background: var(--app-fondo); border: 1px solid var(--linea); border-radius: var(--radio); resize: none; }
+.editor-texto:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }

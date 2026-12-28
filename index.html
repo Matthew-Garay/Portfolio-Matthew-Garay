@@ -69,9 +69,9 @@
 <div class="fondo" aria-hidden="true"><svg class="ondas" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 220C180 160 360 280 560 230S900 120 1100 190 1340 260 1440 220V320H0z"/><path d="M0 270C220 230 420 320 640 285S1000 210 1220 265 1380 300 1440 290V320H0z"/></svg></div>
 
 <!-- EDITA AQUÍ: cada <template> es una app del escritorio. data-title = nombre en el dock, la vista y la ventana.
-     data-icon: sobre, code, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard.
+     data-icon: sobre, code, doc, nota, folder, pulse, chip, pdf, mail, terminal, globe, calc, snake, mine, paint, monitor, settings, keyboard, tetris, tile (2048), pong.
      data-app: navegador, explorador, terminal, notas, calculadora, serpiente, monitor, buscaminas, lienzo,
-               ajustes, actividad, atajos, centro (proyectos), visor (cv.pdf), contacto (formulario) (cada una tiene su código en js/).
+               ajustes, actividad, atajos, centro (proyectos), visor (cv.pdf), contacto (formulario), tetris, 2048, pong, editor (oculta: la abre el explorador). Cada una tiene su código en js/.
      data-w: ancho de la ventana en px.
      Textos traducibles: data-i18n="clave" (texto), data-i18n-html (con etiquetas), data-i18n-attr="atributo:clave" (atributos). Claves en js/i18n.js.
      Los proyectos se editan en PROYECTOS (js/archivos.js); estudios y trabajo del calendario en TRAYECTORIA (js/barra.js). -->
@@ -89,7 +89,7 @@
   </header>
   <dl class="ficha">
     <dt data-i18n="sobre.estudia">estudia</dt><dd data-i18n="sobre.estudia.valor">Ingeniería en Sistemas Computacionales · TESCo (egresado)</dd>
-    <dt data-i18n="sobre.ubicacion">ubicación</dt><dd>Tecámac, Estado de México</dd>
+    <dt data-i18n="sobre.ubicacion">ubicación</dt><dd data-i18n="sobre.ubicacion.valor">Tecámac, Estado de México</dd>
   </dl>
   <p data-i18n="sobre.perfil">Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.</p>
   <h3 data-i18n="sobre.experiencia">Experiencia</h3>
@@ -113,7 +113,7 @@
 <template id="actividad" data-title="github.log" data-icon="pulse" data-app="actividad" data-w="640"></template>
 
 <template id="habilidades" data-title="habilidades.tree" data-icon="chip">
-  <pre class="arbol">habilidades/
+  <pre class="arbol" data-i18n="hab.arbol">habilidades/
 ├── desarrollo/       Java · Python · C · C# · PHP · TypeScript · React · Node.js · HTML · CSS
 ├── bases-de-datos/   MySQL · SQL Server
 └── infraestructura/  Windows · Linux · PowerShell · redes · Git · soporte técnico</pre>
@@ -176,6 +176,11 @@
 <template id="lienzo" data-title="lienzo" data-icon="paint" data-app="lienzo" data-w="620"></template>
 <template id="sistema" data-title="sistema.cfg" data-icon="settings" data-app="ajustes" data-w="480"></template>
 <template id="atajos" data-title="atajos.txt" data-icon="keyboard" data-app="atajos" data-w="620"></template>
+<template id="tetris" data-title="tetris" data-icon="tetris" data-app="tetris" data-w="430"></template>
+<template id="2048" data-title="2048" data-icon="tile" data-app="2048" data-w="400"></template>
+<template id="pong" data-title="pong" data-icon="pong" data-app="pong" data-w="520"></template>
+<!-- Editor de texto: no aparece en el dock ni en Actividades; lo abre el explorador de archivos. -->
+<template id="editor" data-title="editor" data-icon="nota" data-app="editor" data-w="560" data-oculta></template>
 
 <header id="top">
   <button id="actividades" class="top-btn" aria-haspopup="true" aria-expanded="false" data-i18n-attr="title:top.actividades.title"><span class="top-marca" data-marca aria-hidden="true"></span><span data-i18n="top.actividades">Actividades</span></button>
@@ -229,8 +234,11 @@
 <script src="js/iconos.js"></script>
 <script src="js/escritorio.js"></script>
 <script src="js/archivos.js"></script>
+<script src="js/gestion.js"></script>
+<script src="js/explorador.js"></script>
 <script src="js/navegador.js"></script>
 <script src="js/programas.js"></script>
+<script src="js/juegos.js"></script>
 <script src="js/github.js"></script>
 <script src="js/apps.js"></script>
 <script src="js/contacto.js"></script>
