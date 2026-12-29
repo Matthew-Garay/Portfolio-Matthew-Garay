@@ -143,7 +143,7 @@ function contactoTexto() {
     tr('boot.rol'),
     '',
     tr('hire.l.correo').padEnd(11) + correoDeContacto(),
-    tr('hire.l.telefono').padEnd(11) + telefonoDeContacto().replace(/^tel:/, '').replace(/^\+52/, ''),
+    ...(telefonoDeContacto() ? [tr('hire.l.telefono').padEnd(11) + telefonoDeContacto().replace(/^\+52/, '')] : []),
     'linkedin   linkedin.com/in/matthewgarayperez',
     'github     github.com/Matthew-Garay',
     '',

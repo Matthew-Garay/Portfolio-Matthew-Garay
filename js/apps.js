@@ -288,7 +288,7 @@ APPS.terminal = body => {
           [tr('hire.l.modalidad'), DISPONIBILIDAD.modalidad],
           [tr('hire.l.respuesta'), DISPONIBILIDAD.respuesta],
           [tr('hire.l.correo'), correo],
-          [tr('hire.l.telefono'), telefonoTexto()],
+          ...(telefonoTexto() ? [[tr('hire.l.telefono'), telefonoTexto()]] : []),
           ['linkedin', DISPONIBILIDAD.linkedin],
           ['github', 'github.com/Matthew-Garay'],
           ['cv', tr('hire.cv-valor')],
