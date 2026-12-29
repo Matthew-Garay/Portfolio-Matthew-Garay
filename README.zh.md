@@ -45,7 +45,7 @@ python -m http.server 8000
 | **六种语言** | 西班牙语、英语、葡萄牙语、法语、简体中文和印地语。可在顶部栏或*设置*中选择。选择会保存在浏览器中，并更新 `<html lang>`。 |
 | **桌面** | 可拖动、调整大小、最小化、最大化、关闭的窗口，并可贴靠到半个屏幕（`Ctrl+Alt+Shift+←/→`）。程序坞、壁纸、右键菜单和通知。 |
 | **活动与启动器** | `Ctrl+Esc` 或 `Ctrl+K` 打开活动视图，用于搜索应用和文件。 |
-| **联系** | 三步表单：需要什么（工作机会、自由职业项目、IT 支持、合作），你的姓名和回复方式（邮件、LinkedIn 或 WhatsApp），然后填写带有建议模板的消息。备用方案是 `mailto:`，并提供复制邮箱的按钮。 |
+| **联系** | 联系窗口，包含邮箱、LinkedIn 和 GitHub 链接，并可下载 vCard 名片。写消息会打开一个独立应用**发送消息**（有自己的窗口和 Dock 图标）：三步表单，包括你需要什么（工作机会、自由职业项目、IT 支持、合作）、你的姓名和回复方式（邮件、LinkedIn 或 WhatsApp），然后填写带有建议模板的消息。备用方案是 `mailto:`，并提供复制邮箱的按钮。 |
 | **GitHub 浏览器** | 地址栏支持后退、前进、刷新和主页，并带有标签页。显示个人资料、支持即时搜索和语言筛选的仓库列表，以及每个仓库的 README 和文件列表。仅显示公开数据。 |
 | **监视器** | 真实的浏览器性能（FPS、内存、连接、延迟、电池）和真实的 GitHub 数据（公开仓库、星标、关注者）。 |
 | **文件** | 带有关于我、项目、Skills 和联系路径的资源管理器。文本文档可预览；PDF 显示提示。支持右键菜单和键盘快捷键。 |
@@ -77,7 +77,7 @@ node --test test/
 | 所有界面文字（六种语言） | `js/i18n.js`：每个键一行，顺序为 es、en、pt、fr、zh、hi |
 | 项目 | `js/archivos.js` 中的 `PROYECTOS` |
 | 表单消息和模板 | `js/i18n.js` 中的 `form.*` 键；逻辑在 `js/contacto.js` |
-| 联系方式 | `index.html` 中 `#contacto` 模板里的链接 |
+| 联系方式 | `index.html` 中 `#contacto` 模板里的链接；消息表单位于 `#formulario` 模板 |
 | 应用 | `index.html` 中的每个 `<template>` 都是一个应用：`data-title`、`data-icon`、`data-app` |
 | 颜色和主题 | `css/tema.css` |
 | 简历 | 将 PDF 放在 `assets/cv.pdf`。没有该文件时，查看器会显示“简历准备中”。 |
@@ -101,7 +101,7 @@ js/github.js          GitHub 数据，缓存 5 分钟
 js/apps.js            软件中心、终端、扫雷、画布和设置
 js/programas.js       计算器、便签、贪吃蛇和监视器
 js/juegos.js          俄罗斯方块、2048 和乒乓球
-js/contacto.js        三步联系表单；mailto: 或 Web3Forms
+js/contacto.js        联系窗口和三步消息表单；mailto: 或 Web3Forms
 js/boot.js            启动画面（每个会话一次）
 test/                 Node 测试
 assets/               截图、封面图和简历（可选）

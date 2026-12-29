@@ -45,7 +45,7 @@ Ouvrez ensuite `http://localhost:8000`. Le site a besoin d’un serveur HTTP car
 | **Six langues** | Espagnol, anglais, portugais, français, chinois simplifié et hindi. Choisissez-la dans la barre supérieure ou dans *Réglages*. Le choix est gardé dans le navigateur et `<html lang>` est mis à jour. |
 | **Bureau** | Fenêtres à déplacer, redimensionner, réduire, agrandir, fermer et ancrer à moitié de l’écran (`Ctrl+Alt+Shift+←/→`). Dock, fonds d’écran, menu contextuel et notifications. |
 | **Activités et lanceur** | `Ctrl+Esc` ou `Ctrl+K` ouvrent Activités, un moteur de recherche d’applications et de fichiers. |
-| **Contact** | Formulaire en trois étapes : ce dont vous avez besoin (offre d’emploi, projet freelance, support informatique, collaboration), votre nom et la façon de vous répondre (e-mail, LinkedIn ou WhatsApp), puis le message avec un modèle suggéré. Repli avec `mailto:` et bouton pour copier l’adresse. |
+| **Contact** | Fenêtre de contact avec les liens e-mail, LinkedIn et GitHub, et téléchargement de la carte vCard. Écrire un message ouvre une application séparée, **Envoyer un message** (avec sa propre fenêtre et son icône dans le dock) : formulaire en trois étapes avec ce dont vous avez besoin (offre d’emploi, projet freelance, support informatique, collaboration), votre nom et la façon de vous répondre (e-mail, LinkedIn ou WhatsApp), puis le message avec un modèle suggéré. Repli avec `mailto:` et bouton pour copier l’adresse. |
 | **Navigateur GitHub** | Barre d’adresse avec précédent, suivant, recharger et accueil, et onglets. Affiche le profil, la liste des dépôts avec recherche instantanée et filtre par langage, puis le README et les fichiers de chaque dépôt. Données publiques uniquement. |
 | **Moniteur** | Performances réelles du navigateur (FPS, mémoire, connexion, latence, batterie) et chiffres réels de GitHub (dépôts publics, étoiles, abonnés). |
 | **Fichiers** | Explorateur avec des chemins pour À propos, Projets, Skills et Contact. Aperçu des documents texte ; les PDF affichent un avis. Menu contextuel et raccourcis clavier. |
@@ -77,7 +77,7 @@ Ils couvrent la complétion du terminal, les règles de Tetris, les mouvements d
 | Tout le texte de l’interface (six langues) | `js/i18n.js` : une ligne par clé, dans l’ordre es, en, pt, fr, zh, hi |
 | Projets | `PROYECTOS` dans `js/archivos.js` |
 | Messages et modèles du formulaire | Clés `form.*` dans `js/i18n.js` ; la logique est dans `js/contacto.js` |
-| Coordonnées | Les liens du modèle `#contacto` dans `index.html` |
+| Coordonnées | Les liens du modèle `#contacto` dans `index.html` ; le formulaire de message est dans le modèle `#formulario` |
 | Applications | Chaque `<template>` de `index.html` est une application : `data-title`, `data-icon`, `data-app` |
 | Couleurs et thèmes | `css/tema.css` |
 | CV | Placez le PDF dans `assets/cv.pdf`. Sans ce fichier, la visionneuse affiche « CV en préparation ». |
@@ -101,7 +101,7 @@ js/github.js          données GitHub avec cache de 5 minutes
 js/apps.js            centre logiciel, terminal, démineur, canevas et réglages
 js/programas.js       calculatrice, notes, snake et moniteur
 js/juegos.js          Tetris, 2048 et Pong
-js/contacto.js        formulaire de contact en trois étapes ; mailto: ou Web3Forms
+js/contacto.js        fenêtre de contact et formulaire de message en trois étapes ; mailto: ou Web3Forms
 js/boot.js            écran de démarrage (une fois par session)
 test/                 tests Node
 assets/               captures d’écran, image de couverture et le CV (facultatif)

@@ -45,7 +45,7 @@ Depois abra `http://localhost:8000`. O site precisa de um servidor HTTP porque a
 | **Seis idiomas** | Espanhol, inglês, português, francês, chinês simplificado e hindi. Escolha na barra superior ou em *Ajustes*. A escolha fica salva no navegador e `<html lang>` é atualizado. |
 | **Área de trabalho** | Janelas que você pode arrastar, redimensionar, minimizar, maximizar, fechar e encaixar em metade da tela (`Ctrl+Alt+Shift+←/→`). Dock, papéis de parede, menu de contexto e avisos. |
 | **Atividades e lançador** | `Ctrl+Esc` ou `Ctrl+K` abrem Atividades, um buscador de apps e arquivos. |
-| **Contato** | Formulário de três passos: o que você precisa (vaga, projeto freelance, suporte de TI, colaboração), seu nome e como responder (e-mail, LinkedIn ou WhatsApp), e a mensagem com um modelo sugerido. Alternativa com `mailto:` e botão para copiar o e-mail. |
+| **Contato** | Janela de contato com links de e-mail, LinkedIn e GitHub, e download do cartão vCard. Ao escrever uma mensagem, abre-se um app separado, **Enviar mensagem** (com janela e ícone próprios no dock): formulário de três passos com o que você precisa (vaga, projeto freelance, suporte de TI, colaboração), seu nome e como responder (e-mail, LinkedIn ou WhatsApp), e a mensagem com um modelo sugerido. Alternativa com `mailto:` e botão para copiar o e-mail. |
 | **Navegador do GitHub** | Barra de endereço com voltar, avançar, recarregar e início, e abas. Mostra o perfil, a lista de repositórios com busca instantânea e filtro por linguagem, e o README e os arquivos de cada repositório. Somente dados públicos. |
 | **Monitor** | Desempenho real do navegador (FPS, memória, conexão, latência, bateria) e números reais do GitHub (repositórios públicos, estrelas, seguidores). |
 | **Arquivos** | Explorador com caminhos para Sobre mim, Projetos, Skills e Contato. Pré-visualização dos documentos de texto; os PDFs mostram um aviso. Menu de contexto e atalhos de teclado. |
@@ -77,7 +77,7 @@ Eles cobrem o autocompletar do terminal, as regras do Tetris, os movimentos do 2
 | Todo o texto da interface (seis idiomas) | `js/i18n.js`: uma linha por chave, na ordem es, en, pt, fr, zh, hi |
 | Projetos | `PROYECTOS` em `js/archivos.js` |
 | Mensagens e modelos do formulário | Chaves `form.*` em `js/i18n.js`; a lógica está em `js/contacto.js` |
-| Dados de contato | Os links do modelo `#contacto` em `index.html` |
+| Dados de contato | Os links do modelo `#contacto` em `index.html`; o formulário de mensagens está no modelo `#formulario` |
 | Apps | Cada `<template>` em `index.html` é um app: `data-title`, `data-icon`, `data-app` |
 | Cores e temas | `css/tema.css` |
 | CV | Coloque o PDF em `assets/cv.pdf`. Sem o arquivo, o visualizador mostra o aviso "CV em preparação". |
@@ -101,7 +101,7 @@ js/github.js          dados do GitHub com cache de 5 minutos
 js/apps.js            central de software, terminal, campo minado, tela e ajustes
 js/programas.js       calculadora, notas, snake e monitor
 js/juegos.js          Tetris, 2048 e Pong
-js/contacto.js        formulário de contato em três passos; mailto: ou Web3Forms
+js/contacto.js        janela de contato e formulário de mensagem em três passos; mailto: ou Web3Forms
 js/boot.js            tela de inicialização (uma vez por sessão)
 test/                 testes do Node
 assets/               capturas, imagem de capa e o CV (opcional)

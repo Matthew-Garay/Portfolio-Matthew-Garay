@@ -45,7 +45,7 @@ Then open `http://localhost:8000`. The site needs an HTTP server because some fe
 | **Six languages** | Spanish, English, Portuguese, French, Simplified Chinese and Hindi. Pick one in the top bar or in *Settings*. The choice is saved in the browser and `<html lang>` is updated. |
 | **Desktop** | Windows you can drag, resize, minimize, maximize, close and snap to half of the screen (`Ctrl+Alt+Shift+←/→`). Dock, wallpapers, context menu and notifications. |
 | **Activities and launcher** | `Ctrl+Esc` or `Ctrl+K` opens Activities, a search launcher for apps and files. |
-| **Contact** | A three-step form: what you need (job offer, freelance project, IT support, collaboration), your name and how to reply (email, LinkedIn or WhatsApp), then the message with a suggested template. Mailto fallback and a copy-email button. |
+| **Contact** | A contact window with email, LinkedIn and GitHub links and a vCard download. Writing a message opens a separate **Send message** app (its own window and dock icon): a three-step form with what you need (job offer, freelance project, IT support, collaboration), your name and how to reply (email, LinkedIn or WhatsApp), then the message with a suggested template. Mailto fallback and a copy-email button. |
 | **GitHub browser** | An address bar with back, forward, reload and home, plus tabs. Shows the profile, a repository list with instant search and a language filter, and each repository's README and file list. Only public data. |
 | **Monitor** | Real browser performance (FPS, memory, connection, latency, battery) and real GitHub figures (public repos, stars, followers). |
 | **Files** | Explorer with paths for About, Projects, Skills and Contact. Text previews for documents; PDFs show a notice. Context menu and keyboard shortcuts. |
@@ -77,7 +77,7 @@ They cover the terminal's autocomplete, the Tetris rules, the 2048 moves and the
 | All interface text (six languages) | `js/i18n.js`: one row per key, in the order es, en, pt, fr, zh, hi |
 | Projects | `PROYECTOS` in `js/archivos.js` |
 | Contact form messages and templates | `form.*` keys in `js/i18n.js`; the form logic is in `js/contacto.js` |
-| Contact details | The links in the `#contacto` template in `index.html` |
+| Contact details | The links in the `#contacto` template in `index.html`; the message form lives in the `#formulario` template |
 | Apps | Each `<template>` in `index.html` is an app: `data-title`, `data-icon`, `data-app` |
 | Colors and themes | `css/tema.css` |
 | CV | Put the PDF at `assets/cv.pdf`. Without the file, the viewer shows a "CV in preparation" message. |
@@ -101,7 +101,7 @@ js/github.js          GitHub data with a 5-minute cache
 js/apps.js            software center, terminal, minesweeper, canvas and settings
 js/programas.js       calculator, notes, snake and monitor
 js/juegos.js          Tetris, 2048 and Pong
-js/contacto.js        three-step contact form; mailto: or Web3Forms
+js/contacto.js        contact window (links, vCard) and the three-step message form; mailto: or Web3Forms
 js/boot.js            boot screen (once per browser session)
 test/                 Node tests
 assets/               screenshots, cover image and the (optional) CV
