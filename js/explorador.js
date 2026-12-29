@@ -120,7 +120,22 @@ APPS.explorador = body => {
       dt.textContent = k; dd.textContent = v;
       dl.append(dt, dd);
     }
-    info.replaceChildren(h3, dl, Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('exp.doble') }));
+    info.replaceChildren(h3, dl, vistaPrevia(nombre, e), Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('exp.doble') }));
+  }
+
+  // Vista previa de los documentos de texto (primeros 600 caracteres). Los PDF muestran un aviso, no se incrustan aquí.
+  function vistaPrevia(nombre, e) {
+    if (/\.pdf$/i.test(nombre)) return Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('exp.vista-pdf') });
+    if (e.hijos) return null;
+    // Los documentos de texto dan su contenido con texto(); sobre-mi.md lo toma de su plantilla.
+    const t = e.texto ? String(e.texto() || '')
+      : (e.tpl && /\.md$/i.test(nombre) ? plantilla(e.tpl).textContent.split('\n').map(l => l.trim()).filter(Boolean).join('\n') : '');
+    if (!t) return null;
+    const bloque = document.createElement('div');
+    bloque.append(
+      Object.assign(document.createElement('p'), { className: 'muted', textContent: tr('exp.vista') }),
+      Object.assign(document.createElement('pre'), { className: 'vista-previa', textContent: t.length > 600 ? t.slice(0, 600) + '…' : t }));
+    return bloque;
   }
 
   function irA(nueva) {

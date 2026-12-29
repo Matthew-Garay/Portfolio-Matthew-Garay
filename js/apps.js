@@ -362,7 +362,12 @@ APPS.terminal = body => {
     cls: () => { out.textContent = ''; },
   };
   // Alias en inglés, como en la mayoría de terminales.
-  Object.assign(CMDS, { help: CMDS.ayuda, contact: CMDS.contacto, clear: CMDS.cls, open: CMDS.abrir, projects: CMDS.proyectos, date: CMDS.fecha, echo: CMDS.eco });
+  // github abre mi perfil en el navegador de Matthew OS; repos es el alias corto de "gh repos".
+  Object.assign(CMDS, {
+    help: CMDS.ayuda, contact: CMDS.contacto, clear: CMDS.cls, open: CMDS.abrir, projects: CMDS.proyectos, date: CMDS.fecha, echo: CMDS.eco,
+    repos: () => CMDS.gh('repos'),
+    github: () => { openWin(T('navegador')).api?.go(`https://github.com/${GH_USUARIO}`); return tr('term.github-abriendo'); },
+  });
 
   // Ejecuta una línea de comando: la usa el formulario y también el atajo Ctrl+Alt+H.
   function ejecutar(linea) {
@@ -602,12 +607,17 @@ APPS.ajustes = body => {
       <fieldset class="opciones"><legend data-i18n="ajustes.tema">Tema</legend>
         <label><input type="radio" name="tema" value="oscuro"> <span data-i18n="ajustes.oscuro">Oscuro</span></label>
         <label><input type="radio" name="tema" value="claro"> <span data-i18n="ajustes.claro">Claro</span></label>
+        <label><input type="radio" name="tema" value="clasico"> <span data-i18n="ajustes.clasico">Ubuntu clásico</span></label>
       </fieldset>
       <fieldset class="opciones"><legend data-i18n="ajustes.acento">Color de acento</legend>
         ${ACENTOS.map(([v, t]) => `<label class="acento acento-${v}"><input type="radio" name="acento" value="${v}"><span aria-hidden="true"></span> <span data-i18n="ajustes.acento.${v}">${t}</span></label>`).join('')}
       </fieldset>
       <fieldset class="opciones"><legend data-i18n="ajustes.fondo">Fondo de escritorio</legend>
         ${FONDOS.map(([v, t]) => `<label><input type="radio" name="fondo" value="${v}"> <span data-i18n="ajustes.fondo.${v}">${t}</span></label>`).join('')}
+      </fieldset>
+      <fieldset class="opciones"><legend data-i18n="ajustes.idioma">Idioma</legend>
+        <select id="ajustes-idioma" class="ajustes-idioma" data-i18n-attr="aria-label:ajustes.idioma" aria-describedby="ajustes-idioma-ayuda"></select>
+        <p class="muted" id="ajustes-idioma-ayuda" data-i18n="ajustes.idioma-ayuda">Cambia el idioma de todo el escritorio.</p>
       </fieldset>
     </section>
     <section>
@@ -624,6 +634,10 @@ APPS.ajustes = body => {
   body.querySelector(`[name=tema][value="${tema}"]`).checked = true;
   body.querySelector(`[name=acento][value="${acento}"]`).checked = true;
   body.querySelector(`[name=fondo][value="${document.body.dataset.fondo}"]`).checked = true;
+  const idiomaSel = body.querySelector('#ajustes-idioma');
+  idiomaSel.append(...Object.entries(IDIOMAS).map(([codigo, i]) => Object.assign(document.createElement('option'), { value: codigo, textContent: i.nombre })));
+  idiomaSel.value = LANG;
+  idiomaSel.onchange = () => setIdioma(idiomaSel.value);
   body.querySelector('#ver-arranque').onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
   const dl = body.querySelector('.sys');
   for (const [k, v] of sysRows()) {

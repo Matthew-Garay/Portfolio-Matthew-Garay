@@ -136,22 +136,29 @@
       <div class="cc-barra" aria-hidden="true"><span></span></div>
       <p class="cc-paso-n"></p>
     </div>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <section class="cc-paso" data-n="1">
-      <h3 data-i18n="form.p1">¿Cómo te llamas?</h3>
-      <div class="campo">
-        <input id="f-nombre" name="name" autocomplete="name" maxlength="80" required data-i18n-attr="placeholder:form.ph.nombre;aria-label:form.nombre" placeholder="Tu nombre" aria-label="Nombre">
-      </div>
-      <div class="campo">
-        <input id="f-correo" name="email" type="email" autocomplete="email" maxlength="120" required data-i18n-attr="placeholder:form.ph.correo;aria-label:form.correo-remitente" placeholder="tu@correo.com" aria-label="Tu correo">
+      <h3 data-i18n="form.q-ofrece">¿Qué necesitas?</h3>
+      <div class="opciones" role="radiogroup" data-i18n-attr="aria-label:form.q-ofrece">
+        <label class="opcion"><input type="radio" name="tema" value="oferta"><span data-i18n="form.opt.oferta">Oferta laboral</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="freelance"><span data-i18n="form.opt.freelance">Proyecto freelance</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="soporte"><span data-i18n="form.tipo.soporte">Soporte TI</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="otro"><span data-i18n="form.opt.otro">Colaboración / otro</span></label>
       </div>
     </section>
     <section class="cc-paso" data-n="2" hidden>
-      <h3 data-i18n="form.p2">¿En qué te puedo ayudar?</h3>
-      <div class="opciones" role="radiogroup" data-i18n-attr="aria-label:form.tipo">
-        <label class="opcion"><input type="radio" name="tipo" value="Soporte TI" checked><span data-i18n="form.tipo.soporte">Soporte TI</span></label>
-        <label class="opcion"><input type="radio" name="tipo" value="Desarrollo de software"><span data-i18n="form.tipo.desarrollo">Desarrollo de software</span></label>
-        <label class="opcion"><input type="radio" name="tipo" value="Vacante"><span data-i18n="form.tipo.vacante">Vacante</span></label>
-        <label class="opcion"><input type="radio" name="tipo" value="Freelance"><span data-i18n="form.tipo.freelance">Freelance</span></label>
+      <h3 data-i18n="form.p2">Tu nombre y cómo responderte</h3>
+      <div class="campo">
+        <input id="f-nombre" name="name" autocomplete="name" maxlength="80" required data-i18n-attr="placeholder:form.ph.nombre;aria-label:form.nombre" placeholder="Tu nombre" aria-label="Nombre">
+      </div>
+      <fieldset class="tipos via">
+        <legend data-i18n="form.q-contacto">¿Cómo te respondo?</legend>
+        <label class="chip"><input type="radio" name="via" value="correo" checked><span data-i18n="form.via.correo">Correo</span></label>
+        <label class="chip"><input type="radio" name="via" value="linkedin"><span data-i18n="form.via.linkedin">LinkedIn</span></label>
+        <label class="chip"><input type="radio" name="via" value="whatsapp"><span data-i18n="form.via.whatsapp">WhatsApp</span></label>
+      </fieldset>
+      <div class="campo">
+        <input id="f-contacto" name="contacto" type="email" autocomplete="email" maxlength="120" required data-i18n-attr="placeholder:form.ph.correo;aria-label:form.correo-remitente" placeholder="tu@correo.com" aria-label="Tu correo">
       </div>
     </section>
     <section class="cc-paso" data-n="3" hidden>
@@ -159,9 +166,10 @@
       <div class="resumen" aria-live="polite">
         <p><b data-i18n="form.r.de">De</b>: <span data-r="de"></span></p>
         <p><b data-i18n="form.r.tema">Tema</b>: <span data-r="tema"></span></p>
+        <p><b data-i18n="form.r.responder">Responder por</b>: <span data-r="via"></span></p>
       </div>
       <div class="campo">
-        <textarea id="f-mensaje" name="message" rows="5" required data-i18n-attr="placeholder:form.ph.mensaje;aria-label:form.mensaje" placeholder="Cuéntame tu proyecto, vacante o duda…" aria-label="Mensaje"></textarea>
+        <textarea id="f-mensaje" name="message" rows="5" required maxlength="800" data-i18n-attr="placeholder:form.ph.mensaje;aria-label:form.mensaje" placeholder="Cuéntame tu proyecto, vacante o duda…" aria-label="Mensaje"></textarea>
         <span class="contador" aria-hidden="true">0 / 800</span>
       </div>
     </section>

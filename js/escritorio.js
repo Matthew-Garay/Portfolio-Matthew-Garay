@@ -62,7 +62,7 @@ function avisoPracticas() {
 }
 
 // ---------- Tema y color de acento (Ajustes) ----------
-const TEMAS = ['oscuro', 'claro'];
+const TEMAS = ['oscuro', 'claro', 'clasico'];
 const ACENTOS = ['naranja', 'azul', 'verde', 'morado'];
 // Fondos: "acento" sigue al color de acento; los demás son fijos (css/tema.css, body[data-fondo]).
 const FONDOS = [['acento', 'Del color de acento'], ['noche', 'Noche'], ['bosque', 'Bosque'], ['arena', 'Arena']];
@@ -170,6 +170,27 @@ function maximizar(id) {
   }
   o.geo = { left: w.style.left, top: w.style.top, width: w.style.width };
   w.classList.add('max');
+  focusWin(id);
+}
+
+// Ajusta la ventana activa a media pantalla (izquierda o derecha). Otra vez en el mismo lado la restaura.
+function ajustar(id, lado) {
+  const o = open.get(id);
+  if (!o || movil()) return;
+  const w = o.win;
+  const margen = 96, hueco = 8;
+  const mitad = (innerWidth - margen - 16 - hueco) / 2;
+  if (w.dataset.lado === lado) {
+    w.classList.remove('ajustada'); delete w.dataset.lado;
+    Object.assign(w.style, o.geo || {});
+    return;
+  }
+  if (!w.dataset.lado) o.geo = { left: w.style.left, top: w.style.top, width: w.style.width };
+  w.classList.remove('max');
+  w.classList.add('ajustada');
+  w.dataset.lado = lado;
+  w.style.left = (lado === 'izq' ? margen : margen + mitad + hueco) + 'px';
+  w.style.width = mitad + 'px';
   focusWin(id);
 }
 
@@ -335,7 +356,8 @@ const ATAJOS = [
   { keys: 'Ctrl+Alt+←/→', desc: 'atajo.cambiar' },
   { keys: 'Ctrl+Alt+↑', desc: 'atajo.maximizar' },
   { keys: 'Ctrl+Alt+↓', desc: 'atajo.minimizar' },
-  { keys: 'Ctrl+Esc / Super', desc: 'atajo.vista' },
+  { keys: 'Ctrl+Esc / Super / Ctrl+K', desc: 'atajo.vista' },
+  { keys: 'Ctrl+Alt+Shift+←/→', desc: 'atajo.ajustar' },
   { keys: 'Esc', desc: 'atajo.esc' },
   { keys: '@atajo.k.flechas', desc: 'atajo.flechas' },
 ];
@@ -348,6 +370,10 @@ document.addEventListener('keydown', e => {
   const k = e.key;
   if (k === 'Meta') { superSola = !e.ctrlKey && !e.altKey; return; }
   superSola = false;
+  if (e.ctrlKey && !e.altKey && !e.metaKey && k.toLowerCase() === 'k') { e.preventDefault(); toggleVista(); return; }
+  if (e.ctrlKey && e.altKey && e.shiftKey && !e.metaKey && (k === 'ArrowLeft' || k === 'ArrowRight')) {
+    e.preventDefault(); const id = activa(); if (id) ajustar(id, k === 'ArrowLeft' ? 'izq' : 'der'); return;
+  }
   if (e.ctrlKey && e.altKey && !e.metaKey) {
     if (/^[a-z]$/i.test(k) && LETRA[k.toLowerCase()]) { e.preventDefault(); abrirDeAtajo(LETRA[k.toLowerCase()]); return; }
     if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); ciclar(k === 'ArrowRight' ? 1 : -1); return; }

@@ -202,6 +202,20 @@ APPS.monitor = body => {
     dl.append(dt, dd);
     valores[f] = dd;
   }
+  // Cifras reales de GitHub (caché de 5 min en navegador.js): repos, estrellas y seguidores.
+  const ghDD = {};
+  for (const [clave, etq] of [['repos', 'mon.gh-repos'], ['estrellas', 'mon.gh-estrellas'], ['seguidores', 'mon.gh-seguidores']]) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = tr(etq); dt.dataset.i18n = etq; dd.textContent = '…';
+    dl.append(dt, dd);
+    ghDD[clave] = dd;
+  }
+  Promise.all([cargarReposInfo(GH_USUARIO), gh(`/users/${GH_USUARIO}`)]).then(([info, u]) => {
+    ghDD.repos.textContent = String(u.public_repos);
+    ghDD.estrellas.textContent = String(info.d.reduce((s, r) => s + r.stargazers_count, 0));
+    ghDD.seguidores.textContent = String(u.followers);
+  }).catch(() => { for (const dd of Object.values(ghDD)) dd.textContent = tr('mon.gh-sin'); });
+
   const historial = [];
   let cuadros = 0, latencia = null;
 

@@ -414,3 +414,16 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .editor-barra { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
 .editor-texto { flex: 1; width: 100%; min-height: 320px; box-sizing: border-box; padding: 12px; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--texto); background: var(--app-fondo); border: 1px solid var(--linea); border-radius: var(--radio); resize: none; }
 .editor-texto:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+/* Navegador: pestañas internas, migas de archivos y carpetas */
+.nav-pestanas { display: flex; gap: 4px; border-bottom: 1px solid var(--linea); margin-bottom: 14px; flex-wrap: wrap; }
+.nav-pestana { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; font: inherit; font-size: 14px; color: var(--texto2); cursor: pointer; }
+.nav-pestana:hover { color: var(--texto); }
+.nav-pestana.activa { color: var(--texto); border-bottom-color: var(--acento); font-weight: 600; }
+.nav-pestana:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.migas { margin: 0 0 10px !important; font-size: 13.5px; }
+.enlace-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--enlace); cursor: pointer; text-align: left; }
+.enlace-btn:hover { text-decoration: underline; }
+.ajustes-idioma { width: 100%; max-width: 280px; padding: 8px 10px; font: inherit; color: var(--texto); background: var(--app); border: 1px solid var(--linea); border-radius: 8px; }
+.vista-previa { max-height: 180px; overflow: auto; white-space: pre-wrap; background: var(--app); padding: 10px 12px; border-radius: var(--radio); font: 12.5px/1.5 var(--mono); margin: 0 0 12px; }
+.mon-gh { color: var(--texto2); font-size: 12.5px; margin: 6px 0 0; }

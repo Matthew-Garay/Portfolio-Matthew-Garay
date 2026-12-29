@@ -4,200 +4,119 @@
 
 # Matthew Garay · Portfolio
 
-**Un portfolio personnel qui fonctionne comme un bureau : fenêtres, dock, Activités, jeux et fichiers.**
+**Un portfolio personnel qui fonctionne comme un bureau Linux : fenêtres, dock, Activités, navigateur GitHub, fichiers, jeux et terminal.**
 
-HTML, CSS et JavaScript purs &nbsp;·&nbsp; Sans framework ni étape de compilation &nbsp;·&nbsp; Quatre langues
+HTML, CSS et JavaScript purs &nbsp;·&nbsp; Sans framework ni étape de compilation &nbsp;·&nbsp; Six langues
 
-[English](README.md) &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Português](README.pt.md) &nbsp;·&nbsp; **Français**
+[English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md)
 
 <br>
 
 <table>
   <tr>
-    <td colspan="2" align="center"><a href="https://matthewgaray.dev"><img src="assets/screenshots/desktop.webp" alt="Le bureau avec la fenêtre sobre-mi.md, le centre logiciel et le dock" width="780"></a><br><sub><b>Bureau</b> · le site en ligne sur matthewgaray.dev</sub></td>
+    <td colspan="2" align="center"><a href="https://matthewgaray.dev"><img src="assets/screenshots/desktop.webp" alt="Le bureau avec la fenêtre À propos, le centre logiciel et le dock" width="780"></a><br><sub><b>Bureau</b> · le site en ligne sur matthewgaray.dev</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/games.webp" alt="Fenêtres de Tetris, 2048 et Pong sur le bureau" width="380"><br><sub><b>Jeux</b> · Tetris, 2048 et Pong, avec les meilleurs scores enregistrés</sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/files.webp" alt="L’explorateur de fichiers affichant le dossier Documents avec sa barre d’outils" width="380"><br><sub><b>Fichiers</b> · créer, renommer, corbeille et restaurer</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/terminal.webp" alt="Le terminal exécutant neofetch" width="380"><br><sub><b>Terminal</b> · neofetch, gh, cat, mkdir et plus</sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/contact.webp" alt="La fenêtre de contact avec le formulaire" width="380"><br><sub><b>Contact</b> · un formulaire sans serveur propre</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/browser.webp" alt="L’application navigateur avec les dépôts GitHub" width="380"><br><sub><b>Navigateur</b> · profil et dépôts GitHub</sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/resized-windows.webp" alt="Quatre fenêtres disposées en grille 2 par 2" width="380"><br><sub><b>Disposition des fenêtres</b> · elles se réorganisent quand l’écran rétrécit</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="assets/screenshots/mobile.webp" alt="Une seule fenêtre sur un écran de téléphone" width="200"><br><sub><b>Mobile</b> · une fenêtre à la fois sous 760 px</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/browser.webp" alt="Le navigateur GitHub avec le profil et les dépôts" width="380"><br><sub><b>Navigateur GitHub</b> · profil, dépôts et README en direct</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/terminal.webp" alt="Le terminal avec la liste d’aide" width="380"><br><sub><b>Terminal</b> · commandes, complétion par Tab et historique</sub></td>
   </tr>
 </table>
 
 </div>
 
-<br>
-
 ## Comment l’ouvrir
 
-<table>
-  <tr>
-    <td width="33%" valign="top"><a href="#option-1--ouvrir-le-site-recommandé"><b>1 · Ouvrir le site</b></a><br><sub>Pour la plupart des gens. Rien à installer.</sub></td>
-    <td width="33%" valign="top"><a href="#option-2--copie-locale"><b>2 · Copie locale</b></a><br><sub>Lisez le code, modifiez-le et lancez-le sur votre ordinateur.</sub></td>
-    <td width="33%" valign="top"><a href="#option-3--publiez-votre-propre-copie"><b>3 · Votre propre copie</b></a><br><sub>Publiez une copie avec vos informations sur Cloudflare Pages ou GitHub Pages.</sub></td>
-  </tr>
-</table>
-
-> [!IMPORTANT]
-> Le formulaire de contact ouvre votre messagerie avec le message prêt. Ce site n’envoie rien et ne demande aucune activation.
-
-### Option 1 · Ouvrir le site (recommandé)
-
-Rendez-vous sur **[matthewgaray.dev](https://matthewgaray.dev)**. L’écran de démarrage s’affiche une fois par session du navigateur, puis le bureau s’ouvre. Appuyez sur `Ctrl+Échap` (ou sur la seule touche Super) pour ouvrir Activités.
-
-### Option 2 · Copie locale
-
-**1.** Clonez le dépôt, ou téléchargez-le avec **Code → Download ZIP** puis décompressez-le :
-
-```bash
-git clone https://github.com/Matthew-Garay/Portfolio-Matthew-Garay.git
-cd Portfolio-Matthew-Garay
-```
-
-**2.** Servez le dossier avec n’importe quel serveur statique. Python suffit :
+1. **Visitez le site :** [matthewgaray.dev](https://matthewgaray.dev). L’écran de démarrage s’affiche une fois par session du navigateur, puis le bureau s’ouvre.
+2. **Ou lancez une copie locale :** clonez le dépôt, ou téléchargez-le avec **Code → Download ZIP**, puis ouvrez un terminal dans le dossier :
 
 ```bash
 python -m http.server 8000
 ```
 
-**3.** Ouvrez <http://localhost:8000>.
+Ouvrez ensuite `http://localhost:8000`. Le site a besoin d’un serveur HTTP car certaines fonctions chargent des fichiers et du JSON ; ouvrir `index.html` directement peut les bloquer.
 
-Un serveur est nécessaire, car la page charge ses scripts et le CV avec des chemins relatifs. Ouvrir `index.html` directement depuis le gestionnaire de fichiers fonctionne pour presque toutes les applications, mais pas pour la visionneuse du CV.
+> [!IMPORTANT]
+> Le formulaire de contact n’envoie rien sans votre configuration. Par défaut, il ouvre l’application de messagerie de la personne qui écrit, avec le message prêt. Vous pouvez activer l’envoi direct vers votre boîte en deux étapes (voir ci-dessous).
 
-### Option 3 · Publiez votre propre copie
+## Fonctionnalités
 
-Le site est statique : n’importe quel hébergement statique convient.
-
-**Cloudflare Pages**
-
-1. Faites un fork du dépôt, puis créez un projet Pages à partir de celui-ci.
-2. Laissez la commande de build vide et indiquez `/` comme dossier de sortie.
-3. Remplacez vos coordonnées et l’adresse du formulaire (voir [Personnalisez-le](#personnalisez-le)).
-
-**GitHub Pages**
-
-1. Faites un fork du dépôt.
-2. Dans **Settings → Pages**, publiez depuis la branche `main`, dossier `/ (root)`.
-
-## Ce qu’il contient
-
-| Domaine | Ce que vous pouvez faire |
+| Domaine | Ce qu’il fait |
 |---|---|
-| **Bureau** | Déplacer, réduire, agrandir et fermer les fenêtres. Le dock garde les applications épinglées et ouvertes. Sous 760 px, une seule fenêtre est affichée à la fois. |
-| **Disposition des fenêtres** | Quand la fenêtre du navigateur rétrécit, les fenêtres ouvertes se disposent en grille pour qu’aucune ne sorte de l’écran. |
-| **Activités** | Recherchez des applications et des projets avec `Ctrl+Échap`. Les flèches déplacent la sélection et Entrée ouvre. |
-| **Centre logiciel** | Chaque projet présente son problème, sa solution, son résultat, sa pile technique et ses liens. Les démos en ligne n’apparaissent que lorsqu’elles sont confirmées. |
-| **Formulaire de contact** | Trois étapes courtes : nom et e-mail, en quoi aider, puis le message. Ouvre votre messagerie avec tout rempli, sans service tiers ni activation. |
-| **Navigateur** | Profil GitHub, dépôts et README, lus depuis l’API publique de GitHub, avec des filtres par langage et par nom. |
-| **Terminal** | Des commandes réelles sur le même système de fichiers que l’application Fichiers (voir le tableau ci-dessous). Tab complète et les flèches rappellent l’historique. |
-| **Jeux** | Tetris, 2048 et Pong contre l’ordinateur. Les meilleurs scores sont enregistrés dans le navigateur. Le serpent et le démineur sont dans `Programas/Juegos`. |
-| **Fichiers** | Créez, renommez, mettez à la corbeille, restaurez et supprimez définitivement des fichiers et des dossiers dans `Documents`. Menu du clic droit, barre d’outils et touches `Suppr` et `F2`. |
-| **Éditeur de texte** | Les fichiers texte s’ouvrent dans un éditeur intégré qui enregistre pendant la frappe (`Ctrl+S` enregistre aussi). |
-| **Petites applications** | Calculatrice, notes, serpent, démineur, une toile de dessin, un moniteur de performances et les réglages (thème, couleur d’accent et fond d’écran). |
-| **Menu d’état** | Wi-Fi, son, thème et arrêt. Cliquez sur l’horloge pour les réglages et le parcours professionnel. |
-| **Raccourcis** | La liste complète se trouve dans `atajos.txt` sur le bureau, avec le bouton « Réinitialiser le bureau ». |
+| **Six langues** | Espagnol, anglais, portugais, français, chinois simplifié et hindi. Choisissez-la dans la barre supérieure ou dans *Réglages*. Le choix est gardé dans le navigateur et `<html lang>` est mis à jour. |
+| **Bureau** | Fenêtres à déplacer, redimensionner, réduire, agrandir, fermer et ancrer à moitié de l’écran (`Ctrl+Alt+Shift+←/→`). Dock, fonds d’écran, menu contextuel et notifications. |
+| **Activités et lanceur** | `Ctrl+Esc` ou `Ctrl+K` ouvrent Activités, un moteur de recherche d’applications et de fichiers. |
+| **Contact** | Formulaire en trois étapes : ce dont vous avez besoin (offre d’emploi, projet freelance, support informatique, collaboration), votre nom et la façon de vous répondre (e-mail, LinkedIn ou WhatsApp), puis le message avec un modèle suggéré. Repli avec `mailto:` et bouton pour copier l’adresse. |
+| **Navigateur GitHub** | Barre d’adresse avec précédent, suivant, recharger et accueil, et onglets. Affiche le profil, la liste des dépôts avec recherche instantanée et filtre par langage, puis le README et les fichiers de chaque dépôt. Données publiques uniquement. |
+| **Moniteur** | Performances réelles du navigateur (FPS, mémoire, connexion, latence, batterie) et chiffres réels de GitHub (dépôts publics, étoiles, abonnés). |
+| **Fichiers** | Explorateur avec des chemins pour À propos, Projets, Skills et Contact. Aperçu des documents texte ; les PDF affichent un avis. Menu contextuel et raccourcis clavier. |
+| **Terminal** | `help`, `lang es\|en\|pt\|fr\|zh\|hi`, `github`, `repos`, `gh …`, `contact`, `cv`, `whoami`, `neofetch`, `clear` et plus. Tab complète les commandes et les noms de fichiers ; les flèches rappellent l’historique. |
+| **Réglages** | Thème (clair, sombre, Ubuntu classique), fond d’écran, couleur d’accent et langue. |
+| **Jeux** | Tetris, 2048, Pong, Snake et Démineur, avec les meilleurs scores enregistrés. |
 
-### Commandes du terminal
+## Activer l’envoi direct (facultatif)
 
-| Commande | Ce qu’elle fait |
-|---|---|
-| `ayuda` (ou `help`) | Affiche toutes les commandes |
-| `ls`, `cd`, `pwd`, `cat` | Parcourt le système de fichiers et affiche les documents et le résumé du CV (`cat cv.txt`) |
-| `mkdir`, `touch`, `rm` | Crée un dossier ou un fichier texte dans `Documents`, ou met un élément à la corbeille |
-| `abrir` (ou `open`) | Ouvre un programme, un document ou un projet |
-| `proyectos` (ou `projects`) | Liste les projets |
-| `gh repos`, `gh projects`, `gh info <repo>`, `gh open <repo>` | Dépôts publics GitHub et centre logiciel |
-| `commits`, `logros` | Commits publics d’aujourd’hui et succès calculés à partir de votre activité publique |
-| `neofetch`, `whoami`, `sysinfo`, `uptime`, `fecha` | Profil, informations sur l’appareil et durée de la session |
-| `contacto` (ou `contact`), `hire`, `cv` | Coordonnées, disponibilité et téléchargement du CV |
-| `ping [domaine]`, `web <url>` | Vérifie qu’un site répond, ou ouvre une adresse dans le navigateur |
-| `lang <es\|en\|pt\|fr>` | Change la langue de toute l’interface |
-| `clear` (ou `cls`) | Efface l’écran |
+1. Créez une **clé d’accès publique** gratuite sur [web3forms.com](https://web3forms.com) avec votre adresse e-mail.
+2. Collez-la entre les guillemets de `const WEB3FORMS_KEY = '';` en haut de `js/contacto.js`. La clé est publique par conception ; ce n’est pas un mot de passe.
 
-## Langues
-
-L’interface est disponible en quatre langues. Utilisez le sélecteur en haut à droite, ou tapez `lang fr` dans le terminal.
-
-| Code | Langue |
-|---|---|
-| `ES` | Español (par défaut) |
-| `EN` | English |
-| `PT` | Português |
-| `FR` | Français |
-
-À la première visite, la langue vient du navigateur (`navigator.languages`). Ensuite, le choix est enregistré dans le `localStorage` sous la clé `portfolio_lang`, et l’attribut `<html lang>`, le titre et la description de la page sont mis à jour. Les noms propres (Matthew Garay, TESCo, WeftScan, SIDE-B, MG-Toolkit, GitHub, Cloudflare) ne sont jamais traduits.
+Sans clé, le formulaire utilise `mailto:` et le site n’envoie rien.
 
 ## Lancer les tests
 
-Les tests utilisent le lanceur de tests intégré à Node, sans dépendance :
+Les tests utilisent l’exécuteur intégré de Node et n’ont aucune dépendance :
 
 ```bash
 node --test test/
 ```
 
-Ils couvrent l’autocomplétion du terminal, les règles de Tetris (rotation et suppression de lignes), les déplacements de 2048 et la détection de fin de partie.
+Ils couvrent la complétion du terminal, les règles de Tetris, les mouvements de 2048 et la détection de fin de partie.
 
-## Personnalisez-le
+## Personnaliser
 
 | Quoi | Où |
 |---|---|
-| Tout le texte de l’interface | `js/i18n.js` : une ligne par texte, dans l’ordre es, en, pt, fr |
-| Projets (cartes, terminal, calendrier) | `PROYECTOS` dans `js/archivos.js` |
-| Textes des projets (problème, solution, résultat) | Clés `caso.<id>.problema`, `caso.<id>.solucion` et `caso.<id>.resultado` dans `js/i18n.js` |
-| Parcours dans le calendrier | `TRAYECTORIA` dans `js/barra.js` (les projets sont ajoutés automatiquement) |
-| Disponibilité (commande `hire`) | Clés `hire.*` dans `js/i18n.js` |
+| Tout le texte de l’interface (six langues) | `js/i18n.js` : une ligne par clé, dans l’ordre es, en, pt, fr, zh, hi |
+| Projets | `PROYECTOS` dans `js/archivos.js` |
+| Messages et modèles du formulaire | Clés `form.*` dans `js/i18n.js` ; la logique est dans `js/contacto.js` |
 | Coordonnées | Les liens du modèle `#contacto` dans `index.html` |
-| Destinataire du formulaire | Le lien `mailto:` du modèle `#contacto` dans `index.html` |
 | Applications | Chaque `<template>` de `index.html` est une application : `data-title`, `data-icon`, `data-app` |
-| Icônes | `js/iconos.js` |
-| Couleurs, thèmes et fonds d’écran | `css/tema.css` |
-| CV | Placez le PDF dans `assets/cv.pdf`. La visionneuse l’affiche et le télécharge sous le nom `Matthew-Garay-CV.pdf`. Sans ce fichier, elle affiche le message « CV en préparation ». |
+| Couleurs et thèmes | `css/tema.css` |
+| CV | Placez le PDF dans `assets/cv.pdf`. Sans ce fichier, la visionneuse affiche « CV en préparation ». |
 
 ## Structure du projet
 
 ```
-index.html            bureau, barre supérieure, dock, vue Activités et modèles des applications
-css/tema.css          variables du thème : couleurs claires et sombres, accents, typographie
-css/escritorio.css    bureau, barre supérieure, dock, fenêtres, Activités, avis, démarrage et mobile
-css/apps.css          contenu des applications : cartes de projets, navigateur, jeux, explorateur, éditeur et formulaire
-js/util.js            logique pure (autocomplétion, Tetris, 2048), testée dans test/
-js/i18n.js            dictionnaire de traduction, sélecteur et changement de langue
-js/escritorio.js      fenêtres, dock, Activités, fonds d’écran, raccourcis et disposition des fenêtres
-js/archivos.js        projets, système de fichiers virtuel et visionneuse du CV
+index.html            bureau, barre supérieure, dock, Activités et modèles d’applications
+css/tema.css          jetons de thème : clair, sombre et Ubuntu classique ; polices CJK et devanagari
+css/escritorio.css    bureau, barre, dock, fenêtres, Activités, avis, démarrage et mobile
+css/apps.css          contenu des applications : onglets du navigateur, moniteur, explorateur, formulaires et réglages
+js/util.js            logique pure (complétion, Tetris, 2048), testée dans test/
+js/i18n.js            dictionnaire en six langues, sélecteur et changement de langue
+js/escritorio.js      fenêtres, dock, ancrage des fenêtres, Activités, raccourcis et fonds d’écran
+js/archivos.js        projets, système de fichiers virtuel, visionneuse du CV
 js/gestion.js         fichiers de l’utilisateur : enregistrement, corbeille, restauration et éditeur de texte
-js/explorador.js      application Fichiers : barre d’outils, menu du clic droit et raccourcis
-js/barra.js           menu d’état, calendrier, menu contextuel du bureau et arrêt
-js/navegador.js       navigateur GitHub
-js/github.js          données GitHub avec un cache de 5 minutes
-js/apps.js            centre logiciel, terminal, démineur, toile de dessin et réglages
-js/programas.js       calculatrice, notes, serpent et moniteur
+js/explorador.js      application Fichiers : barre, aperçu, menu contextuel et raccourcis
+js/barra.js           menu d’état, calendrier, menu du bureau et arrêt
+js/navegador.js       navigateur GitHub avec onglets, recharger et vues du README et des fichiers
+js/github.js          données GitHub avec cache de 5 minutes
+js/apps.js            centre logiciel, terminal, démineur, canevas et réglages
+js/programas.js       calculatrice, notes, snake et moniteur
 js/juegos.js          Tetris, 2048 et Pong
-js/contacto.js        formulaire de contact en trois étapes ; construit le message mailto:
-js/boot.js            écran de démarrage (une fois par session du navigateur)
+js/contacto.js        formulaire de contact en trois étapes ; mailto: ou Web3Forms
+js/boot.js            écran de démarrage (une fois par session)
 test/                 tests Node
-assets/               captures des projets, captures du README, image de couverture et le CV (facultatif)
+assets/               captures d’écran, image de couverture et le CV (facultatif)
 favicon.svg           icône de l’onglet
 ```
 
 ## Notes et limites
 
-- **Formulaire de contact** : le site ne stocke ni n’envoie les messages. Votre messagerie s’ouvre avec le message prêt et vous cliquez sur Envoyer. Certaines messageries coupent les longs messages, c’est pourquoi le formulaire accepte 800 caractères maximum.
-- **API GitHub** : le navigateur, le panneau d’activité et le terminal utilisent l’API publique sans authentification, qui autorise environ 60 requêtes par heure et par visiteur. Quand la limite est atteinte, les données en cache sont utilisées.
-- **Couverture des langues** : toute l’interface, les applications, la sortie du terminal, les textes des projets et le résumé du CV sont traduits. Restent en espagnol, par choix : les descriptions de dépôts qui viennent de GitHub, le texte de secours pour les navigateurs sans JavaScript, les noms des dossiers internes utilisés dans les chemins du terminal (`Documentos`, `Proyectos`, `Programas`, `Papelera`, que l’interface affiche traduits) et les commentaires du code.
-- **Commentaires du code** : les commentaires des fichiers JavaScript sont en espagnol.
-- **Fichier du CV** : `assets/cv.pdf` n’est pas encore dans le dépôt, donc la visionneuse du CV et la commande `cv` affichent le message « en préparation ».
-- **Polices** : Ubuntu et Ubuntu Mono sont chargées depuis Google Fonts ; sans connexion, les polices du système sont utilisées.
-- **Fichiers enregistrés** : les fichiers et dossiers que vous créez, les scores et les notes sont conservés dans le stockage local de ce navigateur (`mos-archivos`, `mos-tetris`, `mos-2048`, `mos-pong`, `mos-notas`). Effacer les données du site les supprime. Les fichiers système (`sobre-mi.md`, `cv.pdf`, `contacto.vcf`, `habilidades.tree`) ne peuvent pas être modifiés.
-- **Données de disponibilité** : les valeurs de la commande `hire` sont des exemples et doivent être vérifiées avant publication.
+- **API GitHub :** le navigateur, le moniteur et le terminal utilisent l’API publique sans authentification, qui autorise environ 60 requêtes par heure et par visiteur. Les réponses sont gardées 5 minutes dans le navigateur ; *Recharger* et *Actualiser* demandent des données récentes. Quand la limite est atteinte, les dernières données enregistrées s’affichent, avec un lien vers le profil GitHub.
+- **Données publiques uniquement :** le navigateur affiche le profil public et les dépôts publics. Les dépôts privés ne sont jamais affichés.
+- **Couverture linguistique :** l’interface, les applications, la sortie du terminal, les textes des projets et le résumé du CV sont traduits. Les descriptions des dépôts viennent de GitHub dans leur langue d’origine. Les noms de dossiers utilisés dans les chemins du terminal gardent leur nom interne et sont affichés traduits.
+- **Polices chinoises et hindi :** Ubuntu n’inclut pas les glyphes CJK ni devanagari ; la page utilise les polices de secours du système.
+- **Données enregistrées :** fichiers, notes, scores, langue et réglages sont gardés dans le stockage local du navigateur. Effacer les données du site les supprime.
+- **Valeurs de disponibilité :** les valeurs de la commande `hire` sont des exemples à vérifier avant publication.
+- **Commentaires du code** en espagnol.
 
 ## Licence
 

@@ -4,11 +4,11 @@
 
 # Matthew Garay · Portfolio
 
-**A personal portfolio that works like a desktop, with windows, a dock, Activities, games and files.**
+**A personal portfolio that works like a Linux desktop: windows, dock, Activities, a GitHub browser, files, games and a terminal.**
 
-Plain HTML, CSS and JavaScript &nbsp;·&nbsp; No frameworks, no build step &nbsp;·&nbsp; Four languages
+Plain HTML, CSS and JavaScript &nbsp;·&nbsp; No frameworks, no build step &nbsp;·&nbsp; Six languages
 
-**English** &nbsp;·&nbsp; [Español](README.es.md) &nbsp;·&nbsp; [Português](README.pt.md) &nbsp;·&nbsp; [Français](README.fr.md)
+[English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md)
 
 <br>
 
@@ -17,187 +17,106 @@ Plain HTML, CSS and JavaScript &nbsp;·&nbsp; No frameworks, no build step &nbsp
     <td colspan="2" align="center"><a href="https://matthewgaray.dev"><img src="assets/screenshots/desktop.webp" alt="The desktop with the about window, the software center and the dock" width="780"></a><br><sub><b>Desktop</b> · the live site at matthewgaray.dev</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/games.webp" alt="Tetris, 2048 and Pong windows open on the desktop" width="380"><br><sub><b>Games</b> · Tetris, 2048 and Pong, with saved best scores</sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/files.webp" alt="The file explorer showing the Documents folder with its toolbar" width="380"><br><sub><b>Files</b> · create, rename, trash and restore</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/terminal.webp" alt="The terminal running neofetch" width="380"><br><sub><b>Terminal</b> · neofetch, gh, cat, mkdir and more</sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/contact.webp" alt="The contact window with the message form" width="380"><br><sub><b>Contact</b> · a form with no server of my own</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/browser.webp" alt="The browser app showing GitHub repositories" width="380"><br><sub><b>Browser</b> · GitHub profile and repositories</sub></td>
-    <td width="50%" align="center" valign="top"><img src="assets/screenshots/resized-windows.webp" alt="Four windows tiled in a 2 by 2 grid" width="380"><br><sub><b>Window layout</b> · windows rearrange when the screen shrinks</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="assets/screenshots/mobile.webp" alt="One window on a phone-sized screen" width="200"><br><sub><b>Mobile</b> · one window at a time below 760 px</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/browser.webp" alt="The GitHub browser showing the profile and repositories" width="380"><br><sub><b>GitHub browser</b> · live profile, repositories and READMEs</sub></td>
+    <td width="50%" align="center" valign="top"><img src="assets/screenshots/terminal.webp" alt="The terminal with the help list" width="380"><br><sub><b>Terminal</b> · commands, Tab autocomplete and history</sub></td>
   </tr>
 </table>
 
 </div>
 
-<br>
-
 ## How to open it
 
-<table>
-  <tr>
-    <td width="33%" valign="top"><a href="#option-1--open-the-site-recommended"><b>1 · Open the site</b></a><br><sub>For most people. Nothing to install.</sub></td>
-    <td width="33%" valign="top"><a href="#option-2--run-a-local-copy"><b>2 · Local copy</b></a><br><sub>Read the code, change it and run it on your computer.</sub></td>
-    <td width="33%" valign="top"><a href="#option-3--publish-your-own-copy"><b>3 · Your own copy</b></a><br><sub>Publish a copy with your own details on Cloudflare Pages or GitHub Pages.</sub></td>
-  </tr>
-</table>
-
-> [!IMPORTANT]
-> The contact form opens your email app with the message ready. This site sends nothing itself and needs no activation.
-
-### Option 1 · Open the site (recommended)
-
-Go to **[matthewgaray.dev](https://matthewgaray.dev)**. The boot screen plays once per browser session, then the desktop opens. Press `Ctrl+Esc` (or the Super key alone) to open Activities.
-
-### Option 2 · Run a local copy
-
-**1.** Clone the repository, or download it with **Code → Download ZIP** and extract it:
-
-```bash
-git clone https://github.com/Matthew-Garay/Portfolio-Matthew-Garay.git
-cd Portfolio-Matthew-Garay
-```
-
-**2.** Serve the folder with any static server. Python is enough:
+1. **Visit the site:** [matthewgaray.dev](https://matthewgaray.dev). The boot screen plays once per browser session, then the desktop opens.
+2. **Or run a local copy:** clone the repository, or download it with **Code → Download ZIP**, and open a terminal in the folder:
 
 ```bash
 python -m http.server 8000
 ```
 
-**3.** Open <http://localhost:8000>.
+Then open `http://localhost:8000`. The site needs an HTTP server because some features load JSON and files; opening `index.html` directly may block them.
 
-A server is needed because the page loads its scripts and the CV with relative links. Opening `index.html` directly from the file system works for most apps, but not for the CV viewer.
+> [!IMPORTANT]
+> The contact form sends nothing without your setup. By default it opens the visitor's email app with the message ready. You can enable direct delivery to your inbox in two steps (see below).
 
-### Option 3 · Publish your own copy
+## Features
 
-The site is static, so any static host works.
-
-**Cloudflare Pages**
-
-1. Fork the repository, then create a Pages project from it.
-2. Leave the build command empty and set the output directory to `/`.
-3. Replace the contact details and the form address (see [Customize it](#customize-it)).
-
-**GitHub Pages**
-
-1. Fork the repository.
-2. In **Settings → Pages**, deploy from the `main` branch, folder `/ (root)`.
-
-## What is inside
-
-| Area | What you can do |
+| Area | What it does |
 |---|---|
-| **Desktop** | Drag, minimize, maximize and close windows. The dock keeps pinned and open apps. Below 760 px one window is shown at a time. |
-| **Window layout** | When the browser window shrinks, open windows are tiled in a grid so none is left outside the screen. |
-| **Activities** | Search apps and projects with `Ctrl+Esc`. Arrow keys move and Enter opens. |
-| **Software center** | Each project has its problem, its solution, its result, its tech stack and its links. Live demos appear only when they are confirmed. |
-| **Contact form** | Three short steps: name and email, what you need, then your message. It opens your email app with everything filled in, so no third-party service or activation is required. |
-| **Browser** | GitHub profile, repositories and READMEs, read from the public GitHub API, with filters by language and name. |
-| **Terminal** | Real commands on the same virtual file system as the Files app (see the table below). Tab completes and the arrow keys recall history. |
-| **Games** | Tetris, 2048 and Pong against the CPU. Best scores are saved in the browser. Snake and Minesweeper are in `Programs/Games`. |
-| **Files** | Create, rename, move to the trash, restore and permanently delete files and folders in `Documents`. A right-click menu, a toolbar and the `Delete` and `F2` keys. |
-| **Text editor** | Text files open in a built-in editor that saves while you type (`Ctrl+S` also saves). |
-| **Small apps** | Calculator, notes, snake, minesweeper, a paint canvas, a performance monitor, settings (theme, accent color and wallpaper). |
-| **Status menu** | Wi-Fi, sound, theme and power off. Click the clock for settings and the career path. |
-| **Shortcuts** | The full list is in `atajos.txt` on the desktop, with a "Reset desktop" button. |
+| **Six languages** | Spanish, English, Portuguese, French, Simplified Chinese and Hindi. Pick one in the top bar or in *Settings*. The choice is saved in the browser and `<html lang>` is updated. |
+| **Desktop** | Windows you can drag, resize, minimize, maximize, close and snap to half of the screen (`Ctrl+Alt+Shift+←/→`). Dock, wallpapers, context menu and notifications. |
+| **Activities and launcher** | `Ctrl+Esc` or `Ctrl+K` opens Activities, a search launcher for apps and files. |
+| **Contact** | A three-step form: what you need (job offer, freelance project, IT support, collaboration), your name and how to reply (email, LinkedIn or WhatsApp), then the message with a suggested template. Mailto fallback and a copy-email button. |
+| **GitHub browser** | An address bar with back, forward, reload and home, plus tabs. Shows the profile, a repository list with instant search and a language filter, and each repository's README and file list. Only public data. |
+| **Monitor** | Real browser performance (FPS, memory, connection, latency, battery) and real GitHub figures (public repos, stars, followers). |
+| **Files** | Explorer with paths for About, Projects, Skills and Contact. Text previews for documents; PDFs show a notice. Context menu and keyboard shortcuts. |
+| **Terminal** | `help`, `lang es\|en\|pt\|fr\|zh\|hi`, `github`, `repos`, `gh …`, `contact`, `cv`, `whoami`, `neofetch`, `clear` and more. Tab completes commands and file names; arrows recall history. |
+| **Settings** | Theme (light, dark, classic Ubuntu), wallpaper, accent color, language. |
+| **Games** | Tetris, 2048, Pong, Snake, Minesweeper, with saved best scores. |
 
-### Terminal commands
+## Enable direct contact delivery (optional)
 
-| Command | What it does |
-|---|---|
-| `help` | Lists every command |
-| `ls`, `cd`, `pwd`, `cat` | Browse the file system, and read documents and the CV summary (`cat cv.txt`) |
-| `mkdir`, `touch`, `rm` | Create a folder or text file in `Documents`, or move an item to the trash |
-| `open` (or `abrir`) | Open a program, a document or a project |
-| `projects` (or `proyectos`) | List the projects |
-| `gh repos`, `gh projects`, `gh info <repo>`, `gh open <repo>` | Public GitHub repositories and the software center |
-| `commits`, `logros` | Today's public commits and achievements calculated from public activity |
-| `neofetch`, `whoami`, `sysinfo`, `uptime`, `date` | Profile, device data and session time |
-| `contact` (or `contacto`), `hire`, `cv` | Contact details, availability and the CV download |
-| `ping [domain]`, `web <url>` | Check that a site responds, or open an address in the browser |
-| `lang <es\|en\|pt\|fr>` | Change the language of the whole interface |
-| `clear` (or `cls`) | Clear the screen |
+1. Create a free **public access key** at [web3forms.com](https://web3forms.com) with your email address.
+2. Paste it between the quotes of `const WEB3FORMS_KEY = '';` at the top of `js/contacto.js`. The key is public by design; it is not a password.
 
-## Languages
-
-The interface is available in four languages. Use the selector at the top right, or type `lang en` in the terminal.
-
-| Code | Language |
-|---|---|
-| `ES` | Español (default) |
-| `EN` | English |
-| `PT` | Português |
-| `FR` | Français |
-
-On the first visit the language comes from the browser (`navigator.languages`). After that, the choice is stored in `localStorage` under the key `portfolio_lang`, and the page's `<html lang>`, title and meta description are updated to match. Proper names (Matthew Garay, TESCo, WeftScan, SIDE-B, MG-Toolkit, GitHub, Cloudflare) are never translated.
+Without a key, the form uses `mailto:` and nothing is sent by the site.
 
 ## Run the tests
 
-The tests use Node's built-in test runner, with no dependencies:
+The tests use Node's built-in runner and have no dependencies:
 
 ```bash
 node --test test/
 ```
 
-They cover the terminal's autocomplete, the Tetris rules (rotation and line clearing), the 2048 moves and the game-over check.
+They cover the terminal's autocomplete, the Tetris rules, the 2048 moves and the game-over check.
 
 ## Customize it
 
 | What | Where |
 |---|---|
-| All interface text | `js/i18n.js`: one row per string, in the order es, en, pt, fr |
-| Projects (cards, terminal, calendar) | `PROYECTOS` in `js/archivos.js` |
-| Project texts (problem, solution, result) | Keys `caso.<id>.problema`, `caso.<id>.solucion` and `caso.<id>.resultado` in `js/i18n.js` |
-| Career path in the calendar | `TRAYECTORIA` in `js/barra.js` (projects are added automatically) |
-| Availability (`hire` command) | Keys `hire.*` in `js/i18n.js` |
+| All interface text (six languages) | `js/i18n.js`: one row per key, in the order es, en, pt, fr, zh, hi |
+| Projects | `PROYECTOS` in `js/archivos.js` |
+| Contact form messages and templates | `form.*` keys in `js/i18n.js`; the form logic is in `js/contacto.js` |
 | Contact details | The links in the `#contacto` template in `index.html` |
-| Form recipient | The `mailto:` link in the `#contacto` template in `index.html` |
 | Apps | Each `<template>` in `index.html` is an app: `data-title`, `data-icon`, `data-app` |
-| Icons | `js/iconos.js` |
-| Colors, themes and wallpapers | `css/tema.css` |
-| CV | Put the PDF at `assets/cv.pdf`. The viewer shows it and downloads it as `Matthew-Garay-CV.pdf`. Without the file it shows a "CV in preparation" message. |
+| Colors and themes | `css/tema.css` |
+| CV | Put the PDF at `assets/cv.pdf`. Without the file, the viewer shows a "CV in preparation" message. |
 
 ## Project structure
 
 ```
-index.html            desktop, top bar, dock, Activities view and app templates
-css/tema.css          theme tokens: light and dark colors, accents, typography
+index.html            desktop, top bar, dock, Activities and app templates
+css/tema.css          theme tokens: light, dark and classic Ubuntu; fonts for CJK and Devanagari
 css/escritorio.css    desktop, top bar, dock, windows, Activities, notices, boot screen and mobile
-css/apps.css          app content: project cards, browser, games, explorer, editor and contact form
+css/apps.css          app content: browser tabs, monitor, explorer, forms and settings
 js/util.js            pure logic (terminal autocomplete, Tetris, 2048), tested in test/
-js/i18n.js            translation dictionary, language selector and language switch
-js/escritorio.js      windows, dock, Activities, wallpapers, shortcuts and window layout
+js/i18n.js            dictionary for six languages, language selector and language switch
+js/escritorio.js      windows, dock, snapping, Activities, shortcuts and wallpapers
 js/archivos.js        projects, virtual file system, CV viewer
 js/gestion.js         user files: saving, trash, restore and the text editor
-js/explorador.js      Files app: toolbar, right-click menu and shortcuts
+js/explorador.js      Files app: toolbar, previews, right-click menu and shortcuts
 js/barra.js           status menu, calendar, desktop context menu and shutdown
-js/navegador.js       GitHub browser
+js/navegador.js       GitHub browser with tabs, reload and README/file views
 js/github.js          GitHub data with a 5-minute cache
 js/apps.js            software center, terminal, minesweeper, canvas and settings
 js/programas.js       calculator, notes, snake and monitor
 js/juegos.js          Tetris, 2048 and Pong
-js/contacto.js        three-step contact form; builds the mailto: message
+js/contacto.js        three-step contact form; mailto: or Web3Forms
 js/boot.js            boot screen (once per browser session)
 test/                 Node tests
-assets/               project screenshots, the README screenshots, cover image and the (optional) CV
+assets/               screenshots, cover image and the (optional) CV
 favicon.svg           tab icon
 ```
 
 ## Notes and limitations
 
-- **Contact form**: the site does not store or send messages. The visitor's email app opens with the message ready and they press Send. Some mail apps cut long links, so the form accepts up to 800 characters.
-- **GitHub API**: the browser, the activity panel and the terminal use the unauthenticated GitHub API, which allows about 60 requests per hour per visitor. Cached data is used when the limit is reached.
-- **Language coverage**: all the interface, the apps, the terminal output, the project texts and the CV summary are translated. Still in Spanish or by design: the repository descriptions that come from GitHub, the fallback text for browsers without JavaScript, the names of the internal folders used by terminal paths (`Documentos`, `Proyectos`, `Programas`, `Papelera`, which the interface shows translated), and the code comments.
-- **Code comments**: comments in the JavaScript files are in Spanish.
-- **CV file**: `assets/cv.pdf` is not in the repository yet, so the CV viewer and `cv` command show the "in preparation" message.
-- **Fonts**: Ubuntu and Ubuntu Mono load from Google Fonts; without a connection the system fonts are used.
-- **Saved files**: files and folders you create, scores and notes are kept in this browser's local storage (`mos-archivos`, `mos-tetris`, `mos-2048`, `mos-pong`, `mos-notas`). Clearing the site data removes them. The system files (`sobre-mi.md`, `cv.pdf`, `contacto.vcf`, `habilidades.tree`) cannot be changed.
-- **Availability values**: the values of the `hire` command are examples and should be checked before publishing.
+- **GitHub API:** the browser, monitor and terminal use the unauthenticated GitHub API, which allows about 60 requests per hour per visitor. Responses are cached for 5 minutes in the browser; *Reload* and *Update* fetch fresh data. When the limit is reached the last saved data is shown, with a link to the GitHub profile.
+- **Public data only:** the browser shows public profile data and public repositories. Private repositories are never shown.
+- **Language coverage:** the interface, apps, terminal output, project texts and the CV summary are translated. Repository descriptions come from GitHub in their original language. Folder names used by terminal paths keep their internal names and are displayed translated.
+- **Chinese and Hindi fonts:** Ubuntu does not include CJK or Devanagari glyphs; the page uses the system fallback fonts for them.
+- **Saved data:** files, notes, scores, the language and the settings are kept in this browser's local storage. Clearing the site data removes them.
+- **Availability values:** the values of the `hire` command are examples and should be checked before publishing.
+- **Code comments** are in Spanish.
 
 ## License
 
