@@ -13,7 +13,6 @@
   detras.forEach(el => { el.inert = true; });
 
   const lista = boot.querySelector('.boot-pasos'), hello = boot.querySelector('.hello');
-  const puntos = boot.querySelector('.boot-puntos');
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esperar = ms => new Promise(r => setTimeout(r, reducir ? 0 : ms));
 
@@ -40,6 +39,7 @@
     [tr('boot.paso.escritorio'), local],
   ];
 
+  let hechos = 0;
   try {
     for (const [texto, tarea] of pasos) {
       const li = document.createElement('li');
@@ -47,11 +47,16 @@
       lista.append(li);
       const { ok, nota } = await tarea();
       li.className = ok ? 'ok' : 'fallo';
-      li.textContent = (ok ? '✓ ' : '! ') + texto + (nota ? ' · ' + nota : '');
+      li.textContent = '';
+      const pref = document.createElement('span');
+      pref.className = 'pref';
+      pref.textContent = ok ? '[  OK  ]' : '[ FALLA ]';
+      li.append(pref, ' ' + texto + (nota ? ' · ' + nota : ''));
+      hechos++;
+      boot.style.setProperty('--p', hechos / pasos.length); // el anillo del logo avanza con cada paso
       await esperar(90);
     }
     await esperar(300);
-    puntos.hidden = true;
     lista.hidden = true;
     hello.hidden = false;
     await esperar(1500);

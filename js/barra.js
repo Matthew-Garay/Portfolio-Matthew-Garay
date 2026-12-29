@@ -98,7 +98,7 @@ async function apagar(reiniciar = false) {
   capa.setAttribute('aria-modal', 'true');
   capa.setAttribute('aria-label', tr('apagado.aria'));
   capa.innerHTML = `<ol class="apagado-log" aria-live="polite"></ol>`
-    + `<div class="apagado-fin" hidden><p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button></div>`;
+    + `<div class="apagado-giro" hidden></div><div class="apagado-fin" hidden><p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button></div>`;
   document.body.append(capa);
 
   // 1. Las ventanas se cierran una tras otra; el fondo todavía deja ver el escritorio.
@@ -121,8 +121,17 @@ async function apagar(reiniciar = false) {
     await pausaApagado(420);
   }
 
-  // 3. Reiniciar: la página se recarga y el arranque se muestra solo. Apagar: pantalla negra con "Encender".
-  if (reiniciar) { sessionStorage.removeItem('mos-arranque'); location.reload(); return; }
+  // 3. Reiniciar: un giro de carga y la página se recarga; el arranque se muestra solo.
+  if (reiniciar) {
+    capa.querySelector('.apagado-giro').hidden = false;
+    await pausaApagado(1000);
+    sessionStorage.removeItem('mos-arranque');
+    location.reload();
+    return;
+  }
+  // Apagar: la imagen se contrae a una línea, como un monitor antiguo, y luego aparece "Encender".
+  capa.classList.add('colapsa');
+  await pausaApagado(700);
   const fin = capa.querySelector('.apagado-fin');
   fin.hidden = false;
   const btn = fin.querySelector('button');
