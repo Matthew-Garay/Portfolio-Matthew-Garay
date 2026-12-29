@@ -1,0 +1,10 @@
+# Cloudflare Pages: el navegador revalida el HTML, los scripts y los estilos en cada visita,
+# así una publicación nueva se ve enseguida (sin esto, la copia en caché dura hasta 4 horas).
+/index.html
+  Cache-Control: no-cache
+
+/js/*
+  Cache-Control: no-cache
+
+/css/*
+  Cache-Control: no-cache
