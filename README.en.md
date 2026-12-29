@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="favicon.svg" alt="Matthew OS logo" width="88" height="88">
+<img src="favicon.svg" alt="Matthew Garay OS logo" width="88" height="88">
 
 # Matthew Garay · Portfolio
 

@@ -432,7 +432,7 @@ tick();
 setInterval(tick, 1000);
 pintarDock();
 
-// Marca de Matthew OS en los puntos marcados con data-marca (barra, arranque).
+// Marca de Matthew Garay OS en los puntos marcados con data-marca (barra, arranque).
 document.querySelectorAll('[data-marca]').forEach(el => { el.innerHTML = MARCA; });
 
 // ---------- Ventanas al achicar la pantalla ----------

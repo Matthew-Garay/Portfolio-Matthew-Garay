@@ -207,11 +207,11 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .opciones { border: 0; padding: 0; margin: 0 0 12px; }
 .opciones legend { font-size: 12px; color: var(--texto2); padding: 0 0 6px; }
 .opciones label { display: inline-flex; align-items: center; gap: 8px; margin: 0 18px 6px 0; cursor: pointer; }
-.acento span { width: 18px; height: 18px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
-.acento-naranja span { background: #e95420; }
-.acento-azul span { background: #3584e4; }
-.acento-verde span { background: #26a269; }
-.acento-morado span { background: #9141ac; }
+.acento input + span { width: 18px; height: 18px; border-radius: 50%; display: inline-block; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.acento-naranja input + span { background: #e95420; }
+.acento-azul input + span { background: #3584e4; }
+.acento-verde input + span { background: #26a269; }
+.acento-morado input + span { background: #9141ac; }
 
 /* github.log */
 .gh { display: grid; gap: 22px; }
@@ -318,7 +318,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .form-contacto .campo.error input, .form-contacto .campo.error textarea { border-color: var(--acento); animation: cc-sacudir .3s; }
 @keyframes cc-sacudir { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .form-contacto .contador { justify-self: end; font-size: 12px; color: var(--texto2); font-variant-numeric: tabular-nums; }
-.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.form-contacto .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .opcion { position: relative; cursor: pointer; }
 .opcion input { position: absolute; opacity: 0; pointer-events: none; }
 .opcion span {
@@ -424,6 +424,12 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .migas { margin: 0 0 10px !important; font-size: 13.5px; }
 .enlace-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--enlace); cursor: pointer; text-align: left; }
 .enlace-btn:hover { text-decoration: underline; }
-.ajustes-idioma { width: 100%; max-width: 280px; padding: 8px 10px; font: inherit; color: var(--texto); background: var(--app); border: 1px solid var(--linea); border-radius: 8px; }
+
 .vista-previa { max-height: 180px; overflow: auto; white-space: pre-wrap; background: var(--app); padding: 10px 12px; border-radius: var(--radio); font: 12.5px/1.5 var(--mono); margin: 0 0 12px; }
 .mon-gh { color: var(--texto2); font-size: 12.5px; margin: 6px 0 0; }
+
+/* Ajustes: idioma con bandera, una opción por idioma */
+.idioma-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.opciones .idioma-op { margin: 0; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; color: var(--texto); }
+.idioma-op:has(input:checked) { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 14%, transparent); }
+.idioma-op input { accent-color: var(--acento); margin: 0; }

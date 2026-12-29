@@ -26,7 +26,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+<!-- Las fuentes no bloquean la página: si fonts.googleapis.com tarda o está bloqueado, el escritorio igual carga. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/tema.css">
 <link rel="stylesheet" href="css/escritorio.css">
 <link rel="stylesheet" href="css/apps.css">
@@ -212,7 +214,7 @@
       <svg class="i-vol" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="ondas-vol" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.4 6.4 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <svg class="i-pow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v5.4M4.6 4a5.2 5.2 0 1 0 6.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
-    <select id="idioma" class="top-idioma" data-i18n-attr="title:top.idioma.title;aria-label:top.idioma.title"></select>
+    <div class="idioma-wrap"><button type="button" id="idioma" class="top-idioma" aria-expanded="false" data-i18n-attr="title:top.idioma.title;aria-label:top.idioma.title"></button></div>
     <button id="atajos-btn" class="top-btn" data-i18n-attr="title:top.atajos.title" data-i18n="top.atajos">Atajos</button>
   </div>
 </header>
@@ -235,7 +237,7 @@
 <div id="boot" role="dialog" aria-modal="true" data-i18n-attr="aria-label:boot.titulo">
   <div class="boot-centro">
     <div class="boot-marca" data-marca aria-hidden="true"></div>
-    <p class="boot-nombre">Matthew OS</p>
+    <p class="boot-nombre">Matthew Garay OS</p>
     <div class="boot-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <ul class="boot-pasos" aria-live="polite"></ul>
     <div class="hello" hidden>

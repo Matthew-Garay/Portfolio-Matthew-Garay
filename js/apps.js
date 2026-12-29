@@ -23,7 +23,7 @@ function sysRows() {
   const ua = navigator.userAgent;
   const pick = lista => lista.find(([, re]) => re.test(ua))?.[0] || tr('sys.desconocido');
   return [
-    [tr('ajustes.sistema'), 'Matthew OS 3.0'],
+    [tr('ajustes.sistema'), 'Matthew Garay OS 3.0'],
     [tr('sys.navegador'), pick([['Edge', /Edg\//], ['Opera', /OPR\//], ['Chrome', /Chrome\//], ['Firefox', /Firefox\//], ['Safari', /Safari\//]])],
     [tr('sys.equipo'), pick([['Android', /Android/], ['iOS', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Mac OS/], ['Linux', /Linux/]])],
     [tr('sys.pantalla'), `${screen.width} × ${screen.height}`],
@@ -67,7 +67,7 @@ function neofetch() {
   const info = [
     'matthew@os',
     '----------',
-    L('neo.so', 'Matthew OS 3.0'),
+    L('neo.so', 'Matthew Garay OS 3.0'),
     L('neo.rol', txt('.hero-etiqueta')),
     L('neo.estudios', txt('.ficha dd')),
     L('neo.ubicacion', sobre.querySelectorAll('.ficha dd')[1].textContent.trim()),
@@ -362,7 +362,7 @@ APPS.terminal = body => {
     cls: () => { out.textContent = ''; },
   };
   // Alias en inglés, como en la mayoría de terminales.
-  // github abre mi perfil en el navegador de Matthew OS; repos es el alias corto de "gh repos".
+  // github abre mi perfil en el navegador de Matthew Garay OS; repos es el alias corto de "gh repos".
   Object.assign(CMDS, {
     help: CMDS.ayuda, contact: CMDS.contacto, clear: CMDS.cls, open: CMDS.abrir, projects: CMDS.proyectos, date: CMDS.fecha, echo: CMDS.eco,
     repos: () => CMDS.gh('repos'),
@@ -408,7 +408,7 @@ APPS.terminal = body => {
   body.onclick = () => { if (!getSelection().toString()) input.focus(); };
 
   etiqueta.textContent = prompt();
-  print(`Matthew OS 3.0 · terminal\n${tr('term.bienvenida')}\n`);
+  print(`Matthew Garay OS 3.0 · terminal\n${tr('term.bienvenida')}\n`);
   return {
     run: linea => { input.focus(); ejecutar(linea); },
   };
@@ -601,7 +601,7 @@ APPS.lienzo = body => {
 APPS.ajustes = body => {
   const ACENTOS = [['naranja', 'Naranja'], ['azul', 'Azul'], ['verde', 'Verde'], ['morado', 'Morado']];
   // Las etiquetas salen del diccionario (ajustes.*); traducir() las pone en el idioma actual.
-  body.innerHTML = `<div class="ajustes"><header class="ajustes-cab">${MARCA}<div><b>Matthew OS 3.0</b><span data-i18n="ajustes.escritorio">Escritorio personal de Matthew Garay</span></div></header>
+  body.innerHTML = `<div class="ajustes"><header class="ajustes-cab">${MARCA}<div><b>Matthew Garay OS 3.0</b><span data-i18n="ajustes.escritorio">Escritorio personal de Matthew Garay</span></div></header>
     <section>
       <h3 data-i18n="ajustes.apariencia">Apariencia</h3>
       <fieldset class="opciones"><legend data-i18n="ajustes.tema">Tema</legend>
@@ -616,8 +616,8 @@ APPS.ajustes = body => {
         ${FONDOS.map(([v, t]) => `<label><input type="radio" name="fondo" value="${v}"> <span data-i18n="ajustes.fondo.${v}">${t}</span></label>`).join('')}
       </fieldset>
       <fieldset class="opciones"><legend data-i18n="ajustes.idioma">Idioma</legend>
-        <select id="ajustes-idioma" class="ajustes-idioma" data-i18n-attr="aria-label:ajustes.idioma" aria-describedby="ajustes-idioma-ayuda"></select>
-        <p class="muted" id="ajustes-idioma-ayuda" data-i18n="ajustes.idioma-ayuda">Cambia el idioma de todo el escritorio.</p>
+        <div id="ajustes-idiomas" class="idioma-opciones" role="radiogroup" data-i18n-attr="aria-label:ajustes.idioma"></div>
+        <p class="muted" data-i18n="ajustes.idioma-ayuda">Cambia el idioma de todo el escritorio.</p>
       </fieldset>
     </section>
     <section>
@@ -634,10 +634,20 @@ APPS.ajustes = body => {
   body.querySelector(`[name=tema][value="${tema}"]`).checked = true;
   body.querySelector(`[name=acento][value="${acento}"]`).checked = true;
   body.querySelector(`[name=fondo][value="${document.body.dataset.fondo}"]`).checked = true;
-  const idiomaSel = body.querySelector('#ajustes-idioma');
-  idiomaSel.append(...Object.entries(IDIOMAS).map(([codigo, i]) => Object.assign(document.createElement('option'), { value: codigo, textContent: i.nombre })));
-  idiomaSel.value = LANG;
-  idiomaSel.onchange = () => setIdioma(idiomaSel.value);
+  const grupoIdiomas = body.querySelector('#ajustes-idiomas');
+  // Una opción por idioma, con bandera. Si el idioma cambia desde la barra, la opción marcada se actualiza.
+  grupoIdiomas.append(...Object.entries(IDIOMAS).map(([codigo, i]) => {
+    const l = document.createElement('label');
+    l.className = 'idioma-op';
+    const r = document.createElement('input');
+    Object.assign(r, { type: 'radio', name: 'idioma', value: codigo, checked: codigo === LANG });
+    r.addEventListener('change', () => setIdioma(codigo));
+    const nombre = document.createElement('span');
+    nombre.textContent = i.nombre;
+    l.append(r, banderaEl(codigo), nombre);
+    return l;
+  }));
+  alCambiarIdioma(() => grupoIdiomas.querySelectorAll('input').forEach(r => { r.checked = r.value === LANG; }));
   body.querySelector('#ver-arranque').onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
   const dl = body.querySelector('.sys');
   for (const [k, v] of sysRows()) {

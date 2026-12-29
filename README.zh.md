@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="favicon.svg" alt="Matthew OS 标志" width="88" height="88">
+<img src="favicon.svg" alt="Matthew Garay OS 标志" width="88" height="88">
 
 # Matthew Garay · 作品集
 

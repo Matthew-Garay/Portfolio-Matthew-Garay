@@ -6,12 +6,12 @@
 // data-i18n-attr="atributo:clave;otro:clave" (atributos). Para texto dinámico: tr("clave", { variable }).
 
 const IDIOMAS = {
-  es: { nombre: 'Español', codigo: 'ES' },
-  en: { nombre: 'English', codigo: 'EN' },
-  pt: { nombre: 'Português', codigo: 'PT' },
-  fr: { nombre: 'Français', codigo: 'FR' },
-  zh: { nombre: '中文', codigo: 'ZH' },
-  hi: { nombre: 'हिन्दी', codigo: 'HI' },
+  es: { nombre: 'Español', codigo: 'ES', bandera: 'mx' },
+  en: { nombre: 'English', codigo: 'EN', bandera: 'us' },
+  pt: { nombre: 'Português', codigo: 'PT', bandera: 'br' },
+  fr: { nombre: 'Français', codigo: 'FR', bandera: 'fr' },
+  zh: { nombre: '中文', codigo: 'ZH', bandera: 'cn' },
+  hi: { nombre: 'हिन्दी', codigo: 'HI', bandera: 'in' },
 };
 const IDX = { es: 0, en: 1, pt: 2, fr: 3, zh: 4, hi: 5 };
 
@@ -74,7 +74,7 @@ const STR = {
   'neo.proyectos': ["Proyectos:", "Projects:", "Projetos:", "Projets :", '项目：', 'प्रोजेक्ट:'],
   'neo.proyectos.v': ["{n} públicos (escribe gh projects)", "{n} public (type gh projects)", "{n} públicos (digite gh projects)", "{n} publics (tapez gh projects)", '{n} 个公开（输入 gh projects）', '{n} सार्वजनिक (gh projects लिखें)'],
   'neo.shell': ["Shell:", "Shell:", "Shell:", "Shell :", 'Shell：', 'शेल:'],
-  'neo.shell.v': ["Matthew OS 3.0 (escribe help)", "Matthew OS 3.0 (type help)", "Matthew OS 3.0 (digite help)", "Matthew OS 3.0 (tapez help)", 'Matthew OS 3.0（输入 help）', 'Matthew OS 3.0 (help लिखें)'],
+  'neo.shell.v': ["Matthew Garay OS 3.0 (escribe help)", "Matthew Garay OS 3.0 (type help)", "Matthew Garay OS 3.0 (digite help)", "Matthew Garay OS 3.0 (tapez help)", 'Matthew Garay OS 3.0（输入 help）', 'Matthew Garay OS 3.0 (help लिखें)'],
   'neo.navegador': ["Navegador:", "Browser:", "Navegador:", "Navigateur :", '浏览器：', 'ब्राउज़र:'],
   'neo.contacto': ["Contacto:", "Contact:", "Contato:", "Contact :", '联系方式：', 'संपर्क:'],
   'sys.navegador': ["Tu navegador", "Your browser", "Seu navegador", "Votre navigateur", '你的浏览器', 'आपका ब्राउज़र'],
@@ -252,7 +252,7 @@ const STR = {
   'app.contacto': ['contacto.vcf', 'contact.vcf', 'contato.vcf', 'contact.vcf', 'contacto.vcf', 'contacto.vcf'],
 
   // Arranque
-  'boot.titulo': ['Arranque de Matthew OS', 'Matthew OS startup', 'Inicialização do Matthew OS', 'Démarrage de Matthew OS', 'Matthew OS 启动', 'Matthew OS स्टार्टअप'],
+  'boot.titulo': ['Arranque de Matthew Garay OS', 'Matthew Garay OS startup', 'Inicialização do Matthew Garay OS', 'Démarrage de Matthew Garay OS', 'Matthew Garay OS 启动', 'Matthew Garay OS स्टार्टअप'],
   'boot.bienvenido': ['Bienvenido', 'Welcome', 'Bem-vindo', 'Bienvenue', '欢迎', 'स्वागत है'],
   'boot.rol': ['Ingeniero en Sistemas Computacionales · Auxiliar de soporte de TI', 'Computer Systems Engineer · IT support assistant', 'Engenheiro em Sistemas Computacionais · Assistente de suporte de TI', 'Ingénieur en systèmes informatiques · Assistant support informatique', '计算机系统工程师 · IT 支持助理', 'कंप्यूटर सिस्टम इंजीनियर · IT सपोर्ट सहायक'],
   'boot.paso.pantalla': ['Preparando la pantalla', 'Preparing the screen', 'Preparando a tela', "Préparation de l'écran", '正在准备屏幕', 'स्क्रीन तैयार की जा रही है'],
@@ -554,8 +554,8 @@ const STR = {
   'estado.msg.silencio-on': ['Sonido apagado', 'Sound off', 'Som desativado', 'Son coupé', '声音已关闭', 'ध्वनि म्यूट है'],
   'estado.msg.silencio-off': ['Sonido activado', 'Sound on', 'Som ativado', 'Son activé', '声音已开启', 'ध्वनि चालू है'],
   // Apagar
-  'apagado.aria': ['Matthew OS apagado', 'Matthew OS is off', 'Matthew OS desligado', 'Matthew OS éteint', 'Matthew OS 已关机', 'Matthew OS बंद हो गया'],
-  'apagado.texto': ['Matthew OS se apagó.', 'Matthew OS has shut down.', 'O Matthew OS foi desligado.', 'Matthew OS s’est éteint.', 'Matthew OS 已关机。', 'Matthew OS बंद हो गया।'],
+  'apagado.aria': ['Matthew Garay OS apagado', 'Matthew Garay OS is off', 'Matthew Garay OS desligado', 'Matthew Garay OS éteint', 'Matthew Garay OS 已关机', 'Matthew Garay OS बंद हो गया'],
+  'apagado.texto': ['Matthew Garay OS se apagó.', 'Matthew Garay OS has shut down.', 'O Matthew Garay OS foi desligado.', 'Matthew Garay OS s’est éteint.', 'Matthew Garay OS 已关机。', 'Matthew Garay OS बंद हो गया।'],
   'apagado.encender': ['Encender', 'Power on', 'Ligar', 'Allumer', '开机', 'फिर से चालू करें'],
   // Calendario y trayectoria
   'cal.titulo': ['Calendario y trayectoria', 'Calendar and career path', 'Calendário e trajetória', 'Calendrier et parcours', '日历与经历', 'कैलेंडर और अनुभव'],
@@ -669,8 +669,7 @@ function aplicarIdioma(codigo) {
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', tr('meta.titulo'));
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', tr('meta.og.descripcion'));
   traducir(document);
-  const sel = document.getElementById('idioma');
-  if (sel) sel.value = LANG;
+  actualizarSelectorIdioma();
   oyentesIdioma.forEach(f => f());
 }
 
@@ -690,13 +689,74 @@ const nombreDe = p => (STR['nombre.' + p.id] ? tr('nombre.' + p.id) : p.nombre);
 // Pila tecnológica: solo se traduce la que tiene palabras comunes (redes, seguridad); el resto son nombres de tecnologías.
 const stackDe = p => (STR['stack.' + p.id] ? tr('stack.' + p.id) : p.stack);
 
-// Selector de la barra superior: código y nombre nativo de cada idioma.
+// Bandera de un idioma (SVG local en assets/flags). Un emoji de bandera se vería como letras en Windows.
+function banderaEl(codigo) {
+  const img = document.createElement('img');
+  img.className = 'bandera';
+  img.src = `assets/flags/${IDIOMAS[codigo].bandera}.svg`;
+  img.alt = '';
+  img.width = 20;
+  img.height = 14;
+  return img;
+}
+
+// Selector de la barra superior: botón con bandera y código, y un menú con los seis idiomas.
+// Se navega con flechas, Enter o Espacio; Escape cierra el menú y devuelve el foco al botón.
+let idiomaAbierto = false;
 function pintarSelectorIdioma() {
-  const sel = document.getElementById('idioma');
-  if (!sel) return;
-  sel.replaceChildren(...Object.entries(IDIOMAS).map(([codigo, i]) =>
-    Object.assign(document.createElement('option'), { value: codigo, textContent: `${i.codigo} · ${i.nombre}` })));
-  sel.addEventListener('change', () => setIdioma(sel.value));
+  const btn = document.getElementById('idioma');
+  if (!btn) return;
+  const wrap = btn.parentElement;
+  const lista = Object.assign(document.createElement('ul'), { id: 'idioma-lista', className: 'idioma-lista', role: 'listbox', hidden: true });
+  lista.setAttribute('aria-label', tr('top.idioma.title'));
+  lista.replaceChildren(...Object.entries(IDIOMAS).map(([codigo, i]) => {
+    const li = Object.assign(document.createElement('li'), { role: 'option', tabIndex: -1 });
+    li.dataset.codigo = codigo;
+    li.append(banderaEl(codigo), Object.assign(document.createElement('span'), { textContent: i.nombre }), Object.assign(document.createElement('small'), { textContent: i.codigo }));
+    li.addEventListener('click', () => { setIdioma(codigo); cerrarIdioma(true); });
+    li.addEventListener('keydown', e => {
+      const items = [...lista.children];
+      const k = items.indexOf(li);
+      if (e.key === 'ArrowDown') items[(k + 1) % items.length].focus();
+      else if (e.key === 'ArrowUp') items[(k - 1 + items.length) % items.length].focus();
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIdioma(codigo); cerrarIdioma(true); }
+      else if (e.key === 'Escape') cerrarIdioma(true);
+    });
+    return li;
+  }));
+  wrap.append(lista);
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-controls', 'idioma-lista');
+  btn.addEventListener('click', () => (idiomaAbierto ? cerrarIdioma(false) : abrirIdioma()));
+  btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && !idiomaAbierto) { e.preventDefault(); abrirIdioma(true); } });
+  document.addEventListener('click', e => { if (idiomaAbierto && !wrap.contains(e.target)) cerrarIdioma(false); });
+  actualizarSelectorIdioma();
+}
+function abrirIdioma(enfocar = false) {
+  const lista = document.getElementById('idioma-lista');
+  if (!lista) return;
+  idiomaAbierto = true;
+  lista.hidden = false;
+  document.getElementById('idioma').setAttribute('aria-expanded', 'true');
+  const actual = lista.querySelector(`[data-codigo="${LANG}"]`) || lista.firstElementChild;
+  if (enfocar) actual.focus(); else actual.focus({ preventScroll: true });
+}
+function cerrarIdioma(devolverFoco) {
+  const lista = document.getElementById('idioma-lista');
+  const btn = document.getElementById('idioma');
+  if (!lista || !btn) return;
+  idiomaAbierto = false;
+  lista.hidden = true;
+  btn.setAttribute('aria-expanded', 'false');
+  if (devolverFoco) btn.focus({ preventScroll: true });
+}
+// Refleja el idioma actual en el botón y en el menú (aria-selected y bandera).
+function actualizarSelectorIdioma() {
+  const btn = document.getElementById('idioma');
+  if (!btn) return;
+  btn.replaceChildren(banderaEl(LANG), Object.assign(document.createElement('span'), { textContent: IDIOMAS[LANG].codigo }));
+  btn.title = tr('top.idioma.title');
+  document.querySelectorAll('#idioma-lista [role="option"]').forEach(li => li.setAttribute('aria-selected', String(li.dataset.codigo === LANG)));
 }
 
 pintarSelectorIdioma();
