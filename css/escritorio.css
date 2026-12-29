@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   #top { font-size: 12px; }
   #app-activa { display: none; }
-  #atajos-btn, #pill-commits { display: none; }
+  #atajos-btn, #pill-commits, #buscar-top { display: none; }
   /* Barra compacta: solo el logo de Actividades y el reloj en el flujo normal, para que no se encimen con el grupo de la derecha. */
   #actividades > span:last-child { display: none; }
   .top-reloj { position: static; transform: none; padding: 4px 8px; }

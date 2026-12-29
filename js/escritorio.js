@@ -59,6 +59,13 @@ function avisoPracticas() {
   if (sessionStorage.getItem('mos-aviso')) return;
   sessionStorage.setItem('mos-aviso', '1');
   notificar(tr('aviso.disponible'), { texto: tr('aviso.contactar'), abrir: 'formulario' });
+  pistaInicio();
+}
+// Pista de la terminal: una sola vez por navegador, unos segundos después del aviso.
+function pistaInicio() {
+  if (localStorage.getItem('mos-pista')) return;
+  localStorage.setItem('mos-pista', '1');
+  setTimeout(() => notificar(tr('aviso.pista'), { texto: tr('aviso.pista.abrir'), abrir: 'terminal' }), 6000);
 }
 
 // ---------- Tema y color de acento (Ajustes) ----------
@@ -264,7 +271,7 @@ function drag(win, handle) {
 // Escritorio al cargar: sobre-mi.md y el centro de software. Los archivos se abren a mano o desde la terminal.
 function abrirInicio() {
   openWin(T('sobre'));
-  openWin(T('proyectos'));
+  if (!movil()) openWin(T('proyectos')); // en móvil solo sobre-mí: el centro se abre desde el dock
 }
 
 // Restablecer escritorio (ventana atajos.txt): cierra todo, vuelve al tema y acento por defecto y reabre el inicio.
@@ -316,6 +323,8 @@ function cerrarVista() {
   $('#actividades').setAttribute('aria-expanded', 'false');
 }
 const toggleVista = () => (vistaActiva() ? cerrarVista() : abrirVista());
+// Botón «Buscar» de la barra superior: el mismo efecto que Ctrl+K.
+$('#buscar-top').addEventListener('click', toggleVista);
 
 // Botones dentro de las ventanas (p. ej. "Ver proyectos") que abren otra ventana.
 document.addEventListener('click', e => { const b = e.target.closest('[data-abrir]'); if (b && T(b.dataset.abrir)) openWin(T(b.dataset.abrir)); });

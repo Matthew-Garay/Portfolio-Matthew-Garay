@@ -228,6 +228,8 @@ const STR = {
   'top.actividades.title': ['Actividades (Ctrl+Esc)', 'Activities (Ctrl+Esc)', 'Atividades (Ctrl+Esc)', 'Activités (Ctrl+Échap)', '活动（Ctrl+Esc）', 'गतिविधियाँ (Ctrl+Esc)'],
   'top.escritorio': ['Escritorio', 'Desktop', 'Área de trabalho', 'Bureau', '桌面', 'डेस्कटॉप'],
   'top.atajos': ['Atajos', 'Shortcuts', 'Atalhos', 'Raccourcis', '快捷键', 'शॉर्टकट'],
+  'top.buscar': ['Buscar', 'Search', 'Buscar', 'Rechercher', '搜索', 'खोजें'],
+  'top.buscar.title': ['Buscar en el escritorio (Ctrl+K)', 'Search the desktop (Ctrl+K)', 'Buscar na área de trabalho (Ctrl+K)', 'Rechercher sur le bureau (Ctrl+K)', '搜索桌面（Ctrl+K）', 'डेस्कटॉप पर खोजें (Ctrl+K)'],
   'top.atajos.title': ['Atajos de teclado (Ctrl+Alt+K)', 'Keyboard shortcuts (Ctrl+Alt+K)', 'Atalhos de teclado (Ctrl+Alt+K)', 'Raccourcis clavier (Ctrl+Alt+K)', '键盘快捷键（Ctrl+Alt+K）', 'कीबोर्ड शॉर्टकट (Ctrl+Alt+K)'],
   'top.github.title': ['Actividad de GitHub (Ctrl+Alt+G)', 'GitHub activity (Ctrl+Alt+G)', 'Atividade do GitHub (Ctrl+Alt+G)', 'Activité GitHub (Ctrl+Alt+G)', 'GitHub 动态（Ctrl+Alt+G）', 'GitHub गतिविधि (Ctrl+Alt+G)'],
   'top.estado.title': ['Wi-Fi, sonido, tema y apagar', 'Wi-Fi, sound, theme and power off', 'Wi-Fi, som, tema e desligar', 'Wi-Fi, son, thème et arrêt', 'Wi-Fi、声音、主题和关机', 'Wi-Fi, ध्वनि, थीम और बंद करें'],
@@ -265,6 +267,8 @@ const STR = {
   'boot.nota.sin-datos': ['sin datos en vivo', 'no live data', 'sem dados ao vivo', 'pas de données en direct', '没有实时数据', 'लाइव डेटा उपलब्ध नहीं'],
   'boot.nota.repos': ['{r} repos · {c} commit(s) hoy', '{r} repos · {c} commit(s) today', '{r} repos · {c} commit(s) hoje', '{r} dépôts · {c} commit(s) aujourd’hui', '{r} 个仓库 · 今日 {c} 次提交', '{r} रिपॉज़िटरी · आज {c} कमिट'],
   'aviso.disponible': ['Matthew está disponible para trabajar', 'Matthew is available for work', 'Matthew está disponível para trabalhar', 'Matthew est disponible pour travailler', '马修目前可以接受工作', 'Matthew काम के लिए उपलब्ध है'],
+  'aviso.pista': ['Consejo: escribe help en la terminal para explorar el sistema.', 'Tip: type help in the terminal to explore the system.', 'Dica: digite help no terminal para explorar o sistema.', 'Astuce : tapez help dans le terminal pour explorer le système.', '提示：在终端输入 help 即可探索系统。', 'सुझाव: सिस्टम देखने के लिए टर्मिनल में help लिखें।'],
+  'aviso.pista.abrir': ['Abrir terminal', 'Open terminal', 'Abrir terminal', 'Ouvrir le terminal', '打开终端', 'टर्मिनल खोलें'],
   'aviso.contactar': ['Contactar', 'Contact', 'Contato', 'Contact', '联系', 'संपर्क करें'],
 
   // Sobre mí (sobre-mi.md)
@@ -347,7 +351,6 @@ const STR = {
   'centro.stack': ['Stack técnico:', 'Tech stack:', 'Stack técnica:', 'Stack technique :', '技术栈：', 'तकनीकी स्टैक:'],
   'centro.codigo': ['Código en GitHub', 'Code on GitHub', 'Código no GitHub', 'Code sur GitHub', 'GitHub 上的代码', 'GitHub पर कोड'],
   'centro.demo': ['Demo', 'Demo', 'Demo', 'Démo', '演示', 'डेमो'],
-  'centro.pendiente': ['Repo/Demo pendiente de enlazar', 'Repo/Demo link pending', 'Repo/Demo com link pendente', 'Repo/Démo : lien en attente', '仓库/演示待链接', 'रिपॉज़िटरी/डेमो जोड़ा जाना बाकी'],
   'centro.detalle': ['Ver detalle', 'View details', 'Ver detalhes', 'Voir le détail', '查看详情', 'विवरण देखें'],
   'centro.volver': ['‹ Todos los proyectos', '‹ All projects', '‹ Todos os projetos', '‹ Tous les projets', '‹ 所有项目', '‹ सभी प्रोजेक्ट'],
   'centro.desde': ['desde', 'since', 'desde', 'depuis', '自', 'से'],

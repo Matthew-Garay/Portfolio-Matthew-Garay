@@ -84,13 +84,11 @@ function neofetch() {
 APPS.centro = body => {
   // Texto del proyecto en el idioma actual; si no hay traducción, el original en español.
   const txt = (prefijo, p, base) => (STR[prefijo + p.id] ? tr(prefijo + p.id) : base);
-  // Código siempre; la demo solo si está confirmada. Si no, se dice que falta enlazarla (no se inventa una URL).
+  // Código siempre; la demo solo si está confirmada (no se inventa una URL ni se muestra un texto de pendiente).
   const enlaces = p => [
     `<a class="btn" href="${p.codigo}" target="_blank" rel="noopener">${tr('centro.codigo')}</a>`,
-    p.demo
-      ? `<a class="btn primario" href="${p.demo}" target="_blank" rel="noopener">${tr('centro.demo')}</a>`
-      : `<span class="muted pendiente">${tr('centro.pendiente')}</span>`,
-  ].join(' ');
+    p.demo ? `<a class="btn primario" href="${p.demo}" target="_blank" rel="noopener">${tr('centro.demo')}</a>` : '',
+  ].filter(Boolean).join(' ');
   // Ficha de 3 líneas: qué resuelve, con qué está hecho y los enlaces.
   const ficha = p => `<article class="proy">
       <header class="proy-cab">${ICONO(p.icon)}<h3>${nombreDe(p)}</h3></header>

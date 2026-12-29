@@ -344,7 +344,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 
 /* Disponibilidad visible en sobre-mi.md */
 .disponible { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; font-weight: 500; }
-.disponible .punto { flex: none; }
+.disponible .punto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
 
 /* Centro de software: fichas de 3 líneas (problema, stack y enlaces) */
 .proy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }

@@ -194,6 +194,7 @@ relojBtn.onclick = () => {
 const sobreFondo = el => !el.closest('.win, #top, #dock, #vista, .menu, .panel-cal, #avisos, #boot, #apagado, .icono-escritorio');
 const menuEscritorio = pos => abrirPanel(menu(tr('menu.escritorio'), [
   [tr('menu.fondo'), siguienteFondo],
+  [tr(document.body.dataset.theme === 'claro' ? 'estado.tema-oscuro' : 'estado.tema-claro'), () => setTema(document.body.dataset.theme === 'claro' ? 'oscuro' : 'claro')],
   [tr('menu.terminal'), () => openWin(T('terminal'))],
   [tr('escritorio.centro'), () => openWin(T('proyectos'))],
   [tr('menu.ver-cv'), () => openWin(T('cv'))],

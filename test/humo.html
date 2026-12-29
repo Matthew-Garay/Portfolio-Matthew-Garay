@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Prueba de humo | Matthew Garay OS</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; background: #15121a; color: #f3f1f4; }
+  h1 { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+  p { margin: 0 0 14px; color: #c9c3cc; }
+  #resumen { font-weight: 600; margin: 0 0 14px; }
+  .ok { color: #8ae234; }
+  .fallo { color: #ffa348; }
+  ol { padding-left: 22px; margin: 0; }
+  li { margin: 2px 0; }
+  code { background: #241f2b; padding: 1px 5px; border-radius: 4px; }
+  /* El marco tiene tamaño real (para que el escritorio se vea como en pantalla) pero queda fuera de la vista. */
+  iframe { position: fixed; left: -10000px; top: 0; border: 0; }
+</style>
+</head>
+<body>
+<h1>Prueba de humo: Matthew Garay OS</h1>
+<p>Abre el escritorio real (<code>index.html</code>) en un marco oculto y comprueba el arranque, las ventanas, el apagado, el idioma y el tema. <strong>No envía mensajes ni abre el correo</strong>: el formulario solo se abre, nunca se envía.</p>
+<p>Para ejecutarla, sirve la carpeta del proyecto con un servidor local (por ejemplo <code>python -m http.server 8000</code>) y abre <code>http://localhost:8000/test/humo.html</code>.</p>
+<p id="resumen">Ejecutando…</p>
+<ol id="lista"></ol>
+<iframe id="escritorio" src="../index.html" title="Escritorio de prueba"></iframe>
+<script>
+(() => {
+  const frame = document.getElementById('escritorio');
+  const lista = document.getElementById('lista');
+  const resumen = document.getElementById('resumen');
+  const resultados = [];
+  const pausa = ms => new Promise(r => setTimeout(r, ms));
+  const esperar = async (cond, ms = 15000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) { try { if (cond()) return true; } catch (e) {} await pausa(100); }
+    return false;
+  };
+  const anotar = (nombre, ok, detalle = '') => {
+    resultados.push({ nombre, ok, detalle });
+    const li = document.createElement('li');
+    li.className = ok ? 'ok' : 'fallo';
+    li.textContent = (ok ? '✓ ' : '✗ ') + nombre + (detalle ? ' · ' + detalle : '');
+    lista.append(li);
+  };
+
+  // Ancho del escritorio de prueba: ?ancho=390 para probar la vista de móvil.
+  const ancho = Number(new URLSearchParams(location.search).get('ancho')) || 1280;
+  frame.style.width = ancho + 'px';
+  frame.style.height = '900px';
+  frame.addEventListener('load', async () => {
+    const F = frame.contentWindow;
+    const errores = [];
+    F.addEventListener('error', e => errores.push(e.message));
+    F.addEventListener('unhandledrejection', e => errores.push(String(e.reason)));
+    try {
+      // 1. El arranque termina y deja el escritorio disponible
+      const arrancó = await esperar(() => !F.document.getElementById('boot'));
+      anotar('El arranque termina', arrancó);
+      if (!arrancó) throw new Error('el arranque no terminó');
+
+      // 2. Ventanas iniciales: dos en escritorio, una en móvil
+      const esperadas = F.innerWidth <= 760 ? 1 : 2;
+      const abiertas = F.document.querySelectorAll('.win').length;
+      anotar('Ventanas iniciales según el tamaño de pantalla', abiertas === esperadas, `${abiertas} abiertas, se esperaban ${esperadas}`);
+
+      // 3. Cada plantilla se abre como ventana con contenido, y se cierra
+      const ids = [...F.document.querySelectorAll('template[id]')].map(t => t.id);
+      const sinAbrir = [];
+      for (const id of ids) {
+        F.eval(`openWin(T('${id}'))`); // T es una constante del escritorio, no una propiedad de window
+        await pausa(40);
+        const o = F.eval(`open.get('${id}')`);
+        if (!o || !o.win || o.win.childElementCount === 0) sinAbrir.push(id);
+        F.closeWin(id);
+      }
+      anotar('Todas las apps abren con contenido', sinAbrir.length === 0, sinAbrir.length ? 'fallan: ' + sinAbrir.join(', ') : `${ids.length} apps`);
+
+      // 4. Búsqueda de la barra superior abre y cierra la vista de Actividades
+      F.document.getElementById('buscar-top').click();
+      const abrió = F.eval('vistaActiva()');
+      F.document.getElementById('buscar-top').click();
+      anotar('Botón Buscar abre y cierra la búsqueda', abrió && !F.eval('vistaActiva()'));
+
+      // 5. Tema: claro y oscuro
+      F.setTema('claro');
+      const claro = F.document.body.dataset.theme === 'claro';
+      F.setTema('oscuro');
+      anotar('Cambio de tema claro y oscuro', claro && F.document.body.dataset.theme === 'oscuro');
+
+      // 6. Idioma: cambia el idioma del documento y vuelve a español
+      F.setIdioma('en');
+      const en = F.document.documentElement.lang === 'en';
+      F.setIdioma('es');
+      anotar('Cambio de idioma actualiza el documento', en && F.document.documentElement.lang === 'es');
+
+      // 7. Apagado: muestra la pantalla de apagado con "Encender" (no se pulsa, no se recarga)
+      F.apagar(false);
+      const apagó = await esperar(() => { const f = F.document.querySelector('.apagado-fin'); return f && !f.hidden; }, 8000);
+      anotar('Apagado muestra la pantalla final con «Encender»', apagó);
+      F.document.getElementById('apagado')?.remove();
+
+      // 8. Sin errores de script durante la prueba
+      anotar('Sin errores de JavaScript', errores.length === 0, errores.slice(0, 3).join(' | '));
+    } catch (e) {
+      anotar('La prueba se completó', false, String(e));
+    }
+    const ok = resultados.filter(r => r.ok).length;
+    resumen.textContent = `${ok} de ${resultados.length} comprobaciones correctas` + (ok === resultados.length ? '.' : ' — revisa las que fallan.');
+    resumen.className = ok === resultados.length ? 'ok' : 'fallo';
+  });
+})();
+</script>
+</body>
+</html>

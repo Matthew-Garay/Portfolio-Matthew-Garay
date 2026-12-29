@@ -5,7 +5,7 @@
 
 // EDITA AQUÍ: los proyectos. Los usan el centro de software, la terminal, el arranque, el buscador y el calendario.
 // destacado: sale primero en el centro. resumen: el problema que resuelve (la ficha del centro).
-// demo: URL de la demo solo si está confirmada; si es null, la ficha dice "Repo/Demo pendiente de enlazar".
+// demo: URL de la demo solo si está confirmada; si es null, la ficha muestra solo el código y el detalle.
 // creado: fecha del repo en GitHub.
 const GH = 'https://github.com/Matthew-Garay/', PAGES = 'https://matthew-garay.github.io/';
 const PROYECTOS = [
@@ -128,7 +128,9 @@ function descargarVcard() {
 }
 
 // ¿Existe assets/cv.pdf? Se comprueba antes de mostrarlo o descargarlo, para no servir una página de error.
-const hayCv = () => fetch('assets/cv.pdf', { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false);
+// Un 200 no basta: si el archivo falta, algunos hosts sirven la portada con estado 200. Hay que ser un PDF.
+const hayCv = () => fetch('assets/cv.pdf', { method: 'HEAD', cache: 'no-store' })
+  .then(r => r.ok && (r.headers.get('content-type') || '').includes('pdf'), () => false);
 
 async function descargarCv() {
   if (!(await hayCv())) return notificar(tr('cv.preparacion'));
