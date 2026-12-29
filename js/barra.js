@@ -77,7 +77,8 @@ estadoBtn.onclick = () => {
     [tr(claro ? 'estado.tema-oscuro' : 'estado.tema-claro'), () => setTema(claro ? 'oscuro' : 'claro')],
     null,
     [tr('estado.ajustes'), () => openWin(T('sistema'))],
-    [tr('estado.apagar'), apagar],
+    [tr('estado.reiniciar'), () => apagar(true)],
+    [tr('estado.apagar'), () => apagar(false)],
   ]), estadoBtn, estadoBtn);
 };
 addEventListener('online', pintarEstado);
@@ -85,18 +86,48 @@ addEventListener('offline', pintarEstado);
 alCambiarIdioma(pintarEstado);
 pintarEstado();
 
-// Apagar: pantalla negra con "Encender", que vuelve a mostrar el arranque.
-function apagar() {
-  document.querySelectorAll('.win').forEach(w => w.remove());
+// Apagar o reiniciar: las ventanas se cierran, un registro de servicios avanza y la pantalla se apaga.
+// Reiniciar vuelve a mostrar el arranque sin pedir "Encender".
+const pausaApagado = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+async function apagar(reiniciar = false) {
+  if (document.getElementById('apagado')) return;
   const capa = document.createElement('div');
   capa.id = 'apagado';
+  capa.className = 'transparente';
   capa.setAttribute('role', 'dialog');
   capa.setAttribute('aria-modal', 'true');
   capa.setAttribute('aria-label', tr('apagado.aria'));
-  capa.innerHTML = `<p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button>`;
-  capa.querySelector('button').onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
+  capa.innerHTML = `<ol class="apagado-log" aria-live="polite"></ol>`
+    + `<div class="apagado-fin" hidden><p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button></div>`;
   document.body.append(capa);
-  capa.querySelector('button').focus();
+
+  // 1. Las ventanas se cierran una tras otra; el fondo todavía deja ver el escritorio.
+  const ventanas = [...document.querySelectorAll('.win')];
+  ventanas.forEach((w, i) => setTimeout(() => w.classList.add('cerrando'), i * 80));
+  await pausaApagado(300 + ventanas.length * 80);
+  ventanas.forEach(w => w.remove());
+  capa.classList.remove('transparente');
+  await pausaApagado(250);
+
+  // 2. Registro de servicios, línea a línea.
+  const log = capa.querySelector('.apagado-log');
+  const pasos = reiniciar
+    ? ['apagado.log.ventanas', 'apagado.log.preferencias', 'apagado.log.reiniciar']
+    : ['apagado.log.ventanas', 'apagado.log.preferencias', 'apagado.log.servicios', 'apagado.log.fin'];
+  for (const clave of pasos) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="ok">[  OK  ]</span> ${tr(clave)}`;
+    log.append(li);
+    await pausaApagado(420);
+  }
+
+  // 3. Reiniciar: la página se recarga y el arranque se muestra solo. Apagar: pantalla negra con "Encender".
+  if (reiniciar) { sessionStorage.removeItem('mos-arranque'); location.reload(); return; }
+  const fin = capa.querySelector('.apagado-fin');
+  fin.hidden = false;
+  const btn = fin.querySelector('button');
+  btn.onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
+  btn.focus();
 }
 
 // ---------- Calendario con trayectoria ----------
@@ -104,7 +135,7 @@ function apagar() {
 // tipo, titulo y nota son claves del diccionario (i18n.js), así se traducen con el resto.
 const TRAYECTORIA = [
   { tipo: 'tray.trabajo', titulo: 'tray.puesto', nota: 'tray.actual' },
-  { tipo: 'tray.estudios', titulo: 'tray.carrera', nota: 'tray.en-curso' },
+  { tipo: 'tray.estudios', titulo: 'tray.carrera', nota: 'tray.terminada' },
 ];
 function calendario() {
   const hoy = new Date();

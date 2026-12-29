@@ -2,7 +2,7 @@
 // Todos se dibujan en un viewBox de 48×48. ICONO(nombre) devuelve el SVG como texto.
 const COLOR_ICONO = {
   sobre: '#3584E4', code: '#0E7C7B', doc: '#3584E4', nota: '#F6D32D', folder: '#E66100', pulse: '#E95420',
-  chip: '#7A5FD0', pdf: '#E01B24', mail: '#1C71D8', terminal: '#2E2E33', globe: '#26A269',
+  chip: '#7A5FD0', pdf: '#E01B24', mail: '#1C71D8', mensaje: '#1B8A7A', terminal: '#2E2E33', globe: '#26A269',
   calc: '#4C9A2A', snake: '#2EC27E', mine: '#5E5C64', paint: '#C061CB', monitor: '#1C71D8',
   settings: '#77767B', keyboard: '#3D3D42', tetris: '#2D6CDF', tile: '#C27C0E', pong: '#9A6A2A',
 };
@@ -19,6 +19,7 @@ const GLIFO = {
   pulse: '<path d="M10 25h6l3-8 5 15 3-7h11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
   chip: '<rect x="15" y="15" width="18" height="18" rx="3" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 9v5M28 9v5M20 34v5M28 34v5M9 20h5M9 28h5M34 20h5M34 28h5"/></g>',
   pdf: '<path d="M16 11h11l6 6v20H16z" fill="#fff"/><path d="M27 11v6h6" fill="#FFCDD2"/><rect x="13" y="26" width="22" height="7" rx="2" fill="#E01B24"/><rect x="17" y="28.5" width="14" height="2" rx="1" fill="#fff"/>',
+  mensaje: '<path d="M11 23.5L37 13l-7 23-6-6.5-5 4.5 1-7.5z" fill="#fff"/><path d="M17 30.5l12-9.5-8.5 11.5z" fill="#1B8A7A" opacity=".35"/>',
   mail: '<rect x="10" y="14" width="28" height="20" rx="3" fill="#fff"/><path d="M11 16l13 9 13-9" fill="none" stroke="#1C71D8" stroke-width="2.4" stroke-linejoin="round"/>',
   terminal: '<path d="M14 18l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="28" width="10" height="3" rx="1.5" fill="#fff"/>',
   globe: '<circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.6"/><ellipse cx="24" cy="24" rx="5.5" ry="13" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 24h26M13.5 18h21M13.5 30h21" stroke="#fff" stroke-width="2"/>',

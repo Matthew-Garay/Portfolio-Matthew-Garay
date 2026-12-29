@@ -9,7 +9,7 @@ const WEB3FORMS_KEY = '';
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const MAX_MENSAJE = 800;
 
-APPS.contacto = body => {
+APPS.formulario = body => {
   const form = body.querySelector('form.form-contacto');
   if (!form) return;
   const campo = nombre => form.elements.namedItem(nombre);
@@ -28,7 +28,6 @@ APPS.contacto = body => {
   const PLANTILLA = { oferta: 'form.plantilla.oferta', freelance: 'form.plantilla.freelance', soporte: 'form.plantilla.soporte', otro: 'form.plantilla.otro' };
   let actual = 0, enviando = false;
 
-  body.querySelector('[data-vcard]').onclick = () => descargarVcard();
   campo('message').maxLength = MAX_MENSAJE;
 
   const temaActual = () => form.querySelector('input[name="tema"]:checked')?.value || '';
@@ -216,4 +215,10 @@ APPS.contacto = body => {
     enfocar: () => { mostrar(0); form.querySelector('.opcion input')?.focus(); },
     idioma: () => { if (actual === TOTAL - 1) mostrar(actual); else mostrar(actual); },
   };
+};
+
+// Ventana de contacto: datos, tarjeta (.vcf) y un botón que abre el formulario como otro programa.
+APPS.contacto = body => {
+  body.querySelector('[data-vcard]')?.addEventListener('click', () => descargarVcard());
+  body.querySelector('[data-abrir-form]')?.addEventListener('click', () => openWin(T('formulario')).api?.enfocar());
 };

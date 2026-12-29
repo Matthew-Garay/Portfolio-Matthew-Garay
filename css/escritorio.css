@@ -318,9 +318,16 @@ button { font: inherit; color: inherit; }
 .icono-escritorio:hover, .icono-escritorio:focus-visible { background: rgba(255, 255, 255, .14); }
 .icono-escritorio .ico { width: 48px; height: 48px; }
 
-/* ---------- Apagado ---------- */
-#apagado { position: fixed; inset: 0; z-index: 3000; display: grid; place-content: center; justify-items: center; gap: 16px; background: #000; color: #d8d4da; animation: fundido .4s ease; }
+/* ---------- Apagado y reinicio ---------- */
+#apagado { position: fixed; inset: 0; z-index: 3000; background: #000; color: #d8d4da; font-family: 'Ubuntu Mono', monospace; animation: fundido .4s ease; transition: background-color .5s ease; }
+#apagado.transparente { background-color: transparent; }
 #apagado p { margin: 0; }
+.apagado-log { list-style: none; margin: 0; padding: 26px 30px; font-size: 14px; line-height: 1.8; }
+.apagado-log li { animation: entra .3s ease both; }
+.apagado-log .ok { color: var(--ok); }
+.apagado-fin { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: #000; animation: fundido .6s ease; }
+.apagado-fin[hidden] { display: none; }
+.win.cerrando { opacity: 0; transform: scale(.96); transition: opacity .28s ease, transform .28s ease; pointer-events: none; }
 
 /* Resultados de proyectos en la vista de Actividades */
 .tile small { margin-top: -6px; font-size: 11px; font-weight: 400; color: rgba(255, 255, 255, .7); }

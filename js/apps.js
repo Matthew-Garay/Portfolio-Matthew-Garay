@@ -300,7 +300,7 @@ APPS.terminal = body => {
     },
     // contacto: muestra la tarjeta en texto; "contact --form" abre el formulario de la ventana contacto.vcf.
     contacto: arg => {
-      if (/--form\b/.test(arg)) { openWin(T('contacto')).api?.enfocar(); return tr('term.form'); }
+      if (/--form\b/.test(arg)) { openWin(T('formulario')).api?.enfocar(); return tr('term.form'); }
       if (arg.trim()) return tr('term.uso-contact');
       return contactoTexto();
     },

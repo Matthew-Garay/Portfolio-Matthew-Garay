@@ -58,7 +58,7 @@ function notificar(texto, accion) {
 function avisoPracticas() {
   if (sessionStorage.getItem('mos-aviso')) return;
   sessionStorage.setItem('mos-aviso', '1');
-  notificar(tr('aviso.disponible'), { texto: tr('aviso.contactar'), abrir: 'contacto' });
+  notificar(tr('aviso.disponible'), { texto: tr('aviso.contactar'), abrir: 'formulario' });
 }
 
 // ---------- Tema y color de acento (Ajustes) ----------
@@ -113,6 +113,30 @@ function focusWin(id) {
   pintarDock();
 }
 
+// Primera posición en cuadrícula donde la ventana nueva no tapa a ninguna abierta (deja 8 px de separación).
+// Si no hay hueco libre, elige la posición con menos solape: el borde derecho o la cuadrícula, lo que tape menos.
+function hueco(win) {
+  const w = win.offsetWidth, h = win.offsetHeight;
+  const ocupadas = [...open.values()].filter(o => !o.win.hidden).map(o => o.win.getBoundingClientRect());
+  const x0 = 96, y0 = 52, paso = 40, margen = 8;
+  const xMax = Math.max(x0, innerWidth - w - 16), yMax = Math.max(y0, innerHeight - h - 90);
+  const candidatos = [];
+  for (let y = y0; y <= yMax; y += paso) for (let x = x0; x <= xMax; x += paso) candidatos.push({ x, y });
+  candidatos.push({ x: xMax, y: y0 });
+  const solape = (x, y) => ocupadas.reduce((area, r) => {
+    const ax = Math.min(x + w, r.right + margen) - Math.max(x, r.left - margen);
+    const ay = Math.min(y + h, r.bottom + margen) - Math.max(y, r.top - margen);
+    return ax > 0 && ay > 0 ? area + ax * ay : area;
+  }, 0);
+  let mejor = null, menor = Infinity;
+  for (const c of candidatos) {
+    const s = solape(c.x, c.y);
+    if (s === 0) return c;
+    if (s < menor) { menor = s; mejor = c; }
+  }
+  return mejor || { x: x0, y: y0 };
+}
+
 function openWin(t) {
   if (open.has(t.id)) { focusWin(t.id); return open.get(t.id); }
 
@@ -131,11 +155,11 @@ function openWin(t) {
   const api = APPS[t.dataset.app]?.(win.querySelector('.win-cuerpo'));
   traducir(win);
 
-  // Posición en cascada, a la derecha del dock. En móvil la ventana ocupa la pantalla.
+  // Un hueco libre para la ventana nueva (no tapa a las abiertas si hay espacio). En móvil ocupa la pantalla.
   if (!movil()) {
-    const n = cascada++ % 6;
-    win.style.left = Math.max(88, Math.min(96 + n * 30, innerWidth - win.offsetWidth - 16)) + 'px';
-    win.style.top = (52 + n * 30) + 'px';
+    const p = hueco(win);
+    win.style.left = p.x + 'px';
+    win.style.top = p.y + 'px';
   }
 
   const o = { win, api, t };

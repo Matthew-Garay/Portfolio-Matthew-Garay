@@ -1,7 +1,7 @@
 // Idiomas: español, English, português, français, 中文 (zh) e हिन्दी (hi).
 // Diccionario central: cada clave tiene la traducción en este orden: es, en, pt, fr, zh, hi.
 // Si falta una traducción se usa el español. Nombres propios y marcas no se traducen
-// (Matthew Garay, TESCo, WeftScan, SIDE-B, MG-Toolkit, GitHub, Cloudflare).
+// (Matthew Garay, WeftScan, SIDE-B, MG-Toolkit, GitHub, Cloudflare).
 // Para texto estático en HTML: data-i18n="clave" (texto), data-i18n-html="clave" (con etiquetas),
 // data-i18n-attr="atributo:clave;otro:clave" (atributos). Para texto dinámico: tr("clave", { variable }).
 
@@ -64,7 +64,7 @@ const STR = {
   'term.ping-no': ["ping: {a}: dominio no válido", "ping: {a}: invalid domain", "ping: {a}: domínio inválido", "ping : {a} : domaine non valide", 'ping：{a}：域名无效', 'ping: {a}: मान्य डोमेन नहीं'],
   'term.ping-ok': ["PING {h}: respondió en {ms} ms (HTTP, no ICMP)", "PING {h}: responded in {ms} ms (HTTP, not ICMP)", "PING {h}: respondeu em {ms} ms (HTTP, não ICMP)", "PING {h} : réponse en {ms} ms (HTTP, pas ICMP)", 'PING {h}：已响应，耗时 {ms} 毫秒（HTTP，非 ICMP）', 'PING {h}: {ms} ms में जवाब (HTTP, ICMP नहीं)'],
   'term.ping-sin': ["ping: {h}: sin respuesta", "ping: {h}: no response", "ping: {h}: sem resposta", "ping : {h} : pas de réponse", 'ping：{h}：无响应', 'ping: {h}: कोई जवाब नहीं'],
-  'term.whoami': ["Matthew Garay · Ingeniero en Sistemas Computacionales (egresado de TESCo) · Auxiliar de soporte de TI · Tecámac, Estado de México", "Matthew Garay · Computer Systems Engineer (TESCo graduate) · IT support assistant · Tecámac, State of Mexico", "Matthew Garay · Engenheiro em Sistemas Computacionais (formado pela TESCo) · Assistente de suporte de TI · Tecámac, Estado do México", "Matthew Garay · Ingénieur en systèmes informatiques (diplômé de TESCo) · Assistant support informatique · Tecámac, État de Mexico", '马修·加雷 · 计算机系统工程师（TESCo 毕业生）· IT 支持助理 · 墨西哥州特卡马克', 'Matthew Garay · कंप्यूटर सिस्टम इंजीनियर (TESCo स्नातक) · IT सपोर्ट सहायक · Tecámac, Estado de México'],
+  'term.whoami': ["Matthew Garay · Ingeniero en Sistemas Computacionales · Auxiliar de soporte de TI · Tecámac, Estado de México", "Matthew Garay · Computer Systems Engineer · IT support assistant · Tecámac, State of Mexico", "Matthew Garay · Engenheiro em Sistemas Computacionais · Assistente de suporte de TI · Tecámac, Estado do México", "Matthew Garay · Ingénieur en systèmes informatiques · Assistant support informatique · Tecámac, État de Mexico", '马修·加雷 · 计算机系统工程师· IT 支持助理 · 墨西哥州特卡马克', 'Matthew Garay · कंप्यूटर सिस्टम इंजीनियर · IT सपोर्ट सहायक · Tecámac, Estado de México'],
   'term.uptime': ["sesión activa {t}", "active session {t}", "sessão ativa {t}", "session active {t}", '会话已持续 {t}', 'सत्र सक्रिय {t}'],
   'neo.so': ["SO:", "OS:", "SO:", "SE :", '操作系统：', 'ऑपरेटिंग सिस्टम:'],
   'neo.rol': ["Rol:", "Role:", "Função:", "Rôle :", '角色：', 'भूमिका:'],
@@ -104,7 +104,7 @@ const STR = {
   'hire.pie': ["Abre contacto.vcf para escribirme un mensaje o descargar mi tarjeta.", "Open contacto.vcf to write me a message or download my contact card.", "Abra contacto.vcf para me enviar uma mensagem ou baixar meu cartão de contato.", "Ouvrez contacto.vcf pour m’écrire ou télécharger ma carte de contact.", '打开 contacto.vcf 给我写信或下载我的名片。', 'मुझे संदेश लिखने या मेरा कार्ड डाउनलोड करने के लिए contacto.vcf खोलें।'],
   'vcard.org': ["Soporte de TI", "IT Support", "Suporte de TI", "Support informatique", 'IT 支持', 'IT सपोर्ट'],
   'vcard.titulo': ["Ingeniero en Sistemas Computacionales", "Computer Systems Engineer", "Engenheiro em Sistemas Computacionais", "Ingénieur en systèmes informatiques", '计算机系统工程师', 'कंप्यूटर सिस्टम इंजीनियर'],
-  'vcard.nota': ["Ingeniero en Sistemas Computacionales (egresado de TESCo)", "Computer Systems Engineer (TESCo graduate)", "Engenheiro em Sistemas Computacionais (formado pela TESCo)", "Ingénieur en systèmes informatiques (diplômé de TESCo)", '计算机系统工程师（TESCo 毕业生）', 'कंप्यूटर सिस्टम इंजीनियर (TESCo स्नातक)'],
+  'vcard.nota': ["Ingeniero en Sistemas Computacionales", "Computer Systems Engineer", "Engenheiro em Sistemas Computacionais", "Ingénieur en systèmes informatiques", '计算机系统工程师', 'कंप्यूटर सिस्टम इंजीनियर'],
   'cv.preparacion': ["El CV en PDF está en preparación. Mientras tanto, mira cv.txt o LinkedIn.", "The PDF CV is being prepared. Meanwhile, see cv.txt or LinkedIn.", "O CV em PDF está sendo preparado. Enquanto isso, veja cv.txt ou o LinkedIn.", "Le CV en PDF est en préparation. En attendant, consultez cv.txt ou LinkedIn.", 'PDF 版简历正在准备中。你可以先看 cv.txt 或 LinkedIn。', 'PDF सीवी तैयार हो रहा है। तब तक cv.txt या LinkedIn देखें।'],
   'cv.descargando': ["Descargando el CV…", "Downloading the CV…", "Baixando o CV…", "Téléchargement du CV…", '正在下载简历…', 'सीवी डाउनलोड हो रहा है…'],
   'contacto.guardar': ["Para guardarla en tus contactos: abrir contacto.vcf", "To save it to your contacts, open contacto.vcf", "Para salvá-la nos seus contatos: abra contacto.vcf", "Pour l’enregistrer dans vos contacts : ouvrez contacto.vcf", '保存到通讯录：打开 contacto.vcf', 'संपर्कों में सहेजने के लिए: contacto.vcf खोलें'],
@@ -220,7 +220,7 @@ const STR = {
 
   // Página y metadatos
   'meta.titulo': ['Matthew Garay | Ingeniero en Sistemas Computacionales y Soporte TI','Matthew Garay — Computer Systems Engineer', 'Matthew Garay — Engenheiro em Sistemas Computacionais', 'Matthew Garay — Ingénieur en systèmes informatiques', 'Matthew Garay | 计算机系统工程师与 IT 支持', 'Matthew Garay | कंप्यूटर सिस्टम इंजीनियर और IT सपोर्ट'],
-  'meta.descripcion': ['Portafolio de Matthew Garay, Ingeniero en Sistemas Computacionales.','Matthew Garay, computer systems engineer (TESCo graduate): software development, IT support, databases and infrastructure. Projects, GitHub repositories and contact.', 'Matthew Garay, engenheiro em sistemas computacionais (formado pelo TESCo): desenvolvimento de software, suporte técnico, bancos de dados e infraestrutura. Projetos, repositórios do GitHub e contato.', 'Matthew Garay, ingénieur en systèmes informatiques (diplômé du TESCo) : développement logiciel, support technique, bases de données et infrastructure. Projets, dépôts GitHub et contact.', '作品集 Matthew Garay，计算机系统工程师。', 'Matthew Garay का पोर्टफोलियो, कंप्यूटर सिस्टम इंजीनियर।'],
+  'meta.descripcion': ['Portafolio de Matthew Garay, Ingeniero en Sistemas Computacionales.','Matthew Garay, computer systems engineer: software development, IT support, databases and infrastructure. Projects, GitHub repositories and contact.', 'Matthew Garay, engenheiro em sistemas computacionais: desenvolvimento de software, suporte técnico, bancos de dados e infraestrutura. Projetos, repositórios do GitHub e contato.', 'Matthew Garay, ingénieur en systèmes informatiques : développement logiciel, support technique, bases de données et infrastructure. Projets, dépôts GitHub et contact.', '作品集 Matthew Garay，计算机系统工程师。', 'Matthew Garay का पोर्टफोलियो, कंप्यूटर सिस्टम इंजीनियर।'],
   'meta.og.descripcion': ['Desarrollo de software (Python, JavaScript/TypeScript, React, Node.js, SQL) y soporte técnico TI.', 'Computer systems engineer: software development, IT support, databases and infrastructure.', 'Engenheiro em sistemas computacionais: desenvolvimento de software, suporte técnico, bancos de dados e infraestrutura.', 'Ingénieur en systèmes informatiques : développement logiciel, support technique, bases de données et infrastructure.', '软件开发（Python、JavaScript/TypeScript、React、Node.js、SQL）与 IT 技术支持。', 'सॉफ़्टवेयर विकास (Python, JavaScript/TypeScript, React, Node.js, SQL) और IT तकनीकी सपोर्ट।'],
 
   // Barra superior, vista de Actividades y dock
@@ -274,8 +274,8 @@ const STR = {
   'sobre.hire': ['(o escribe <b>hire</b> en la terminal)', '(or type <b>hire</b> in the terminal)', '(ou digite <b>hire</b> no terminal)', '(ou tapez <b>hire</b> dans le terminal)', '（或在终端输入 <b>hire</b>）', '(या टर्मिनल में <b>hire</b> लिखें)'],
   'sobre.ver': ['Ver proyectos', 'View projects', 'Ver projetos', 'Voir les projets', '查看项目', 'प्रोजेक्ट देखें'],
   'sobre.contactar': ['Contactar', 'Contact', 'Contato', 'Contact', '联系', 'संपर्क करें'],
-  'sobre.estudia': ['estudia', 'studies', 'estuda', 'études', '学历', 'शिक्षा'],
-  'sobre.estudia.valor': ['Ingeniería en Sistemas Computacionales · TESCo', 'Computer Systems Engineering · TESCo', 'Engenharia em Sistemas Computacionais · TESCo', 'Ingénierie en systèmes informatiques · TESCo', '计算机系统工程 · TESCo', 'कंप्यूटर सिस्टम इंजीनियरिंग · TESCo'],
+  'sobre.estudia': ['formación', 'education', 'formação', 'formation', '学历', 'शिक्षा'],
+  'sobre.estudia.valor': ['Ingeniería en Sistemas Computacionales', 'Computer Systems Engineering', 'Engenharia em Sistemas Computacionais', 'Ingénierie en systèmes informatiques', '计算机系统工程', 'कंप्यूटर सिस्टम इंजीनियरिंग'],
   'sobre.ubicacion': ['ubicación', 'location', 'localização', 'localisation', '位置', 'स्थान'],
   'sobre.perfil': ['Tengo un perfil híbrido: desarrollo software y soluciones web, doy soporte técnico, gestiono bases de datos y me ocupo de infraestructura. Muchos de mis proyectos nacen de problemas reales que veo en el día a día del soporte.', 'I have a hybrid profile: I develop software and web solutions, provide technical support, manage databases and look after infrastructure. Many of my projects start from real problems I see in day-to-day support.', 'Tenho um perfil híbrido: desenvolvo software e soluções web, presto suporte técnico, gerencio bancos de dados e cuido da infraestrutura. Muitos dos meus projetos nascem de problemas reais que vejo no dia a dia do suporte.', 'J’ai un profil hybride : je développe des logiciels et des solutions web, j’assure le support technique, je gère des bases de données et l’infrastructure. Beaucoup de mes projets naissent de problèmes réels rencontrés au quotidien.', '我是混合型人才：开发软件和网页解决方案，提供技术支持，管理数据库并负责基础设施。我的许多项目都源于支持工作中遇到的真实问题。', 'मैं एक हाइब्रिड प्रोफ़ाइल हूँ: सॉफ़्टवेयर और वेब समाधान विकसित करता हूँ, तकनीकी सपोर्ट देता हूँ, डेटाबेस संभालता हूँ और इन्फ़्रास्ट्रक्चर देखता हूँ। मेरे कई प्रोजेक्ट सपोर्ट के रोज़ के असली समस्याओं से शुरू हुए।'],
   'sobre.experiencia': ['Experiencia', 'Experience', 'Experiência', 'Expérience', '工作经历', 'अनुभव'],
@@ -543,6 +543,7 @@ const STR = {
   'estado.tema-claro': ['Cambiar a modo claro', 'Switch to light mode', 'Mudar para modo claro', 'Passer en mode clair', '切换到浅色模式', 'लाइट मोड पर जाएँ'],
   'estado.tema-oscuro': ['Cambiar a modo oscuro', 'Switch to dark mode', 'Mudar para modo escuro', 'Passer en mode sombre', '切换到深色模式', 'डार्क मोड पर जाएँ'],
   'estado.ajustes': ['Ajustes', 'Settings', 'Configurações', 'Paramètres', '设置', 'सेटिंग्स'],
+  'estado.reiniciar': ['Reiniciar…', 'Restart…', 'Reiniciar…', 'Redémarrer…', '重启…', 'पुनः आरंभ करें…'],
   'estado.apagar': ['Apagar…', 'Shut down…', 'Desligar…', 'Éteindre…', '关机…', 'बंद करें…'],
   'estado.aria': ['Menú de estado: {c}, sonido {s}', 'System menu: {c}, sound {s}', 'Menu de estado: {c}, som {s}', 'Menu d’état : {c}, son {s}', '状态菜单：{c}，声音{s}', 'स्थिति मेनू: {c}, ध्वनि {s}'],
   'estado.conectado': ['conectado', 'connected', 'conectado', 'connecté', '已连接', 'जुड़ा हुआ'],
@@ -557,6 +558,11 @@ const STR = {
   'apagado.aria': ['Matthew Garay OS apagado', 'Matthew Garay OS is off', 'Matthew Garay OS desligado', 'Matthew Garay OS éteint', 'Matthew Garay OS 已关机', 'Matthew Garay OS बंद हो गया'],
   'apagado.texto': ['Matthew Garay OS se apagó.', 'Matthew Garay OS has shut down.', 'O Matthew Garay OS foi desligado.', 'Matthew Garay OS s’est éteint.', 'Matthew Garay OS 已关机。', 'Matthew Garay OS बंद हो गया।'],
   'apagado.encender': ['Encender', 'Power on', 'Ligar', 'Allumer', '开机', 'फिर से चालू करें'],
+  'apagado.log.ventanas': ['Cerrando aplicaciones', 'Closing applications', 'Fechando aplicativos', 'Fermeture des applications', '正在关闭应用', 'ऐप्स बंद की जा रही हैं'],
+  'apagado.log.preferencias': ['Guardando preferencias', 'Saving preferences', 'Salvando preferências', 'Enregistrement des préférences', '正在保存偏好设置', 'प्राथमिकताएँ सहेजी जा रही हैं'],
+  'apagado.log.servicios': ['Deteniendo servicios del escritorio', 'Stopping desktop services', 'Parando serviços da área de trabalho', 'Arrêt des services du bureau', '正在停止桌面服务', 'डेस्कटॉप सेवाएँ रोकी जा रही हैं'],
+  'apagado.log.fin': ['Sistema detenido', 'System halted', 'Sistema interrompido', 'Système arrêté', '系统已停止', 'सिस्टम रोका गया'],
+  'apagado.log.reiniciar': ['Reiniciando Matthew Garay OS', 'Restarting Matthew Garay OS', 'Reiniciando o Matthew Garay OS', 'Redémarrage de Matthew Garay OS', '正在重启 Matthew Garay OS', 'Matthew Garay OS दोबारा शुरू हो रहा है'],
   // Calendario y trayectoria
   'cal.titulo': ['Calendario y trayectoria', 'Calendar and career path', 'Calendário e trajetória', 'Calendrier et parcours', '日历与经历', 'कैलेंडर और अनुभव'],
   'cal.dias': ['L M X J V S D', 'M T W T F S S', 'S T Q Q S S D', 'L M M J V S D', '一 二 三 四 五 六 日', 'सोम मंगल बुध गुरु शुक्र शनि रवि'],
@@ -565,7 +571,7 @@ const STR = {
   'tray.trabajo': ['trabajo', 'work', 'trabalho', 'travail', '工作', 'नौकरी'],
   'tray.estudios': ['estudios', 'education', 'estudos', 'formation', '学习', 'पढ़ाई'],
   'tray.puesto': ['Auxiliar de soporte de TI', 'IT support assistant', 'Auxiliar de suporte de TI', 'Assistant support informatique', 'IT 支持助理', 'IT सपोर्ट सहायक'],
-  'tray.carrera': ['Ingeniería en Sistemas Computacionales · TESCo', 'Computer Systems Engineering · TESCo', 'Engenharia em Sistemas Computacionais · TESCo', 'Ingénierie en systèmes informatiques · TESCo', '计算机系统工程 · TESCo', 'कंप्यूटर सिस्टम इंजीनियरिंग · TESCo'],
+  'tray.carrera': ['Ingeniería en Sistemas Computacionales', 'Computer Systems Engineering', 'Engenharia em Sistemas Computacionais', 'Ingénierie en systèmes informatiques', '计算机系统工程', 'कंप्यूटर सिस्टम इंजीनियरिंग'],
   'tray.actual': ['actual', 'current', 'atual', 'en cours', '当前', 'वर्तमान'],
   'tray.en-curso': ['en curso', 'in progress', 'em andamento', 'en cours', '进行中', 'जारी'],
   // Menú del escritorio y accesos
@@ -624,6 +630,9 @@ const STR = {
   'form.reintentar': ['Reintentar', 'Try again', 'Tentar novamente', 'Réessayer', '重试', 'फिर से कोशिश करें'],
   'form.respaldo': ['Escribir por correo', 'Write by email', 'Escrever por e-mail', 'Écrire par e-mail', '通过邮件联系', 'ईमेल से लिखें'],
   'form.ok': ['¡Mensaje enviado! Te responderé pronto.', 'Message sent! I’ll reply soon.', 'Mensagem enviada! Responderei em breve.', 'Message envoyé ! Je répondrai bientôt.', '消息已发送！我会尽快回复。', 'संदेश भेज दिया गया! मैं जल्द जवाब दूँगा/दूँगी।'],
+  'app.formulario': ['enviar mensaje', 'send message', 'enviar mensagem', 'envoyer un message', '发送消息', 'संदेश भेजें'],
+  'contacto.abrir-form': ['Escribir un mensaje', 'Write a message', 'Escrever uma mensagem', 'Écrire un message', '写消息', 'संदेश लिखें'],
+  'tray.terminada': ['terminada', 'completed', 'concluída', 'terminée', '已完成', 'पूरी'],
 };
 
 let LANG = 'es';

@@ -433,3 +433,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 .opciones .idioma-op { margin: 0; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; color: var(--texto); }
 .idioma-op:has(input:checked) { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 14%, transparent); }
 .idioma-op input { accent-color: var(--acento); margin: 0; }
+
+/* Contacto: iconos de correo, LinkedIn y GitHub, y botones de acción */
+.enlaces li svg.ico-enlace { width: 20px; height: 20px; flex: none; align-self: center; color: var(--texto2); }
+.contacto-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* Campo trampa anti-spam: fuera de la vista, pero presente en el DOM */
+.form-contacto .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
