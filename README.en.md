@@ -67,7 +67,7 @@ Without a key, the form uses `mailto:` and nothing is sent by the site.
 The tests use Node's built-in runner and have no dependencies:
 
 ```bash
-node --test test/
+node --test
 ```
 
 They cover the terminal's autocomplete, the Tetris rules, the 2048 moves and the game-over check.
@@ -120,6 +120,20 @@ favicon.svg           tab icon
 - **Availability values:** the values of the `hire` command are examples and should be checked before publishing.
 - **Code comments** are in Spanish.
 
-## License
+## Contact
 
-Released under the [MIT License](LICENSE).
+<div align="center">
+
+<a href="https://matthewgaray.dev" title="Live site"><img src="assets/contact/web.svg" alt="Live site" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>
+
+</div>
+
+<br>
+
+---
+
+<div align="center">
+
+<sub><b>Matthew Garay · Portfolio</b> &nbsp;·&nbsp; <a href="LICENSE">MIT License</a></sub>
+
+</div>

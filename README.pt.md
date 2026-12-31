@@ -67,7 +67,7 @@ Sem a chave, o formulário usa `mailto:` e o site não envia nada.
 Os testes usam o executor integrado do Node e não têm dependências:
 
 ```bash
-node --test test/
+node --test
 ```
 
 Eles cobrem o autocompletar do terminal, as regras do Tetris, os movimentos do 2048 e a verificação de fim de jogo.
@@ -120,6 +120,20 @@ favicon.svg           ícone da aba
 - **Valores de disponibilidade:** os valores do comando `hire` são exemplos e devem ser revisados antes de publicar.
 - **Comentários do código** estão em espanhol.
 
-## Licença
+## Contato
 
-Publicado sob a [Licença MIT](LICENSE).
+<div align="center">
+
+<a href="https://matthewgaray.dev" title="Site"><img src="assets/contact/web.svg" alt="Site" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>
+
+</div>
+
+<br>
+
+---
+
+<div align="center">
+
+<sub><b>Matthew Garay · Portfolio</b> &nbsp;·&nbsp; <a href="LICENSE">Licença MIT</a></sub>
+
+</div>

@@ -67,7 +67,7 @@ python -m http.server 8000
 测试使用 Node 内置的测试运行器，没有任何依赖：
 
 ```bash
-node --test test/
+node --test
 ```
 
 测试覆盖终端自动补全、俄罗斯方块规则、2048 的移动以及游戏结束判断。
@@ -120,6 +120,20 @@ favicon.svg           标签页图标
 - **`hire` 命令中的可用性数值**只是示例，发布前请核对。
 - **代码注释**为西班牙语。
 
-## 许可证
+## 联系方式
 
-依据 [MIT 许可证](LICENSE) 发布。
+<div align="center">
+
+<a href="https://matthewgaray.dev" title="网站"><img src="assets/contact/web.svg" alt="网站" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>
+
+</div>
+
+<br>
+
+---
+
+<div align="center">
+
+<sub><b>Matthew Garay · Portfolio</b> &nbsp;·&nbsp; <a href="LICENSE">MIT 许可证</a></sub>
+
+</div>

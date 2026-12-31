@@ -67,7 +67,7 @@ python -m http.server 8000
 टेस्ट Node के अंतर्निर्मित रनर का उपयोग करते हैं और इनमें कोई निर्भरता नहीं है:
 
 ```bash
-node --test test/
+node --test
 ```
 
 ये टर्मिनल के ऑटोकंप्लीट, Tetris के नियम, 2048 की चालें और गेम खत्म होने की जाँच को कवर करते हैं।
@@ -120,6 +120,20 @@ favicon.svg           टैब आइकन
 - **`hire` कमांड के उपलब्धता मान** केवल उदाहरण हैं; प्रकाशित करने से पहले इन्हें जाँच लें।
 - **कोड की टिप्पणियाँ** स्पेनिश में हैं।
 
-## लाइसेंस
+## संपर्क
 
-[MIT लाइसेंस](LICENSE) के तहत जारी।
+<div align="center">
+
+<a href="https://matthewgaray.dev" title="वेबसाइट"><img src="assets/contact/web.svg" alt="वेबसाइट" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Matthew-Garay" title="GitHub"><img src="assets/contact/github.svg" alt="GitHub" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/matthewgarayperez/" title="LinkedIn"><img src="assets/contact/linkedin.svg" alt="LinkedIn" width="52" height="52"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:1911.garay.perez@gmail.com" title="Gmail"><img src="assets/contact/gmail.svg" alt="Gmail" width="52" height="52"></a>
+
+</div>
+
+<br>
+
+---
+
+<div align="center">
+
+<sub><b>Matthew Garay · Portfolio</b> &nbsp;·&nbsp; <a href="LICENSE">MIT लाइसेंस</a></sub>
+
+</div>
