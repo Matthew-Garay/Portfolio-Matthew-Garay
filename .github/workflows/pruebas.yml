@@ -15,4 +15,4 @@ jobs:
       - name: Sintaxis de los scripts
         run: for f in js/*.js scripts/*.js; do node --check "$f"; done
       - name: Pruebas
-        run: node --test test/
+        run: node --test

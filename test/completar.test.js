@@ -1,4 +1,4 @@
-// Pruebas del autocompletado de la terminal. Ejecuta: node --test test/
+// Pruebas del autocompletado de la terminal. Ejecuta: node --test
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { completar } = require('../js/util.js');

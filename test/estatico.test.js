@@ -1,7 +1,7 @@
 // Comprobaciones estáticas del escritorio: no abren el navegador, leen los archivos.
 // Atrapan errores que antes solo aparecían en el navegador: una plantilla que falta,
 // una clave de idioma sin traducir, un nombre repetido entre scripts o una versión sin actualizar.
-// Ejecuta: node --test test/
+// Ejecuta: node --test
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

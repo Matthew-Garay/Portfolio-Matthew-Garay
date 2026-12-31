@@ -1,4 +1,4 @@
-// Pruebas de la lógica de los juegos (Tetris y 2048). Ejecuta: node --test test/
+// Pruebas de la lógica de los juegos (Tetris y 2048). Ejecuta: node --test
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { rotarPieza, limpiarLineas, mover2048, hayMovimientos2048 } = require('../js/util.js');
