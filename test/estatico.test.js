@@ -89,10 +89,11 @@ test('los scripts y estilos que enlaza index.html existen', () => {
 });
 
 test('index.html tiene la versión actual de cada archivo (ejecuta node scripts/version.js)', () => {
-  // Mismo cálculo que scripts/version.js: si un archivo cambió y no se versionó, esta prueba falla.
+  // Mismo cálculo que scripts/version.js (con finales de línea CRLF → LF): si un archivo cambió y no se versionó, esta prueba falla.
   const viejas = [];
   for (const m of html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=([0-9a-f]+)"/g)) {
-    const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(raiz, m[1]))).digest('hex').slice(0, 10);
+    const contenido = fs.readFileSync(path.join(raiz, m[1]), 'utf8').replace(/\r\n/g, '\n');
+    const hash = crypto.createHash('sha256').update(contenido).digest('hex').slice(0, 10);
     if (hash !== m[2]) viejas.push(m[1]);
   }
   assert.deepEqual(viejas, []);

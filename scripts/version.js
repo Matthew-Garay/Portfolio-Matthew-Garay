@@ -15,7 +15,9 @@ let cambios = 0;
 const nuevo = original.replace(re, (_, attr, ruta) => {
   const archivo = path.join(raiz, ruta);
   if (!fs.existsSync(archivo)) throw new Error('No existe ' + ruta + ' (referenciado en index.html)');
-  const hash = crypto.createHash('sha256').update(fs.readFileSync(archivo)).digest('hex').slice(0, 10);
+  // Normaliza los finales de línea (CRLF → LF) para que el hash no dependa de cómo esté guardado el archivo en el disco.
+  const contenido = fs.readFileSync(archivo, 'utf8').replace(/\r\n/g, '\n');
+  const hash = crypto.createHash('sha256').update(contenido).digest('hex').slice(0, 10);
   cambios++;
   return `${attr}="${ruta}?v=${hash}"`;
 });
