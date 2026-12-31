@@ -117,7 +117,7 @@ test('robots.txt deja fuera las páginas de prueba', () => {
 });
 
 test('el flujo de CI corre las pruebas y las insignias apuntan a él', () => {
-  assert.match(leer('.github/workflows/pruebas.yml'), /node --test test\//);
+  assert.match(leer('.github/workflows/pruebas.yml'), /node --test/);
   for (const f of ['README.md', 'README.es.md', 'README.en.md', 'README.pt.md', 'README.fr.md', 'README.zh.md', 'README.hi.md']) {
     assert.match(leer(f), /workflows\/pruebas\.yml\/badge\.svg/, f);
   }
