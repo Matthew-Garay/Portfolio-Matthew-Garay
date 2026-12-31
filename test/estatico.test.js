@@ -97,3 +97,28 @@ test('index.html tiene la versión actual de cada archivo (ejecuta node scripts/
   }
   assert.deepEqual(viejas, []);
 });
+
+test('la app instalable tiene un manifiesto válido y sus iconos existen', () => {
+  const manifiesto = JSON.parse(leer('manifest.webmanifest'));
+  assert.equal(manifiesto.display, 'standalone');
+  const faltan = manifiesto.icons.map(i => i.src).filter(src => !fs.existsSync(path.join(raiz, src)));
+  assert.deepEqual(faltan, []);
+  assert.ok(fs.existsSync(path.join(raiz, 'sw.js')), 'falta sw.js');
+});
+
+test('la página 404 existe y el sitio no usa noindex', () => {
+  assert.ok(fs.existsSync(path.join(raiz, '404.html')), 'falta 404.html');
+  const todas = ['index.html', '404.html', ...jsFiles.map(f => 'js/' + f)].map(f => leer(f));
+  assert.ok(!todas.some(t => /noindex/i.test(t)), 'hay noindex en el sitio');
+});
+
+test('robots.txt deja fuera las páginas de prueba', () => {
+  assert.match(leer('robots.txt'), /Disallow: \/test\//);
+});
+
+test('el flujo de CI corre las pruebas y las insignias apuntan a él', () => {
+  assert.match(leer('.github/workflows/pruebas.yml'), /node --test test\//);
+  for (const f of ['README.md', 'README.es.md', 'README.en.md', 'README.pt.md', 'README.fr.md', 'README.zh.md', 'README.hi.md']) {
+    assert.match(leer(f), /workflows\/pruebas\.yml\/badge\.svg/, f);
+  }
+});

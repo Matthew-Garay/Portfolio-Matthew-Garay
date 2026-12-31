@@ -124,11 +124,12 @@ APPS.centro = body => {
     body.innerHTML = `<div class="centro ficha-app">
       <button class="btn volver">${tr('centro.volver')}</button>
       <header class="ficha-cab">${ICONO(p.icon)}<div><h3>${nombreDe(p)}</h3><p class="muted">${stackDe(p)} · ${tr('centro.desde')} ${creado}</p></div></header>
-      <p class="acciones">${enlaces(p)}</p>
-      ${p.img ? `<img class="captura" src="assets/img/${p.img}.webp" width="800" height="${p.img === 'weftscan' ? 487 : 500}" alt="${STR['alt.' + p.img] ? tr('alt.' + p.img) : p.alt}">` : ''}
+      <p class="acciones">${enlaces(p)}${p.vivo && p.demo ? ' <button class="btn primario" data-probar>' + tr('centro.probar') + '</button>' : ''}</p>
+      ${p.img ? `<img class="captura" src="assets/img/${p.img}.webp" width="800" height="${p.alto || (p.img === 'weftscan' ? 487 : 500)}" alt="${STR['alt.' + p.img] ? tr('alt.' + p.img) : p.alt}">` : ''}
       <p>${txt('proy.', p, p.desc)}</p>
       ${caso}
     </div>`;
+    body.querySelector('[data-probar]')?.addEventListener('click', () => openWin(T('vivo')).api?.ir(p.demo));
     const volver = body.querySelector('.volver');
     volver.onclick = lista;
     volver.focus();
@@ -653,4 +654,36 @@ APPS.ajustes = body => {
     dt.textContent = k; dd.textContent = v;
     dl.append(dt, dd);
   }
+};
+
+// ---------- Vista en vivo: la demo del proyecto dentro de una ventana ----------
+APPS.vivo = body => {
+  const marco = document.createElement('iframe');
+  marco.className = 'vivo-marco';
+  marco.title = tr('app.vivo');
+  marco.loading = 'lazy';
+  body.append(marco);
+  return { ir: url => { marco.src = url; } };
+};
+
+// ---------- Resumen para reclutadores: lo esencial en una sola ventana ----------
+APPS.resumen = body => {
+  const destacados = PROYECTOS.filter(p => p.destacado).slice(0, 3);
+  const stack = T('sobre').content.querySelector('.tecnologias dd')?.textContent || '';
+  const correo = correoDeContacto();
+  // El correo se arma aquí, en JavaScript, para que el sistema de ofuscación de Cloudflare no lo reescriba.
+  body.innerHTML = `<article class="resumen-rec">
+    <h2>Matthew Garay</h2>
+    <p class="muted">${tr('boot.rol')}</p>
+    <p class="disponible"><span class="punto" aria-hidden="true"></span> ${tr('sobre.disponible')}</p>
+    <p>${tr('sobre.perfil')}</p>
+    <h3>${tr('resumen.stack')}</h3>
+    <p>${stack}</p>
+    <h3>${tr('resumen.proyectos')}</h3>
+    <ul>${destacados.map(p => `<li><b>${nombreDe(p)}</b>: ${STR['res.' + p.id] ? tr('res.' + p.id) : p.resumen}</li>`).join('')}</ul>
+    <h3>${tr('resumen.contacto')}</h3>
+    <p><a href="https://github.com/Matthew-Garay" target="_blank" rel="noopener">github.com/Matthew-Garay</a> · <a href="https://www.linkedin.com/in/matthewgarayperez/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:${correo}">${correo}</a></p>
+    <p><button class="btn primario" data-cv>${tr('resumen.cv')}</button></p>
+  </article>`;
+  body.querySelector('[data-cv]').onclick = () => descargarCv();
 };

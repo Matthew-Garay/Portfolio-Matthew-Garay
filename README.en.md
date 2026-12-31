@@ -1,5 +1,7 @@
 <div align="center">
 
+[![Pruebas](https://github.com/Matthew-Garay/Portfolio-Matthew-Garay/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Matthew-Garay/Portfolio-Matthew-Garay/actions/workflows/pruebas.yml)
+
 <img src="favicon.svg" alt="Matthew Garay OS logo" width="88" height="88">
 
 # Matthew Garay · Portfolio

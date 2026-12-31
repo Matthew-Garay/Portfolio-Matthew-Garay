@@ -1,0 +1,16 @@
+{
+  "name": "Matthew Garay OS",
+  "short_name": "Matthew OS",
+  "description": "Portafolio de Matthew Garay con forma de escritorio.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1b1420",
+  "theme_color": "#E95420",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -440,3 +440,11 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
 
 /* Campo trampa anti-spam: fuera de la vista, pero presente en el DOM */
 .form-contacto .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+
+/* Vista en vivo y resumen para reclutadores */
+.vivo-marco { display: block; width: 100%; height: 100%; min-height: 520px; border: 0; background: #111; }
+.resumen-rec { line-height: 1.6; }
+.resumen-rec h2 { margin: 0 0 2px; font-size: 26px; font-weight: 500; }
+.resumen-rec h3 { margin: 18px 0 6px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--texto2); }
+.resumen-rec ul { margin: 0; padding-left: 18px; }
+.resumen-rec li { margin: 4px 0; }

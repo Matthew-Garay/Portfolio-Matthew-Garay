@@ -216,7 +216,7 @@ document.addEventListener('keydown', e => {
 
 // ---------- Accesos directos del escritorio ----------
 // Una etiqueta que empieza por "escritorio." es una clave: se traduce y se actualiza al cambiar de idioma.
-const ACCESOS = [['cv', 'cv.pdf', 'pdf'], ['proyectos', 'escritorio.centro', 'code'], ['contacto', 'contacto.vcf', 'mail']];
+const ACCESOS = [['cv', 'cv.pdf', 'pdf'], ['proyectos', 'escritorio.centro', 'code'], ['resumen', 'escritorio.resumen', 'doc'], ['contacto', 'contacto.vcf', 'mail']];
 $('#escritorio').replaceChildren(...ACCESOS.map(([id, texto, icono]) => {
   const clave = texto.startsWith('escritorio.');
   const b = document.createElement('button');
