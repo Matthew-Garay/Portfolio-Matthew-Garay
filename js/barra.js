@@ -98,7 +98,7 @@ async function apagar(reiniciar = false) {
   capa.setAttribute('aria-modal', 'true');
   capa.setAttribute('aria-label', tr('apagado.aria'));
   capa.innerHTML = `<ol class="apagado-log" aria-live="polite"></ol>`
-    + `<div class="apagado-giro" hidden></div><div class="apagado-fin" hidden><p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button></div>`;
+    + `<div class="apagado-fin" hidden><div class="boot-anillo" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="pista" cx="50" cy="50" r="46"/><circle class="progreso" cx="50" cy="50" r="46"/></svg><div class="boot-marca">${MARCA}</div></div><p>${tr('apagado.texto')}</p><button class="btn primario">${tr('apagado.encender')}</button></div>`;
   document.body.append(capa);
 
   // 1. Las ventanas se cierran una tras otra; el fondo todavía deja ver el escritorio.
@@ -121,22 +121,29 @@ async function apagar(reiniciar = false) {
     await pausaApagado(420);
   }
 
-  // 3. Reiniciar: un giro de carga y la página se recarga; el arranque se muestra solo.
-  if (reiniciar) {
-    capa.querySelector('.apagado-giro').hidden = false;
-    await pausaApagado(1000);
+  const fin = capa.querySelector('.apagado-fin'), btn = fin.querySelector('button');
+  const arrancar = async ms => {
+    await pausaApagado(ms);
     sessionStorage.removeItem('mos-arranque');
     location.reload();
-    return;
+  };
+
+  // 3. Reiniciar: el logo con un giro de carga y la página se recarga; el arranque se muestra solo.
+  if (reiniciar) {
+    fin.querySelector('p').remove();
+    btn.remove();
+    fin.classList.add('reinicia');
+    fin.hidden = false;
+    return arrancar(1400);
   }
-  // Apagar: la imagen se contrae a una línea, como un monitor antiguo, y luego aparece "Encender".
+  // Apagar: la imagen se contrae a una línea, como un monitor antiguo; el logo pierde la luz y aparece "Encender".
   capa.classList.add('colapsa');
   await pausaApagado(700);
-  const fin = capa.querySelector('.apagado-fin');
   fin.hidden = false;
-  const btn = fin.querySelector('button');
-  btn.onclick = () => { sessionStorage.removeItem('mos-arranque'); location.reload(); };
+  btn.onclick = () => { btn.disabled = true; fin.classList.add('enciende'); arrancar(1100); };
   btn.focus();
+  await pausaApagado(450);
+  fin.classList.add('sin-luz');
 }
 
 // ---------- Calendario con trayectoria ----------

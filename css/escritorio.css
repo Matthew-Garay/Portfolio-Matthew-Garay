@@ -206,14 +206,21 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle, rgba(233, 84, 32, .38) 0%, transparent 65%);
   animation: respira 2.4s ease-in-out infinite;
 }
-.boot-anillo svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.boot-anillo > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .boot-anillo .pista { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 3; }
 .boot-anillo .progreso {
   fill: none; stroke: var(--acento); stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 289; stroke-dashoffset: calc(289 * (1 - var(--p, 0)));
   transition: stroke-dashoffset .45s var(--ease);
 }
-.boot-marca { position: absolute; inset: 16px; font-size: 0; animation: entra .6s var(--ease) both; }
+.boot-marca { position: absolute; inset: 21px; font-size: 0; }
+/* El logo se arma: se enciende el fondo, la M baja, el pico y la G entran por la derecha, y un destello cierra. */
+#boot .marca-fondo { transform-origin: 512px 512px; animation: marca-fondo .5s var(--ease) .1s both; }
+#boot .marca-m { --desde: 0, -520px; animation: marca-pieza .6s cubic-bezier(.2, 1.15, .4, 1) .35s both; }
+#boot .marca-pico { --desde: 160px, 0; animation: marca-pieza .45s var(--ease) .8s both; }
+#boot .marca-g { --desde: 420px, 0; animation: marca-pieza .6s cubic-bezier(.2, 1.15, .4, 1) .6s both; }
+.boot-marca::after { content: ''; position: absolute; inset: 0; border: 2px solid #fff; border-radius: 23%; opacity: 0; pointer-events: none; }
+#boot .boot-marca::after { animation: destello .8s ease-out 1.1s; }
 .boot-marca .marca { filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .4)); }
 .boot-nombre { margin: 22px 0 0; font-size: 17px; font-weight: 300; letter-spacing: .04em; color: rgba(255, 255, 255, .85); animation: entra .6s var(--ease) .15s both; }
 .boot-pasos {
@@ -230,6 +237,9 @@ button { font: inherit; color: inherit; }
 .hello p { margin: 0; color: rgba(255, 255, 255, .72); }
 .hello .saludo { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
 @keyframes respira { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes marca-fondo { from { opacity: 0; transform: scale(.5); } }
+@keyframes marca-pieza { from { opacity: 0; transform: translate(var(--desde)); } }
+@keyframes destello { from { opacity: .8; transform: none; } to { opacity: 0; transform: scale(1.55); } }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Barras de desplazamiento discretas ---------- */
@@ -330,7 +340,7 @@ button { font: inherit; color: inherit; }
 .apagado-log { list-style: none; margin: 0; padding: 26px 30px; font-size: 14px; line-height: 1.8; }
 .apagado-log li { animation: entra .3s ease both; }
 .apagado-log .ok { color: var(--ok); white-space: pre; }
-.apagado-fin { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: #000; animation: fundido .6s ease; }
+.apagado-fin { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; background: #000; animation: fundido .4s ease; isolation: isolate; }
 .apagado-fin[hidden] { display: none; }
 .win.cerrando { opacity: 0; transform: scale(.96); transition: opacity .28s ease, transform .28s ease; pointer-events: none; }
 #apagado .apagado-log li:last-child::after { content: '▌'; margin-left: 4px; color: var(--acento); animation: parpadeo 1s steps(2) infinite; }
@@ -340,14 +350,25 @@ button { font: inherit; color: inherit; }
   background: #fff; box-shadow: 0 0 28px 6px rgba(255, 255, 255, .45);
   animation: linea .7s var(--ease) forwards;
 }
-.apagado-giro {
-  position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
-  border: 3px solid rgba(255, 255, 255, .14); border-top-color: var(--acento); border-radius: 50%;
-  animation: girar .9s linear infinite;
+/* Sin luz, el logo queda en silueta; al encender, el anillo lo recorre y el fondo toma el color del arranque. */
+.apagado-fin::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1s ease;
+  background: radial-gradient(90% 80% at 50% 40%, #3b1d40 0%, #1b1420 70%);
 }
-.apagado-giro[hidden] { display: none; }
+.apagado-fin .marca * { transition: fill .9s ease; }
+.apagado-fin p, .apagado-fin .btn { transition: opacity .3s ease; }
+.apagado-fin .boot-anillo::before, .apagado-fin .pista { opacity: 0; animation: none; transition: opacity .9s ease; }
+.apagado-fin .progreso { stroke-dasharray: 80 209; stroke-dashoffset: 0; opacity: 0; }
+.sin-luz .marca-fondo { fill: #1a171d; }
+.sin-luz .marca-m, .sin-luz .marca-pico { fill: #57515d; }
+.sin-luz .marca-g { fill: #3d3842; }
+.enciende::before, .enciende .pista, .reinicia .pista, .enciende .boot-anillo::before { opacity: 1; }
+.enciende p, .enciende .btn { opacity: 0; }
+.enciende .progreso { animation: recorre 1.1s ease-in-out both; }
+.reinicia .progreso { opacity: 1; animation: recorre-sin-fin .9s linear infinite; }
+@keyframes recorre { 0% { stroke-dashoffset: 0; opacity: 0; } 20%, 80% { opacity: 1; } 100% { stroke-dashoffset: -289; opacity: 0; } }
+@keyframes recorre-sin-fin { to { stroke-dashoffset: -289; } }
 @keyframes parpadeo { to { visibility: hidden; } }
-@keyframes girar { to { transform: rotate(360deg); } }
 @keyframes linea { 0% { transform: scale(0, 1); opacity: 1; } 40% { transform: scale(1, 1); opacity: 1; } 100% { transform: scale(1, 0); opacity: 0; } }
 
 /* Resultados de proyectos en la vista de Actividades */

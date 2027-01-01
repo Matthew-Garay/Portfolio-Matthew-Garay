@@ -248,9 +248,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--acento); }
   background: linear-gradient(125deg, color-mix(in srgb, var(--acento) 38%, transparent) 0%, color-mix(in srgb, var(--acento) 8%, transparent) 70%);
   border: 1px solid var(--linea);
 }
-.hero-logo { float: left; margin: 2px 16px 10px 0; }
-.hero .titulo { margin: 2px 0 6px; font-size: 34px; font-weight: 300; }
-.hero-etiqueta { margin: 0; font-size: 13px; font-weight: 500; color: var(--texto); } /* el acento no llega a 4.5:1 sobre el degradado */
+.hero-logo { float: left; margin: 0 16px 12px 0; }
+.hero .titulo { margin: 0 0 12px; font-size: 34px; font-weight: 300; line-height: 40px; } /* con la etiqueta (20px) mide lo mismo que el logo */
+.hero-etiqueta { margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--texto); } /* el acento no llega a 4.5:1 sobre el degradado */
 .hero-lema { clear: left; margin: 0 !important; color: var(--texto); font-size: 14.5px; max-width: 52ch; }
 
 /* Ajustes: cabecera con la marca */

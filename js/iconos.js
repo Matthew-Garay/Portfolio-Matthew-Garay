@@ -46,5 +46,5 @@ const SVG = {
   x: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
 };
 
-// Marca de Matthew Garay OS: el mismo archivo que el favicon. Se usa en la barra, el arranque y Ajustes.
-const MARCA = '<img class="marca" src="favicon.svg?v=2" alt="">';
+// Marca de Matthew Garay OS: el mismo dibujo que favicon.svg, en línea para que el arranque y el apagado animen cada pieza.
+const MARCA = '<svg class="marca" viewBox="212 212 600 600" aria-hidden="true"><rect class="marca-fondo" x="212" y="212" width="600" height="600" rx="138" fill="#fff"/><path class="marca-m" d="M275 287h71l166 168 165-168h72v31L512 557 346 391v346h-71z" fill="#2D6DB2"/><path class="marca-pico" d="M749 380v104h-88q9-17 23-32z" fill="#2D6DB2"/><path class="marca-g" d="M602 530h147v207H563A159 159 0 0 1 411 528l60 44A92 92 0 0 0 563 669h114v-73H554z" fill="#1F2A3D"/></svg>';
