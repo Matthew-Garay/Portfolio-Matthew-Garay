@@ -141,7 +141,8 @@ APPS.tetris = body => {
       g.fillStyle = color('--texto');
       g.font = '600 16px ' + color('--fuente');
       g.textAlign = 'center';
-      g.fillText(texto, cv.width / 2, cv.height / 2);
+      const renglones = partirTexto(texto, cv.width - 24, s => g.measureText(s).width);
+      renglones.forEach((s, i) => g.fillText(s, cv.width / 2, cv.height / 2 + (i - (renglones.length - 1) / 2) * 22));
     }
     // Siguiente pieza
     gs.fillStyle = color('--app-fondo'); gs.fillRect(0, 0, sv.width, sv.height);

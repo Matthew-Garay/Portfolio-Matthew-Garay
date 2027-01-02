@@ -71,4 +71,15 @@ function hayMovimientos2048(t) {
     !c || (k + 1 < f.length && f[k + 1] === c) || (r + 1 < t.length && t[r + 1][k] === c)));
 }
 
-if (typeof module !== 'undefined') module.exports = { completar, rotarPieza, limpiarLineas, mover2048, hayMovimientos2048 };
+// Reparte un texto en líneas de ancho máximo `max`; `medir` da el ancho de un texto.
+function partirTexto(texto, max, medir) {
+  const lineas = [];
+  for (const palabra of texto.split(' ')) {
+    const junta = lineas.length ? lineas[lineas.length - 1] + ' ' + palabra : '';
+    if (junta && medir(junta) <= max) lineas[lineas.length - 1] = junta;
+    else lineas.push(palabra);
+  }
+  return lineas;
+}
+
+if (typeof module !== 'undefined') module.exports = { completar, rotarPieza, limpiarLineas, mover2048, hayMovimientos2048, partirTexto };

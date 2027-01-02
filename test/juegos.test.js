@@ -1,11 +1,18 @@
 // Pruebas de la lógica de los juegos (Tetris y 2048). Ejecuta: node --test
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { rotarPieza, limpiarLineas, mover2048, hayMovimientos2048 } = require('../js/util.js');
+const { rotarPieza, limpiarLineas, mover2048, hayMovimientos2048, partirTexto } = require('../js/util.js');
 
 test('rotar una pieza en T la gira en sentido horario', () => {
   assert.deepEqual(rotarPieza([[1, 2], [3, 4]]), [[3, 1], [4, 2]]);
   assert.deepEqual(rotarPieza([[0, 1, 0], [1, 1, 1]]), [[1, 0], [1, 1], [1, 0]]);
+});
+
+test('un mensaje largo se reparte en líneas que caben y no pierde palabras', () => {
+  const medir = s => s.length;
+  assert.deepEqual(partirTexto('Pulsa Espacio o Enter para empezar', 21, medir), ['Pulsa Espacio o Enter', 'para empezar']);
+  assert.deepEqual(partirTexto('pausa', 21, medir), ['pausa']);
+  assert.deepEqual(partirTexto('unapalabramuylarga y ya', 5, medir), ['unapalabramuylarga', 'y ya']);
 });
 
 test('limpiar líneas quita las completas y baja el resto', () => {
